@@ -82,7 +82,21 @@ const investigate=button('Investigate',()=>{if(!ready||c.hidden)return;const pla
 investigate.id='investigateControl';$('controls').append(investigate);
 const oldHome=$('home').onclick;$('home').onclick=()=>{oldHome();if(s.choices.water&&!s.complete){show('Home again',[para('What will you carry forward from today?'),...['Practice patience','Listen before acting','Keep learning'].map(t=>button(t,()=>{if(s.complete)return;s.complete=true;s.xp+=20;s.stats.Wisdom=Math.min(100,s.stats.Wisdom+5);s.journal.push('Reflection: '+t);s.items.push('First Journey medallion');save();show('Chapter complete',[para('Your books and keepsakes are waiting in your bedroom.'),button('View character',dashboard)])}))])}};
 const shelf=button('Bookshelf',library);shelf.style.cssText='font-size:13px;padding:5px 10px';seal.after(shelf);
-const rest=button('Rest',()=>show('Rest for the night',[para('Begin another day?'),button('Rest',()=>{s.day++;save();panel.close()})]));shelf.after(rest);const topNav=document.createElement('nav');topNav.setAttribute('aria-label','Character controls');topNav.style.cssText='display:flex;justify-content:center;gap:6px;width:min(100%,390px);margin:8px auto';seal.before(topNav);for(const control of [seal,shelf,rest]){control.style.cssText='flex:1 1 0;min-width:0;font-size:13px;padding:7px 3px;margin:0;min-height:36px;white-space:nowrap';topNav.append(control)}
+const rest=button('Rest',restPanel);
+function restPanel(){
+ const cursor=Number.isInteger(s.restCursor)?Math.max(0,Math.min(s.journal.length,s.restCursor)):0;
+ const pending=s.journal.length-cursor;
+ if(!c.hidden){show('Rest',[para('Return to your bedroom to rest and reflect.')]);return}
+ if(!pending){show('Rest',[para('You are already rested. Explore and gather new experiences before resting again.')]);return}
+ show('Rest and integrate',[para(pending+' new experience(s) ready for reflection.'),...s.journal.slice(cursor).map(para),para('What will you practice tomorrow?'),...['Awareness','Discipline','Emotional mastery'].map(trait=>button(trait,()=>{
+ if(s.journal.length<=cursor||s.restCursor===s.journal.length)return;
+ const gain=Math.min(3,pending),before=s.stats[trait]||0;
+ s.stats[trait]=Math.min(100,before+gain);
+ s.restCursor=s.journal.length;s.day++;save();
+ show('A new day',[para('Day '+s.day+' · +'+(s.stats[trait]-before)+' '+trait+' integrated.'),para('Carry this intention into your next journey.'),button('Begin day',()=>panel.close())]);
+ }))]);
+}
+shelf.after(rest);const topNav=document.createElement('nav');topNav.setAttribute('aria-label','Character controls');topNav.style.cssText='display:flex;justify-content:center;gap:6px;width:min(100%,390px);margin:8px auto';seal.before(topNav);for(const control of [seal,shelf,rest]){control.style.cssText='flex:1 1 0;min-width:0;font-size:13px;padding:7px 3px;margin:0;min-height:36px;white-space:nowrap';topNav.append(control)}
 $('dresserDialog').append(button('Journey artifacts',()=>show('Journey artifacts',[para(s.items.join(' · ')||'No new artifacts yet.')])));
 for(const d of document.querySelectorAll('.expansionDialog')){const n=d.getAttribute('aria-label');if(n==='Closet')d.append(button('Growing library',library));if(n==='Whiteboards')d.append(button('Quest board',quests));if(n==='Safe')d.append(button('Achievements',()=>show('Achievements',[para(s.complete?'First Journey medallion':'Complete your first journey to earn a medallion.')])));if(n==='Desk')d.append(button('Journey journal',()=>show('Journey journal',s.journal.map(para))))}
 })();
