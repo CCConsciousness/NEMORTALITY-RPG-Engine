@@ -1,0 +1,1 @@
+export const scenario={id:'genesis-test',map:[[1,1,1,1,1,1,1],[1,0,0,0,0,0,1],[1,0,1,0,1,0,1],[1,0,0,0,0,0,1],[1,1,1,1,1,1,1]],spawn:{x:1,y:1},npc:{x:5,y:1,lines:['Welcome to the engine test.','The training encounter is ready. Choose Battle to begin.']}};
