@@ -1,0 +1,2 @@
+import {canMove} from './grid.js';
+export function pathfind(map,start,end){const q=[[start]],seen=new Set([start.x+','+start.y]);while(q.length){const p=q.shift(),a=p.at(-1);if(a.x===end.x&&a.y===end.y)return p.slice(1);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=a.x+dx,y=a.y+dy,k=x+','+y;if(canMove(map,x,y)&&!seen.has(k)){seen.add(k);q.push([...p,{x,y}]);}}}return null;}
