@@ -1,0 +1,7 @@
+export function freshLife(){return {version:1,age:14,year:0,education:'high-school',milestones:[],interests:[]};}
+export function lifeStage(s){return s.age<18?'adolescence':s.age<25?'young-adulthood':s.age<65?'adulthood':'later-life';}
+export function opportunities(s){const out=['community','personal-project','friendship','reflection'];if(s.age<18)out.push('school','extracurricular');else out.push('employment','further-education','independent-living','volunteering');return out;}
+export function recordMilestone(s,id,kind){if(typeof id!=='string'||!id.trim()||!opportunities(s).includes(kind))throw new Error('Invalid milestone');if(s.milestones.some(m=>m.id===id))return s;return {...s,milestones:[...s.milestones,{id,kind,age:s.age,year:s.year}]};}
+export function advanceYear(s,confirmed){if(confirmed!==true||s.age>=120)return s;return {...s,age:s.age+1,year:s.year+1,education:s.age+1>=18&&s.education==='high-school'?'undecided':s.education};}
+export function chooseEducation(s,path){if(s.age<18||!['undecided','college','vocational','independent-study','none'].includes(path))return s;return {...s,education:path};}
+export function restoreLife(s){return s?.version===1&&Number.isInteger(s.age)&&s.age>=14&&s.age<=120&&s.year===s.age-14&&Array.isArray(s.milestones)&&Array.isArray(s.interests)&&['high-school','undecided','college','vocational','independent-study','none'].includes(s.education)?s:freshLife();}
