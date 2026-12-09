@@ -26,6 +26,22 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     joined = cv2.morphologyEx(mask,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
     n, labels, stats, _ = cv2.connectedComponentsWithStats(joined,8)
     boxes = sorted([(int(x),int(y),int(bw),int(bh)) for x,y,bw,bh,area in stats[1:] if area>=150 and bw>=12 and bh>=12 and bw*bh<0.65*w*h],key=lambda b:(b[1],b[0]))
+    # Reviewed preview coordinates (1200 x 800); first row only on each vegetation sheet.
+    # Keep the rest as unapproved heuristic candidates until individually mapped.
+    curated = {
+        "vegetation_atlas.png": [(0,0,309,240),(309,0,532,240),(532,0,750,240),(750,0,958,240),(958,0,1200,246)],
+        "vegetation_atlas_02.png": [(0,0,207,164),(207,0,369,164),(369,0,540,164),(540,0,706,164),(706,0,858,164),(858,0,1012,164),(1012,0,1200,171)]
+    }
+    if path.name in curated:
+        manual = []
+        for l,t,r,b in curated[path.name]:
+            x,y = round(l*w/1200),round(t*h/800)
+            manual.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
+        # Remove overlapping heuristic boxes, including merged rows. Remaining
+        # candidates are not evidence of completeness.
+        boxes = [b for b in boxes if not any(b[0]<x+bw and b[0]+b[2]>x and b[1]<y+bh and b[1]+b[3]>y for x,y,bw,bh in manual)]
+        boxes = manual + boxes
+        method = "vegetation reviewed first-row boxes; provisional mask"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
