@@ -1,0 +1,1 @@
+const KEY='genesis-save-v1';export function save(state){try{localStorage.setItem(KEY,JSON.stringify({version:1,state}));return true;}catch{return false;}}export function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v?.version===1?v.state:null;}catch{return null;}}export function reset(){try{localStorage.removeItem(KEY);return true;}catch{return false;}}
