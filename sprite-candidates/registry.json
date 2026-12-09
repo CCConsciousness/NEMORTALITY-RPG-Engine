@@ -15793,79 +15793,16 @@
       "collision": null
     },
     {
-      "id": "vegetation_atlas_02_177_832",
+      "id": "vegetation_atlas_02_0_832",
       "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_177_832.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_0_832.png",
       "bbox": [
-        177,
+        0,
         832,
-        233,
-        83
-      ],
-      "width": 233,
-      "height": 83,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_7_836",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_7_836.png",
-      "bbox": [
-        7,
-        836,
-        167,
-        77
-      ],
-      "width": 167,
-      "height": 77,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_280_916",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_280_916.png",
-      "bbox": [
-        280,
-        916,
-        113,
-        91
-      ],
-      "width": 113,
-      "height": 91,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_7_920",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_7_920.png",
-      "bbox": [
-        7,
-        920,
-        269,
+        175,
         87
       ],
-      "width": 269,
+      "width": 175,
       "height": 87,
       "anchor": [
         0.5,
@@ -15877,17 +15814,17 @@
       "collision": null
     },
     {
-      "id": "vegetation_atlas_02_1482_920",
+      "id": "vegetation_atlas_02_175_832",
       "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_1482_920.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_175_832.png",
       "bbox": [
-        1482,
-        920,
-        41,
-        43
+        175,
+        832,
+        81,
+        87
       ],
-      "width": 41,
-      "height": 43,
+      "width": 81,
+      "height": 87,
       "anchor": [
         0.5,
         1
@@ -15898,80 +15835,17 @@
       "collision": null
     },
     {
-      "id": "vegetation_atlas_02_402_921",
+      "id": "vegetation_atlas_02_256_832",
       "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_402_921.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_256_832.png",
       "bbox": [
-        402,
-        921,
-        100,
-        86
-      ],
-      "width": 100,
-      "height": 86,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_731_921",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_731_921.png",
-      "bbox": [
-        731,
-        921,
-        134,
-        85
-      ],
-      "width": 134,
-      "height": 85,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_870_921",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_870_921.png",
-      "bbox": [
-        870,
-        921,
-        136,
-        86
-      ],
-      "width": 136,
-      "height": 86,
-      "anchor": [
-        0.5,
-        1
-      ],
-      "category": "vegetation",
-      "asset_type": "sprite_candidate",
-      "approved": false,
-      "collision": null
-    },
-    {
-      "id": "vegetation_atlas_02_1121_921",
-      "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_1121_921.png",
-      "bbox": [
-        1121,
-        921,
         256,
-        86
+        832,
+        77,
+        87
       ],
-      "width": 256,
-      "height": 86,
+      "width": 77,
+      "height": 87,
       "anchor": [
         0.5,
         1
@@ -15982,17 +15856,17 @@
       "collision": null
     },
     {
-      "id": "vegetation_atlas_02_1372_921",
+      "id": "vegetation_atlas_02_333_832",
       "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_1372_921.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_333_832.png",
       "bbox": [
-        1372,
-        921,
-        157,
-        85
+        333,
+        832,
+        77,
+        87
       ],
-      "width": 157,
-      "height": 85,
+      "width": 77,
+      "height": 87,
       "anchor": [
         0.5,
         1
@@ -16003,17 +15877,437 @@
       "collision": null
     },
     {
-      "id": "vegetation_atlas_02_1009_926",
+      "id": "vegetation_atlas_02_410_832",
       "source": "vegetation_atlas_02.png",
-      "path": "vegetation_atlas_02/vegetation_atlas_02_1009_926.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_410_832.png",
+      "bbox": [
+        410,
+        832,
+        89,
+        87
+      ],
+      "width": 89,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_499_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_499_832.png",
+      "bbox": [
+        499,
+        832,
+        115,
+        87
+      ],
+      "width": 115,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_614_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_614_832.png",
+      "bbox": [
+        614,
+        832,
+        103,
+        87
+      ],
+      "width": 103,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_717_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_717_832.png",
+      "bbox": [
+        717,
+        832,
+        96,
+        87
+      ],
+      "width": 96,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_813_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_813_832.png",
+      "bbox": [
+        813,
+        832,
+        118,
+        87
+      ],
+      "width": 118,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_931_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_931_832.png",
+      "bbox": [
+        931,
+        832,
+        119,
+        87
+      ],
+      "width": 119,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1050_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1050_832.png",
+      "bbox": [
+        1050,
+        832,
+        128,
+        87
+      ],
+      "width": 128,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1178_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1178_832.png",
+      "bbox": [
+        1178,
+        832,
+        172,
+        87
+      ],
+      "width": 172,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1350_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1350_832.png",
+      "bbox": [
+        1350,
+        832,
+        186,
+        87
+      ],
+      "width": 186,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_0_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_0_919.png",
+      "bbox": [
+        0,
+        919,
+        147,
+        90
+      ],
+      "width": 147,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_147_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_147_919.png",
+      "bbox": [
+        147,
+        919,
+        132,
+        90
+      ],
+      "width": 132,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_279_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_279_919.png",
+      "bbox": [
+        279,
+        919,
+        118,
+        90
+      ],
+      "width": 118,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_397_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_397_919.png",
+      "bbox": [
+        397,
+        919,
+        107,
+        90
+      ],
+      "width": 107,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_504_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_504_919.png",
+      "bbox": [
+        504,
+        919,
+        123,
+        90
+      ],
+      "width": 123,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_627_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_627_919.png",
+      "bbox": [
+        627,
+        919,
+        96,
+        90
+      ],
+      "width": 96,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_723_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_723_919.png",
+      "bbox": [
+        723,
+        919,
+        145,
+        90
+      ],
+      "width": 145,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_868_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_868_919.png",
+      "bbox": [
+        868,
+        919,
+        141,
+        90
+      ],
+      "width": 141,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1009_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1009_919.png",
       "bbox": [
         1009,
-        926,
-        112,
-        80
+        919,
+        111,
+        90
       ],
-      "width": 112,
-      "height": 80,
+      "width": 111,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1120_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1120_919.png",
+      "bbox": [
+        1120,
+        919,
+        134,
+        90
+      ],
+      "width": 134,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1254_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1254_919.png",
+      "bbox": [
+        1254,
+        919,
+        122,
+        90
+      ],
+      "width": 122,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": false,
+      "collision": null
+    },
+    {
+      "id": "vegetation_atlas_02_1376_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1376_919.png",
+      "bbox": [
+        1376,
+        919,
+        160,
+        90
+      ],
+      "width": 160,
+      "height": 90,
       "anchor": [
         0.5,
         1
@@ -16113,7 +16407,7 @@
       "source": "vegetation_atlas_02.png",
       "sha256": "0480a7bfdb08b70e8af3247cbabc70e10306f6f293bb62fa4b7099d405eddc0d",
       "method": "vegetation reviewed row boxes; provisional mask",
-      "candidates": 74,
+      "candidates": 88,
       "requires_review": true
     }
   ]
