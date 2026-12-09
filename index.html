@@ -146,6 +146,34 @@ streetView=false;
 let wide=false, scenery=null;
 const view=document.createElement('canvas');view.width=400;view.height=240;
 const v=view.getContext('2d');v.imageSmoothingEnabled=false;
+
+/* Extract isolated artwork at runtime from the actual repository sheets.
+   Conservative connected-component segmentation; reject sheet backgrounds and text-sized fragments. */
+const exteriorSprites={house:[],tree:[]};
+function extractExterior(key,type){
+ const im=new Image();
+ im.onload=()=>{
+  const cv=document.createElement('canvas'),ratio=Math.min(1,768/im.naturalWidth);
+  cv.width=Math.round(im.naturalWidth*ratio);cv.height=Math.round(im.naturalHeight*ratio);
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,cv.width,cv.height);
+  const w=cv.width,h=cv.height,raw=cx.getImageData(0,0,w,h),d=raw.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+  const corners=[0,w-1,(h-1)*w,h*w-1].map(i=>[d[i*4],d[i*4+1],d[i*4+2]]);
+  function background(i){const p=i*4;if(d[p+3]<40)return true;return corners.some(c=>Math.abs(d[p]-c[0])+Math.abs(d[p+1]-c[1])+Math.abs(d[p+2]-c[2])<42)}
+  for(let i=0;i<w*h;i++){if(seen[i]||background(i))continue;let head=0,tail=0,minX=w,minY=h,maxX=0,maxY=0;seen[i]=1;queue[tail++]=i;
+   while(head<tail){const j=queue[head++],x=j%w,y=Math.floor(j/w);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+    for(const n of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(n>=0&&!seen[n]&&!background(n)){seen[n]=1;queue[tail++]=n}}
+   const bw=maxX-minX+1,bh=maxY-minY+1;if(bw<24||bh<24||bw>w*.55||bh>h*.65||tail<350||tail/(bw*bh)<.16||bw/bh>2.8||bh/bw>3.5)continue;
+   const sprite=document.createElement('canvas');sprite.width=bw;sprite.height=bh;const sc=sprite.getContext('2d'),out=sc.createImageData(bw,bh);
+   for(let j=0;j<tail;j++){const n=queue[j],p=n*4,q=((Math.floor(n/w)-minY)*bw+n%w-minX)*4;out.data.set(d.subarray(p,p+4),q)}
+   sc.putImageData(out,0,0);exteriorSprites[type].push(sprite);
+  }
+  if(ready&&!c.hidden)draw();
+ };im.src=encodeURIComponent(atlasFiles[key]);
+}
+for(const key of ['architecture','architecture2'])extractExterior(key,'house');
+for(const key of ['vegetation','vegetation2'])extractExterior(key,'tree');
+function paintExteriorSprite(o,x,y,s){const list=exteriorSprites[o.tree?'tree':'house'];if(!list.length)return false;const im=list[Math.abs(o.k)%list.length],height=(o.tree?33:30)*s,width=height*im.width/im.height;v.drawImage(im,Math.round(x-width/2),Math.round(y-height),Math.max(1,Math.round(width)),Math.max(1,Math.round(height)));return true}
+
 function distanceToRoad(x,y){return Math.min(...links.map(([a,b])=>{const A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,t=Math.max(0,Math.min(1,((x-A.x)*dx+(y-A.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-A.x-t*dx,y-A.y-t*dy)}))}
 function populate(){const out=[];for(let i=0;i<links.length;i++){const [a,b]=links[i],A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy),n=Math.max(1,Math.floor(l/40));for(let j=0;j<n;j++)for(const side of [-1,1]){const t=(j+.5)/n,k=i*97+j*7+side+2,x=A.x+dx*t-dy/l*side*25,y=A.y+dy*t+dx/l*side*25;if(distanceToRoad(x,y)<19||out.some(o=>Math.hypot(x-o.x,y-o.y)<23))continue;out.push({x,y,k,tree:rnd(k)>.58})}}return out}
 function rect(x,y,w,h,color){v.fillStyle=color;v.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
@@ -156,11 +184,11 @@ for(let x=Math.floor((p.x-240/z)/12)*12;x<p.x+240/z;x+=12)for(let y=Math.floor((
 v.lineCap='round';v.lineJoin='round';
 for(const [w,color] of [[19,'#a9a68b'],[14,'#d0c6a8'],[10,'#60666a']]){v.strokeStyle=color;v.lineWidth=w*z;for(const [a,b] of links){v.beginPath();v.moveTo(X(nodes.get(a)),Y(nodes.get(a)));v.lineTo(X(nodes.get(b)),Y(nodes.get(b)));v.stroke()}}
 const objects=[...scenery,{x:p.x,y:p.y,hero:true}].filter(o=>X(o)>-45&&X(o)<445&&Y(o)>-30&&Y(o)<290).sort((a,b)=>a.y-b.y);
-for(const o of objects){const x=X(o),y=Y(o),s=z,k=o.k||0;v.fillStyle='#283b2855';v.beginPath();v.ellipse(x+3*s,y, (o.hero?4:13)*s,4*s,0,0,7);v.fill();if(o.hero){rect(x-3*s,y-13*s,6*s,7*s,'#345b85');rect(x-3*s,y-6*s,2*s,6*s,'#30323c');rect(x+s,y-6*s,2*s,6*s,'#30323c');rect(x-3*s,y-19*s,6*s,6*s,'#d7ae82');rect(x-4*s,y-20*s,8*s,3*s,'#503b30');continue}if(o.tree){rect(x-2*s,y-14*s,4*s,14*s,'#654b33');for(let j=0;j<7;j++){const xx=x+(rnd(k+j*3)-.5)*18*s,yy=y-(15+rnd(k+j+9)*12)*s;rect(xx-5*s,yy-5*s,10*s,10*s,['#355739','#4e743e','#72964c'][j%3])}}else{const w=13*s,h=12*s,d=7*s;rect(x-w,y-h,w*2,h,['#c4a481','#b6b9aa','#b88771'][k%3]);poly([[x+w,y],[x+w+d,y-d],[x+w+d,y-h-d],[x+w,y-h]],'#8e7764');poly([[x-w-2*s,y-h],[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s],[x-w+d-2*s,y-h-d]],'#66514b');poly([[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s]],'#493d3b');for(const a of [-8,5]){rect(x+a*s,y-9*s,5*s,5*s,'#e6d4ad');rect(x+(a+1)*s,y-8*s,3*s,3*s,'#537a87')}rect(x-2*s,y-7*s,4*s,7*s,'#594333')}}
+for(const o of objects){const x=X(o),y=Y(o),s=z,k=o.k||0;v.fillStyle='#283b2855';v.beginPath();v.ellipse(x+3*s,y, (o.hero?4:13)*s,4*s,0,0,7);v.fill();if(o.hero){rect(x-3*s,y-13*s,6*s,7*s,'#345b85');rect(x-3*s,y-6*s,2*s,6*s,'#30323c');rect(x+s,y-6*s,2*s,6*s,'#30323c');rect(x-3*s,y-19*s,6*s,6*s,'#d7ae82');rect(x-4*s,y-20*s,8*s,3*s,'#503b30');continue}if(paintExteriorSprite(o,x,y,s))continue;if(o.tree){rect(x-2*s,y-14*s,4*s,14*s,'#654b33');for(let j=0;j<7;j++){const xx=x+(rnd(k+j*3)-.5)*18*s,yy=y-(15+rnd(k+j+9)*12)*s;rect(xx-5*s,yy-5*s,10*s,10*s,['#355739','#4e743e','#72964c'][j%3])}}else{const w=13*s,h=12*s,d=7*s;rect(x-w,y-h,w*2,h,['#c4a481','#b6b9aa','#b88771'][k%3]);poly([[x+w,y],[x+w+d,y-d],[x+w+d,y-h-d],[x+w,y-h]],'#8e7764');poly([[x-w-2*s,y-h],[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s],[x-w+d-2*s,y-h-d]],'#66514b');poly([[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s]],'#493d3b');for(const a of [-8,5]){rect(x+a*s,y-9*s,5*s,5*s,'#e6d4ad');rect(x+(a+1)*s,y-8*s,3*s,3*s,'#537a87')}rect(x-2*s,y-7*s,4*s,7*s,'#594333')}}
 g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);g.font='bold 15px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#26372e';g.fillStyle='#fff2d1';const labels=new Set();for(const e of edges.get(pos)){if(labels.has(e.name))continue;labels.add(e.name);const q=nodes.get(e.id),x=Math.max(65,Math.min(735,(X(q)+200))),y=Math.max(25,Math.min(455,(Y(q)+120)));g.strokeText(e.name,x,y);g.fillText(e.name,x,y)}g.textAlign='left';status.textContent=locations[pos][2]+' · Explore with arrows or tap a direction · Investigate to interact';};
 step=function(dx,dy){if(!ready||c.hidden||document.querySelector('dialog[open]'))return;graphStep(dx,dy/.72)};
 $('zoom').textContent='Zoom out / in';$('zoom').onclick=()=>{wide=!wide;draw()};
-exploreArt.hidden=true;worldArt.hidden=true;
+exploreArt.remove();worldArt.remove();atlasGallery.remove();
 $('exit').onclick=async()=>{streetView=false;await leave()};
 
 </script></html>
