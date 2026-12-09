@@ -1,0 +1,2 @@
+# First test
+Open the sandbox. Move with arrows/WASD/touch or select a floor tile. Walls block movement. Approach the NPC and select Talk. Select Battle to enter a 5x5 encounter. Move one tile, attack adjacent enemy, or wait; enemy responds. Win to gain XP and level. Save, reload, load, reset. Verify on mobile and desktop. Local storage is a provisional implementation, not IndexedDB. No multiplayer or cloud saves.
