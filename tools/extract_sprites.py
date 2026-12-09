@@ -37,6 +37,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     # Provisional lower flower rows mapped from the run-6 review image.
     # Adjacent crowns may cross crop boundaries; no visual approval implied.
     curated["vegetation_atlas_02.png"].extend([[0,488,88,578],[88,488,176,578],[176,488,232,578],[232,488,308,578],[308,488,389,578],[389,488,490,578],[490,488,600,578],[600,488,706,578],[706,488,771,578],[771,488,847,578],[847,488,934,578],[934,488,1033,578],[1033,488,1123,578],[1123,488,1200,578],[0,578,72,650],[72,578,144,650],[144,578,224,650],[224,578,295,650],[295,578,389,650],[389,578,450,650],[450,578,532,650],[532,578,600,650],[600,578,708,650],[708,578,789,650],[789,578,864,650],[864,578,934,650],[934,578,1033,650],[1033,578,1123,650],[1123,578,1200,650]])
+    # Run 7 preview: lower mushrooms, luminous plants, rocks and wood.
+    curated["vegetation_atlas_02.png"].extend([[0,650,137,718],[137,650,200,718],[200,650,260,718],[260,650,320,718],[320,650,390,718],[390,650,480,718],[480,650,560,718],[560,650,635,718],[635,650,727,718],[727,650,820,718],[820,650,920,718],[920,650,1055,718],[1055,650,1200,718],[0,718,115,788],[115,718,218,788],[218,718,310,788],[310,718,394,788],[394,718,490,788],[490,718,565,788],[565,718,678,788],[678,718,788,788],[788,718,875,788],[875,718,980,788],[980,718,1075,788],[1075,718,1200,788]])
     if path.name in curated:
         manual = []
         for l,t,r,b in curated[path.name]:
@@ -69,7 +71,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
         # for grouping; never paint new pixels or alter retained alpha.
-        if path.name in curated and (x,y,bw,bh) in manual:
+        if path.name in curated and (x,y,bw,bh) in manual and not (path.name == "vegetation_atlas_02.png" and y >= round(650*h/800)):
             foreground = (crop[:,:,3] > 32).astype(np.uint8)
             grouped = cv2.morphologyEx(foreground, cv2.MORPH_CLOSE, np.ones((5,5),np.uint8))
             count, groups, sizes, _ = cv2.connectedComponentsWithStats(grouped,8)
