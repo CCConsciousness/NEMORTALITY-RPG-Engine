@@ -184,12 +184,39 @@ walls.forEach((m,i)=>atlasSurface(i%2?'architecture2':'architecture',m,['#c3a080
 atlasSurface('architecture2',roof,'#62504a');
 leaves.forEach((m,i)=>{m.color.set(0xffffff);atlasSurface('vegetation',m,['#375b39','#547b45','#78964e'][i]);});
 Promise.all(atlasSurfaceJobs).then(()=>{if(ready&&!c.hidden&&streetView)draw()});
+// Shared low-poly neighborhood detail kit; deterministic placement.
+const detailMaterials={hedge:material(0x426b35),wood:material(0x9a7650),white:material(0xe6ddc3),metal:material(0x46535a),flower:material(0xd99a68),drive:material(0x9c9990),dark:material(0x303b40)};
+const detailGeo=new T.BoxGeometry(1,1,1);
+function detailBox(parent,mat,x,y,z,w,h,d){const m=new T.Mesh(detailGeo,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.receiveShadow=true;parent.add(m);return m}
+function landscapeHouse(group,k){
+ const M=detailMaterials;
+ detailBox(group,M.drive,4,.04,10,4,.08,12);
+ detailBox(group,M.drive,0,.05,9,1.5,.1,9);
+ for(const side of [-1,1]){
+ for(let i=0;i<4;i++){detailBox(group,M.hedge,side*(2.7+i*1.1),.48,7,1.05,.96,1.1);
+ if((k+i)%3===0)detailBox(group,M.flower,side*(2.7+i*1.1),1.02,7,.3,.22,.3);}
+ }
+ if(k%2===0){for(let i=0;i<6;i++)detailBox(group,M.wood,-8,.65,-4+i*2,.15,1.3,.15);
+ for(const y of [.4,.95])detailBox(group,M.wood,-8,y,1,.12,.12,10);}
+ detailBox(group,M.metal,-3,.7,14,.12,1.4,.12);detailBox(group,M.dark,-3,1.4,14,.65,.45,.35);
+ if(k%3===0){detailBox(group,M.metal,4,.65,10,2.1,.8,4.2);detailBox(group,M.dark,4,1.25,10,1.8,.65,2.1);
+ for(const x of [3,5])for(const z of [8.7,11.3])detailBox(group,M.dark,x,.35,z,.35,.65,.7);}
+}
+// A pixel-painted panoramic sky, independent of geometry and camera position.
+const skyCanvas=document.createElement('canvas');skyCanvas.width=512;skyCanvas.height=256;
+const skyCtx=skyCanvas.getContext('2d');const skyGradient=skyCtx.createLinearGradient(0,0,0,256);
+skyGradient.addColorStop(0,'#426f9c');skyGradient.addColorStop(.48,'#9ac6d8');skyGradient.addColorStop(.65,'#e0d8b9');skyGradient.addColorStop(1,'#8b9b77');skyCtx.fillStyle=skyGradient;skyCtx.fillRect(0,0,512,256);
+for(let i=0;i<24;i++){const x=rnd(i+820)*512,y=38+rnd(i+910)*70,w=12+rnd(i+730)*55;for(let j=0;j<7;j++){const xx=Math.floor((x+j*w/8)/2)*2,yy=Math.floor((y-rnd(i*9+j)*9)/2)*2;skyCtx.fillStyle=j%3===0?'#c3d7dc':'#e6e5d5';skyCtx.fillRect(xx,yy,w/3,4+j%3*2);}}
+const skyTexture=new T.CanvasTexture(skyCanvas);skyTexture.mapping=T.EquirectangularReflectionMapping;skyTexture.colorSpace=T.SRGBColorSpace;skyTexture.magFilter=T.NearestFilter;scene.background=skyTexture;
 const chunks=new Map(),chunkSize=96,activeRadius=190;let ground=null,activeRoot=scene;
 const sharedGeometry=new Map();function cachedGeometry(geo){const key=geo.type+JSON.stringify(geo.parameters);if(sharedGeometry.has(key)){geo.dispose();return sharedGeometry.get(key)}sharedGeometry.set(key,geo);return geo}
-function clearChunks(){for(const group of chunks.values()){scene.remove(group);group.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}chunks.clear();for(const geo of sharedGeometry.values())geo.dispose();sharedGeometry.clear();if(ground){scene.remove(ground);ground.geometry.dispose();ground=null}}
+function clearChunks(){for(const group of chunks.values()){scene.remove(group);group.traverse(o=>{if(o.isMesh&&o.geometry!==detailGeo)o.geometry.dispose()})}chunks.clear();for(const geo of sharedGeometry.values())geo.dispose();sharedGeometry.clear();if(ground){scene.remove(ground);ground.geometry.dispose();ground=null}}
 const descriptors=[];let indexed=false;
 function indexWorld(){if(indexed)return;indexed=true;const occupied=[];for(let i=0;i<links.length;i++){const [a,b]=links[i],u=nodes.get(a),v=nodes.get(b),dx=v.x-u.x,dz=v.y-u.y,l=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);const pieces=Math.ceil(l/48);for(let j=0;j<pieces;j++){const t=(j+.5)/pieces;descriptors.push({type:'road',x:u.x+dx*t,z:u.y+dz*t,l:l/pieces+1,angle})}for(let j=0;j<Math.max(1,Math.floor(l/45));j++)for(const side of [-1,1]){const t=(j+.5)/Math.max(1,Math.floor(l/45)),x=u.x+dx*t-dz/l*side*25,z=u.y+dz*t+dx/l*side*25,k=i*97+j*7+side+2;if(occupied.some(p=>Math.hypot(x-p[0],z-p[1])<23))continue;const nearRoad=links.some(([aa,bb])=>{const A=nodes.get(aa),B=nodes.get(bb),vx=B.x-A.x,vy=B.y-A.y,q=Math.max(0,Math.min(1,((x-A.x)*vx+(z-A.y)*vy)/(vx*vx+vy*vy)));return Math.hypot(x-A.x-q*vx,z-A.y-q*vy)<19});if(nearRoad)continue;occupied.push([x,z]);descriptors.push({type:rnd(k)>.63?'tree':'house',x,z,k,angle:Math.atan2(dz*side,-dx*side)})}}}
-function build3(){indexWorld();const p=nodes.get(pos);if(!ground)ground=box(600,.5,600,grass,p.x,-.35,p.y);ground.position.set(p.x,-.35,p.y);const needed=new Map();for(const d of descriptors){const cx=Math.floor(d.x/chunkSize),cz=Math.floor(d.z/chunkSize),key=cx+','+cz;if(Math.hypot((cx+.5)*chunkSize-p.x,(cz+.5)*chunkSize-p.y)>activeRadius+chunkSize*.72)continue;if(!needed.has(key))needed.set(key,[]);needed.get(key).push(d)}for(const [key,group] of chunks){if(!needed.has(key)){scene.remove(group);group.traverse(o=>{if(o.isMesh)o.geometry.dispose()});chunks.delete(key)}}for(const [key,items] of needed){if(chunks.has(key))continue;const group=new T.Group();scene.add(group);chunks.set(key,group);for(const d of items){if(d.type==='road'){for(const [width,height,mat] of [[17,.1,sidewalk],[12,.14,asphalt]]){const m=box(width,height,d.l,mat,d.x,height/2,d.z,group);m.rotation.y=d.angle}for(const side of [-1,1]){const curb=box(.28,.22,Math.max(1,d.l-8),trim,d.x+Math.cos(d.angle)*side*6.2,.11,d.z-Math.sin(d.angle)*side*6.2,group);curb.rotation.y=d.angle}}else if(d.type==='house'){const h=house(d.x,d.z,d.angle,d.k);group.add(h)}else{const before=new Set(scene.children);tree(d.x,d.z,d.k);for(const obj of [...scene.children])if(!before.has(obj))group.add(obj)}}}}
+function build3(){indexWorld();const p=nodes.get(pos);if(!ground)ground=box(600,.5,600,grass,p.x,-.35,p.y);ground.position.set(p.x,-.35,p.y);const needed=new Map();for(const d of descriptors){const cx=Math.floor(d.x/chunkSize),cz=Math.floor(d.z/chunkSize),key=cx+','+cz;if(Math.hypot((cx+.5)*chunkSize-p.x,(cz+.5)*chunkSize-p.y)>activeRadius+chunkSize*.72)continue;if(!needed.has(key))needed.set(key,[]);needed.get(key).push(d)}for(const [key,group] of chunks){if(!needed.has(key)){scene.remove(group);group.traverse(o=>{if(o.isMesh&&o.geometry!==detailGeo)o.geometry.dispose()});chunks.delete(key)}}for(const [key,items] of needed){if(chunks.has(key))continue;const group=new T.Group();scene.add(group);chunks.set(key,group);for(const d of items){if(d.type==='road'){for(const [width,height,mat] of [[17,.1,sidewalk],[12,.14,asphalt]]){const m=box(width,height,d.l,mat,d.x,height/2,d.z,group);m.rotation.y=d.angle}for(const side of [-1,1]){const curb=box(.28,.22,Math.max(1,d.l-8),trim,d.x+Math.cos(d.angle)*side*6.2,.11,d.z-Math.sin(d.angle)*side*6.2,group);curb.rotation.y=d.angle}}else if(d.type==='house'){const h=house(d.x,d.z,d.angle,d.k);group.add(h);landscapeHouse(h,d.k)}else{const before=new Set(scene.children);tree(d.x,d.z,d.k);for(const obj of [...scene.children])if(!before.has(obj))group.add(obj)}}}}
+// Repeat ground and road surface textures in world scale rather than stretching one tile.
+function repeatSurfaces(){for(const [m,n] of [[grass,100],[asphalt,5],[sidewalk,5]]){if(!m.map)continue;m.map.wrapS=m.map.wrapT=T.RepeatWrapping;m.map.repeat.set(n,n);m.map.needsUpdate=true;}}
+repeatSurfaces();Promise.all(atlasSurfaceJobs).then(()=>{repeatSurfaces();if(ready&&!c.hidden&&streetView)draw()});
 const previous=draw;function render(){if(!ready||c.hidden||!streetView){renderer.domElement.style.display='none';c.style.display='';clearChunks();previous();return}build3();previous();const p=nodes.get(pos);sun.position.set(p.x-55,85,p.y+35);sun.target.position.set(p.x,0,p.y);sun.target.updateMatrixWorld();camera.position.set(p.x,2.8,p.y);camera.lookAt(p.x+Math.cos(heading)*30,2.8,p.y+Math.sin(heading)*30);renderer.render(scene,camera);c.style.display='none';renderer.domElement.style.display='block'}
 draw=render;renderer.domElement.addEventListener('pointerup',()=>{const b=[...$('controls').querySelectorAll('button')].find(b=>b.textContent==='Investigate');b?.click()});const home=$('home').onclick;$('home').onclick=()=>{home();clearChunks();renderer.domElement.style.display='none';c.style.display=''};if(ready&&!c.hidden)draw();
 })();
