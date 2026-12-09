@@ -1,0 +1,25 @@
+name: Sprite Factory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*atlas*.png'
+      - 'tools/extract_sprites.py'
+      - '.github/workflows/sprite-factory.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow numpy opencv-python-headless
+      - run: python tools/extract_sprites.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sprite-candidates
+          path: sprite-candidates/
+          if-no-files-found: error
