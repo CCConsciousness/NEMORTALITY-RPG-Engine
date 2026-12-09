@@ -1,0 +1,8 @@
+import Phaser from 'phaser';
+import {move} from '../engine/grid.js';
+import map from '../campaigns/genesis/map.json';
+const size=64;let position={...map.spawn};let scene;let avatar;const status=document.querySelector('#status');
+function step(dx,dy){if(!scene)return;const next=move(map.tiles,position,dx,dy);const blocked=next===position;position=next;avatar.setPosition((position.x+.5)*size,(position.y+.5)*size);status.textContent=blocked?'Blocked by terrain':`Position: ${position.x}, ${position.y}`;}
+class Sandbox extends Phaser.Scene{create(){scene=this;const g=this.add.graphics();map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{g.fillStyle(tile?0x35433e:0x67815a);g.fillRect(x*size,y*size,size-1,size-1);if(tile){g.fillStyle(0x53615b);g.fillRect(x*size+8,y*size+8,size-17,size-17);}}));avatar=this.add.rectangle((position.x+.5)*size,(position.y+.5)*size,32,32,0xe8c36a).setStrokeStyle(3,0xffffff);status.textContent='Ready';const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};this.input.keyboard.on('keydown',e=>{if(e.target instanceof HTMLButtonElement&&e.key===' ')return;const d=keys[e.key]||keys[e.key.toLowerCase()];if(d){e.preventDefault();step(...d);}});}}
+new Phaser.Game({type:Phaser.AUTO,parent:'game',width:map.tiles[0].length*size,height:map.tiles.length*size,backgroundColor:'#111817',scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:Sandbox});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>step(...b.dataset.dir.split(',').map(Number))));
