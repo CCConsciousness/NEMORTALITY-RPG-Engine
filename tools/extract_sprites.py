@@ -30,7 +30,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     # Keep the rest as unapproved heuristic candidates until individually mapped.
     curated = {
         "vegetation_atlas.png": [(0,0,309,240),(309,0,532,240),(532,0,750,240),(750,0,958,240),(958,0,1200,246)],
-        "vegetation_atlas_02.png": [(0,0,207,164),(207,0,369,164),(369,0,540,164),(540,0,706,164),(706,0,858,164),(858,0,1012,164),(1012,0,1200,171)]
+        "vegetation_atlas_02.png": [(0,0,207,164),(207,0,369,164),(369,0,540,164),(540,0,706,164),(706,0,858,164),(858,0,1012,164),(1012,0,1200,171), (0,164,151,296),(151,164,274,296),(274,164,421,301),(421,164,608,301),(608,164,751,301),(751,171,898,301),(898,171,1033,301),(1033,171,1200,301), (0,301,136,402),(136,301,267,402),(267,301,391,402),(391,301,529,402),(529,301,657,402),(657,301,778,402),(778,301,895,402),(895,301,1003,402),(1003,301,1104,402),(1104,301,1200,402)]
     }
     if path.name in curated:
         manual = []
@@ -41,7 +41,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         # candidates are not evidence of completeness.
         boxes = [b for b in boxes if not any(b[0]<x+bw and b[0]+b[2]>x and b[1]<y+bh and b[1]+b[3]>y for x,y,bw,bh in manual)]
         boxes = manual + boxes
-        method = "vegetation reviewed first-row boxes; provisional mask"
+        method = "vegetation reviewed row boxes; provisional mask"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
