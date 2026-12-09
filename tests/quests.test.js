@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {freshCharacter} from '../engine/consciousness.js';import {freshQuests,availableQuests,acceptQuest,deferQuest,resolveQuest} from '../engine/quests.js';
+const w={day:1,hour:10},id='park-kindness';
+test('quests depend on location and time',()=>{const s=freshQuests();assert.equal(availableQuests(s,w,'park').length,1);assert.equal(availableQuests(s,{day:1,hour:2},'park').length,0);assert.equal(acceptQuest(s,id,w,'school'),s);});
+test('defer without penalty and return next day',()=>{const s=deferQuest(freshQuests(),id,w);assert.equal(availableQuests(s,w,'park').length,0);assert.equal(availableQuests(s,{...w,day:2},'park').length,1);});
+test('branching outcomes are applied only once',()=>{const s=acceptQuest(freshQuests(),id,w,'park'),c=freshCharacter();const a=resolveQuest(s,c,id,'help',w,'park');assert.equal(a.character.traits.compassion,52);assert.equal(a.state.completed.length,1);assert.equal(resolveQuest(a.state,a.character,id,'help',w,'park').character,a.character);assert.equal(resolveQuest(s,c,id,'leave',w,'park').character.traits.compassion,50);});
