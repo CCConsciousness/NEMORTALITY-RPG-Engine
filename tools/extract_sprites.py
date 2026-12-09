@@ -43,15 +43,24 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         boxes = [b for b in boxes if not any(b[0]<x+bw and b[0]+b[2]>x and b[1]<y+bh and b[1]+b[3]>y for x,y,bw,bh in manual)]
         boxes = manual + boxes
         method = "vegetation reviewed row boxes; provisional mask"
+    # Six opaque sky panels: conservative interior rectangles exclude ornamental corners.
+    sky_names = ["day", "storm", "sunset", "moon", "aurora", "cosmos"]
+    is_sky = path.name == "sky_atlas(2).png"
+    if is_sky:
+        boxes = []
+        for l,t,r,b in [(44,44,355,254),(444,44,755,254),(844,44,1155,254),(44,340,355,552),(444,340,755,552),(844,340,1155,552)]:
+            x,y = round(l*w/1200),round(t*h/600)
+            boxes.append((x,y,round(r*w/1200)-x,round(b*h/600)-y))
+        method = "six reviewed sky interior rectangles; provisional"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
     preview = im.copy()
     draw = ImageDraw.Draw(preview)
-    for x,y,bw,bh in boxes:
-        ident = f"{slug}_{x}_{y}"
+    for index,(x,y,bw,bh) in enumerate(boxes):
+        ident = f"sky_{sky_names[index]}" if is_sky else f"{slug}_{x}_{y}"
         crop = a[y:y+bh,x:x+bw].copy()
-        if not has_alpha:
+        if not has_alpha and not is_sky:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
@@ -67,7 +76,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
-        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category=slug.split("_atlas")[0],approved=False,collision=None))
+        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="sky_panel" if is_sky else "sprite_candidate",approved=False,collision=None))
     preview.thumbnail((1200,1200))
     preview.save(folder/"review.png")
     reports.append(dict(source=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),method=method,candidates=len(boxes),requires_review=True))
