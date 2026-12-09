@@ -7,7 +7,7 @@ on:
       - 'tools/extract_sprites.py'
       - '.github/workflows/sprite-factory.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -23,3 +23,14 @@ jobs:
           name: sprite-candidates
           path: sprite-candidates/
           if-no-files-found: error
+
+      - name: Publish provisional sprite candidates
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "sprite-factory[bot]"
+          git config user.email "sprite-factory[bot]@users.noreply.github.com"
+          git add sprite-candidates/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish generated provisional sprite candidates"
+          git pull --rebase origin main
+          git push origin HEAD:main
