@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {freshWorld,advanceWorld,worldView,restWorld,restoreWorld} from '../engine/living-world.js';
+test('clock and schedule',()=>{const s=freshWorld();assert.equal(worldView(s).schoolOpen,false);assert.equal(worldView(advanceWorld(s,60)).schoolOpen,true);assert.equal(worldView(advanceWorld(s,780)).phase,'night');assert.equal(s.minute,420);});
+test('rest and deterministic weather',()=>{const s=restWorld(freshWorld());assert.equal(worldView(s).day,2);assert.equal(worldView(s).hour,7);assert.deepEqual(worldView(s),worldView(restoreWorld(JSON.parse(JSON.stringify(s)))));assert.throws(()=>advanceWorld(s,-1));});
