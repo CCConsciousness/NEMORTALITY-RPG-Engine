@@ -1,0 +1,2 @@
+# Sprite QA pass 2
+Run 48342701565 succeeded; artifact 16303888732 downloaded and registry inspected: 715 candidates, 13 sources. Vegetation atlas 02 review image visually inspected: second and third rows missing after overlap filtering. Added 17 provisional crop regions for these rows. Palm and birch crowns cross row boundaries; rectangular crops can clip crowns or include adjacent foliage, so all remain unapproved. Next pass must inspect individual alpha crops and use object-specific masks for crossing crowns. No live rendering or source artwork changed.
