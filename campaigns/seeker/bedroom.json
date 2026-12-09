@@ -1,0 +1,58 @@
+{
+  "id": "home_bedroom_001",
+  "status": "design",
+  "reference": "User supplied bedroom photographs; do not publish originals",
+  "objects": [
+    {
+      "id": "closet_shelf",
+      "action": "library",
+      "collection": "general"
+    },
+    {
+      "id": "nightstand",
+      "action": "library",
+      "collection": "advanced"
+    },
+    {
+      "id": "poem_poster",
+      "action": "read",
+      "text": "7, 11, 7 for my Love\n\nMountain grows taller when you walk by,\nWhile Oak Tree stretches his limbs just to say \"Hi\".\n\nCloud weeps rain when you are sad,\nSo the Suns of solar systems glow bright when your glad.\n\nRiver runs dry when you walk away,\nNo need to be present when your graciousness is at bay.\n\nMoon tilts to hear your steps clatter,\nSo quick to lean in like Jill's Jake on the ladder.\n\nWild Rose blossoms when your breast beats,\nWhile wherever you go Bird brings the best of her treats.\n\nLoyal Lilly leaps from under fat frog,\nTo make mat for your feet, \"Oh so sweet\" said Log.\n\nOceans of Love have I for you,\nWhile I wait in the sudden silence waiting for \"I do\".\n\n— Shawn Malzahn"
+    },
+    {
+      "id": "desk",
+      "action": "journal"
+    },
+    {
+      "id": "whiteboards",
+      "action": "notes"
+    },
+    {
+      "id": "globe",
+      "action": "world_map"
+    },
+    {
+      "id": "chest",
+      "action": "artifact_storage"
+    },
+    {
+      "id": "crystal_lamp",
+      "action": "reflection"
+    },
+    {
+      "id": "bed",
+      "action": "rest"
+    },
+    {
+      "id": "dresser",
+      "action": "clothing"
+    },
+    {
+      "id": "door",
+      "action": "exit"
+    }
+  ],
+  "library": {
+    "initialBooks": [],
+    "placement": "Render acquired books in their assigned collection; persist book IDs in player save; prevent duplicates; allow reading from shelf."
+  }
+}
