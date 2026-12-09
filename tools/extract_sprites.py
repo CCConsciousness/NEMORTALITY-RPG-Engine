@@ -14,7 +14,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     a = np.array(im)
     h,w = a.shape[:2]
     # Existing alpha is preferred. Otherwise estimate a uniform border background.
-    if np.any(a[:,:,3] < 128):
+    has_alpha = np.any(a[:,:,3] < 128)
+    if has_alpha:
         mask = (a[:,:,3] > 32).astype(np.uint8)
         method = "alpha"
     else:
@@ -50,8 +51,20 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     for x,y,bw,bh in boxes:
         ident = f"{slug}_{x}_{y}"
         crop = a[y:y+bh,x:x+bw].copy()
-        if method != "alpha":
+        if not has_alpha:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
+        # Reviewed vegetation crops contain stray adjacent-row fragments.
+        # Select the dominant connected silhouette using a closed mask only
+        # for grouping; never paint new pixels or alter retained alpha.
+        if path.name in curated and (x,y,bw,bh) in manual:
+            foreground = (crop[:,:,3] > 32).astype(np.uint8)
+            grouped = cv2.morphologyEx(foreground, cv2.MORPH_CLOSE, np.ones((5,5),np.uint8))
+            count, groups, sizes, _ = cv2.connectedComponentsWithStats(grouped,8)
+            if count > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                keep = cv2.dilate((groups == main).astype(np.uint8),np.ones((3,3),np.uint8))
+                crop[:,:,3] = np.where(keep, crop[:,:,3], 0)
+            # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category=slug.split("_atlas")[0],approved=False,collision=None))
