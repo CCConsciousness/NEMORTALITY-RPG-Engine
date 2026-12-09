@@ -176,32 +176,21 @@ let wide=false, scenery=null;let walk=null,walkFrame=0,walkPhase=0;
 const view=document.createElement('canvas');view.width=400;view.height=240;
 const v=view.getContext('2d');v.imageSmoothingEnabled=false;
 
-/* Extract isolated artwork at runtime from the actual repository sheets.
-   Conservative connected-component segmentation; reject sheet backgrounds and text-sized fragments. */
+/* Prepared sprite registry: bounded, deterministic provisional selection. */
 const exteriorSprites={house:[],tree:[]};
-function extractExterior(key,type){
- const im=new Image();
- im.onload=()=>{
-  const cv=document.createElement('canvas'),ratio=Math.min(1,768/im.naturalWidth);
-  cv.width=Math.round(im.naturalWidth*ratio);cv.height=Math.round(im.naturalHeight*ratio);
-  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,cv.width,cv.height);
-  const w=cv.width,h=cv.height,raw=cx.getImageData(0,0,w,h),d=raw.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
-  const corners=[0,w-1,(h-1)*w,h*w-1].map(i=>[d[i*4],d[i*4+1],d[i*4+2]]);
-  function background(i){const p=i*4;if(d[p+3]<40)return true;return corners.some(c=>Math.abs(d[p]-c[0])+Math.abs(d[p+1]-c[1])+Math.abs(d[p+2]-c[2])<42)}
-  for(let i=0;i<w*h;i++){if(seen[i]||background(i))continue;let head=0,tail=0,minX=w,minY=h,maxX=0,maxY=0;seen[i]=1;queue[tail++]=i;
-   while(head<tail){const j=queue[head++],x=j%w,y=Math.floor(j/w);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
-    for(const n of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(n>=0&&!seen[n]&&!background(n)){seen[n]=1;queue[tail++]=n}}
-   const bw=maxX-minX+1,bh=maxY-minY+1;if(bw<24||bh<24||bw>w*.55||bh>h*.65||tail<350||tail/(bw*bh)<.16||bw/bh>2.8||bh/bw>3.5)continue;
-   const sprite=document.createElement('canvas');sprite.width=bw;sprite.height=bh;const sc=sprite.getContext('2d'),out=sc.createImageData(bw,bh);
-   for(let j=0;j<tail;j++){const n=queue[j],p=n*4,q=((Math.floor(n/w)-minY)*bw+n%w-minX)*4;out.data.set(d.subarray(p,p+4),q)}
-   sc.putImageData(out,0,0);exteriorSprites[type].push(sprite);
-  }
-  if(ready&&!c.hidden)draw();
- };im.src=encodeURIComponent(atlasFiles[key]);
+async function loadExteriorSprites(){
+ try{
+ const response=await fetch('./sprite-candidates/registry.json');if(!response.ok)throw Error('Sprite registry unavailable');
+ const registry=await response.json();
+ for(const [type,category] of [['house','architecture'],['tree','vegetation']]){
+ const candidates=registry.sprites.filter(e=>e.category===category&&e.asset_type==='sprite_candidate'&&e.width>=75&&e.height>=85&&e.width/e.height>=.45&&e.width/e.height<=1.65&&/^[a-z0-9_]+\/[a-z0-9_]+\.png$/.test(e.path));
+ const selected=candidates.sort((a,b)=>Number(b.approved)-Number(a.approved)||b.width*b.height-a.width*a.height).slice(0,12);
+ exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=()=>{if(ready&&!c.hidden)draw()};im.src='./sprite-candidates/'+e.path;return im});
+ }
+ }catch(error){console.warn('Prepared sprites unavailable; using fallback scenery',error)}
 }
-for(const key of ['architecture','architecture2'])extractExterior(key,'house');
-for(const key of ['vegetation','vegetation2'])extractExterior(key,'tree');
-function paintExteriorSprite(o,x,y,s){const list=exteriorSprites[o.tree?'tree':'house'];if(!list.length)return false;const im=list[Math.abs(o.k)%list.length],height=(o.tree?43:46)*s,width=height*im.width/im.height;v.drawImage(im,Math.round(x-width/2),Math.round(y-height),Math.max(1,Math.round(width)),Math.max(1,Math.round(height)));return true}
+void loadExteriorSprites();
+function paintExteriorSprite(o,x,y,s){const list=exteriorSprites[o.tree?'tree':'house'];if(!list.length)return false;const im=list[Math.abs(o.k)%list.length];if(!im.complete||!im.naturalWidth)return false;const height=(o.tree?43:46)*s,width=height*im.naturalWidth/im.naturalHeight;v.drawImage(im,Math.round(x-width/2),Math.round(y-height),Math.max(1,Math.round(width)),Math.max(1,Math.round(height)));return true}
 
 function distanceToRoad(x,y){return Math.min(...links.map(([a,b])=>{const A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,t=Math.max(0,Math.min(1,((x-A.x)*dx+(y-A.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-A.x-t*dx,y-A.y-t*dy)}))}
 function populate(){const out=[];for(let i=0;i<links.length;i++){const [a,b]=links[i],A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy),n=Math.max(1,Math.floor(l/65));for(let j=0;j<n;j++)for(const side of [-1,1]){const t=(j+.5)/n,k=i*97+j*7+side+2,x=A.x+dx*t-dy/l*side*38,y=A.y+dy*t+dx/l*side*38;if(distanceToRoad(x,y)<29||out.some(o=>Math.hypot(x-o.x,y-o.y)<46))continue;out.push({x,y,k,tree:rnd(k)>.58})}}return out}
