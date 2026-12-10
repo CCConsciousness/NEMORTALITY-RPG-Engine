@@ -191,7 +191,7 @@ async function loadExteriorSprites(){
  for(const [type,category] of [['house','architecture'],['tree','vegetation'],['prop','props'],['resident','entities']]){
  const candidates=registry.sprites.filter(e=>e.category===category&&e.asset_type==='sprite_candidate'&&e.width>=55&&e.height>=55&&e.width/e.height>=.45&&e.width/e.height<=1.8&&/^[a-z0-9_]+\/[a-z0-9_]+\.png$/.test(e.path));
  const eligible=candidates.filter(e=>{const ratio=e.width/e.height;return type==='house'?e.source==='architecture_atlas.png'&&e.bbox[1]<200&&e.width>=140&&e.width<=210:type==='tree'?e.bbox[1]>=300&&e.bbox[1]<550&&e.height>=190&&e.width<=220:type==='resident'?e.source==='entities_atlas(1).png'&&e.bbox[1]<40&&ratio<=.75:e.width<=130&&e.height<=180});
- const pool=eligible.filter(e=>e.approved||assetRoot.includes('sprite-candidates'));
+ const pool=(eligible.length?eligible:candidates).filter(e=>e.approved||assetRoot.includes('sprite-candidates'));
  const selected=pool.sort((a,b)=>a.id.localeCompare(b.id)).slice(0,type==='prop'?16:24);
  exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.onerror=queueSpriteRedraw;im.spriteMeta=e;im.src=assetRoot+e.path;return im});
  }
@@ -260,7 +260,7 @@ function paintSeeker(x,y,s){
 }
 function rect(x,y,w,h,color){v.fillStyle=color;v.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
 function poly(points,color){v.fillStyle=color;v.beginPath();points.forEach(([x,y],i)=>i?v.lineTo(Math.round(x),Math.round(y)):v.moveTo(Math.round(x),Math.round(y)));v.closePath();v.fill()}
-draw=function(){if(!ready||c.hidden)return;if(!scenery)scenery=populate();const p=walk?walk.point:nodes.get(pos),z=wide?.55:2.05,cam=walk?walk.camera:p,X=q=>200+(q.x-cam.x)*z,Y=q=>120+(q.y-cam.y)*z*.72;
+function renderExterior(){if(!ready||c.hidden)return;if(!scenery)scenery=populate();const p=walk?walk.point:nodes.get(pos),z=wide?.55:2.05,cam=walk?walk.camera:p,X=q=>200+(q.x-cam.x)*z,Y=q=>120+(q.y-cam.y)*z*.72;
 v.clearRect(0,0,400,240);
 v.fillStyle='#627b48';v.fillRect(0,0,400,240);
 // Stable world-space pixel texture, independent of camera position.
@@ -285,7 +285,8 @@ v.save();const tint=light.phase==='night'?'rgba(15,25,67,.48)':light.phase==='da
 if(light.weather!=='clear'){v.fillStyle=light.weather==='rain'?'rgba(64,83,105,.23)':'rgba(113,126,140,.13)';v.fillRect(0,0,400,240)}
 if(light.phase==='night'||light.phase==='dusk'){v.globalCompositeOperation='screen';for(const lot of scenery.lots||[]){const x=X(lot),y=Y(lot)-12*z;if(x< -40||x>440||y< -40||y>280)continue;const radius=16*z,glow=v.createRadialGradient(x,y,0,x,y,radius);glow.addColorStop(0,'rgba(255,196,95,.26)');glow.addColorStop(1,'rgba(255,196,95,0)');v.fillStyle=glow;v.fillRect(x-radius,y-radius,radius*2,radius*2)}}
 v.restore();
-g.clearRect(0,0,800,480);g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);const loaded=Object.values(exteriorSprites).flat().filter(im=>im.complete&&im.naturalWidth).length;status.textContent=locations[pos][2]+' · '+clockLabel(s.world);};
+g.clearRect(0,0,800,480);g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);const loaded=Object.values(exteriorSprites).flat().filter(im=>im.complete&&im.naturalWidth).length;status.textContent=locations[pos][2]+' · '+clockLabel(s.world);}
+draw=function(){if(!ready||c.hidden)return;try{renderExterior()}catch(error){console.error('Exterior render failure',error);g.globalAlpha=1;g.fillStyle='#243a30';g.fillRect(0,0,800,480);g.fillStyle='#f3e5bd';g.font='20px system-ui';g.fillText('Exterior rendering error',20,40);status.textContent='Exterior error: '+String(error.message||error);}};
 // Persistent residents share the existing social engine and game clock.
 const residentNames=['Maya','Eli','Jordan','Sam','Alex','Riley','Morgan','Casey'];
 const residentRoles=['student','neighbor','gardener','commuter'];
