@@ -181,24 +181,24 @@ const view=document.createElement('canvas');view.width=400;view.height=240;
 const v=view.getContext('2d');v.imageSmoothingEnabled=false;
 
 /* Prepared sprite registry: bounded, deterministic provisional selection. */
-const exteriorSprites={house:[],tree:[],prop:[],terrain:[]};
+const exteriorSprites={house:[],tree:[],prop:[],resident:[]};
 let spriteRedrawPending=false;function queueSpriteRedraw(){if(spriteRedrawPending)return;spriteRedrawPending=true;requestAnimationFrame(()=>{spriteRedrawPending=false;if(ready&&!c.hidden&&!document.hidden)draw()})}
 async function loadExteriorSprites(){
  try{
  const response=await fetch('./sprite-candidates/registry.json');if(!response.ok)throw Error('Sprite registry unavailable');
  const registry=await response.json();
- for(const [type,category] of [['house','architecture'],['tree','vegetation'],['prop','props'],['terrain','terrain']]){
+ for(const [type,category] of [['house','architecture'],['tree','vegetation'],['prop','props'],['resident','entities']]){
  const candidates=registry.sprites.filter(e=>e.category===category&&e.asset_type==='sprite_candidate'&&e.width>=55&&e.height>=55&&e.width/e.height>=.45&&e.width/e.height<=1.8&&/^[a-z0-9_]+\/[a-z0-9_]+\.png$/.test(e.path));
- const selected=candidates.sort((a,b)=>Number(b.approved)-Number(a.approved)||b.width*b.height-a.width*a.height).slice(0,type==='terrain'?4:type==='prop'?8:16);
+ const preferred=candidates.filter(e=>e.approved);const pool=preferred.length?preferred:candidates.filter(e=>type==='house'?e.source==='architecture_atlas.png'&&e.bbox[1]<200&&e.width>=140&&e.width<=210:type==='tree'?e.bbox[1]>=300&&e.bbox[1]<550&&e.height>=190&&e.width<=220:type==='resident'?e.source==='entities_atlas_1.png'&&e.bbox[1]<40&&e.width<=100:e.width<=130&&e.height<=180);const selected=pool.slice(0,type==='resident'?12:type==='prop'?8:12);
  exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.src='./sprite-candidates/'+e.path;return im});
  }
  }catch(error){console.warn('Prepared sprites unavailable; using fallback scenery',error)}
 }
 void loadExteriorSprites();
 const occlusionFade=new WeakMap();
-function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;return {im,x:x-w/2,y:y-h,w,h}}
+function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='resident'?21:o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;return {im,x:x-w/2,y:y-h,w,h}}
 function paintExteriorSprite(o,x,y,z){const b=spriteBounds(o,x,y,z);if(!b.im?.complete||!b.im.naturalWidth)return false;v.drawImage(b.im,Math.round(b.x),Math.round(b.y),Math.max(1,Math.round(b.w)),Math.max(1,Math.round(b.h)));return true}
-function foregroundOpacity(o,x,y,z,hero){if(o.hero||o.kind==='prop')return 1;const b=spriteBounds(o,x,y,z),hx=hero.x,hy=hero.y;const overlap=Math.max(0,Math.min(b.x+b.w,hx+5*z)-Math.max(b.x,hx-5*z))*Math.max(0,Math.min(b.y+b.h,hy)-Math.max(b.y,hy-20*z));const hides=o.y>hero.worldY&&overlap>18*z*z;const target=hides?.38:1;const old=occlusionFade.get(o)??1;const next=Math.abs(old-target)<.025?target:old+(target-old)*.35;occlusionFade.set(o,next);return next}
+function foregroundOpacity(o,x,y,z,hero){if(o.hero||o.kind==='prop'||o.kind==='resident')return 1;const b=spriteBounds(o,x,y,z),hx=hero.x,hy=hero.y;const overlap=Math.max(0,Math.min(b.x+b.w,hx+5*z)-Math.max(b.x,hx-5*z))*Math.max(0,Math.min(b.y+b.h,hy)-Math.max(b.y,hy-20*z));const hides=o.y>hero.worldY&&overlap>18*z*z;const target=hides?.38:1;const old=occlusionFade.get(o)??1;const next=Math.abs(old-target)<.025?target:old+(target-old)*.35;occlusionFade.set(o,next);return next}
 
 
 function distanceToRoad(x,y){return Math.min(...links.map(([a,b])=>{const A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,t=Math.max(0,Math.min(1,((x-A.x)*dx+(y-A.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-A.x-t*dx,y-A.y-t*dy)}))}
@@ -220,12 +220,12 @@ v.lineCap='round';v.lineJoin='round';
 for(const [w,color] of [[24,'#48593d'],[21,'#b2a991'],[16,'#d0c6a8'],[12,'#555c63']]){v.strokeStyle=w===12?surfacePattern('asphalt'):w===16?surfacePattern('concrete'):color;v.lineWidth=w*z;for(const [a,b] of links){v.beginPath();v.moveTo(X(nodes.get(a)),Y(nodes.get(a)));v.lineTo(X(nodes.get(b)),Y(nodes.get(b)));v.stroke()}}
 v.strokeStyle='#b7b6a0';v.lineWidth=Math.max(1,z*.65);v.setLineDash([5*z,7*z]);for(const [a,b] of links){v.beginPath();v.moveTo(X(nodes.get(a)),Y(nodes.get(a)));v.lineTo(X(nodes.get(b)),Y(nodes.get(b)));v.stroke()}v.setLineDash([]);
 paintLots(X,Y,z);
-const objects=scenery.filter(o=>X(o)>-160&&X(o)<560&&Y(o)>-40&&Y(o)<360);objects.push({x:p.x,y:p.y,hero:true});objects.sort((a,b)=>a.y-b.y||a.x-b.x);
+const objects=scenery.filter(o=>X(o)>-160&&X(o)<560&&Y(o)>-40&&Y(o)<360);for(let i=0;i<links.length;i+=2){if(!residentBehavior(i).active)continue;const q=residentPosition(i);if(X(q)>-40&&X(q)<440&&Y(q)>-40&&Y(q)<280)objects.push({...q,k:i/2,kind:'resident'})}objects.push({x:p.x,y:p.y,hero:true});objects.sort((a,b)=>a.y-b.y||a.x-b.x);
 const heroScreen={x:X(p),y:Y(p),worldY:p.y};
 const light=worldView(s.world),hour=light.hour+light.minute/60,sun=Math.max(0,Math.sin((hour-6)*Math.PI/14)),shadowLength=light.phase==='night'?0:5+15*(1-sun),shadowDirection=hour<13?1:-1;
 // Ground shadows are drawn before all upright objects, never across the seeker.
 for(const o of objects){const x=X(o),y=Y(o);v.fillStyle='#283b2855';v.beginPath();v.ellipse(x+shadowDirection*shadowLength*z*.5,y+shadowLength*z*.18,(o.hero?4:o.kind==='prop'?5:13)*z+shadowLength*z*.45,4*z,-shadowDirection*.22,0,Math.PI*2);v.fill()}
-for(const o of objects){const x=X(o),y=Y(o),s=z,k=o.k||0;v.globalAlpha=foregroundOpacity(o,x,y,s,heroScreen);if(o.hero){rect(x-3*s,y-13*s,6*s,7*s,'#345b85');const stride=walk?Math.sin(walkPhase)*2*s:0;rect(x-3*s,y-6*s+stride,2*s,6*s,'#30323c');rect(x+s,y-6*s-stride,2*s,6*s,'#30323c');rect(x-3*s,y-19*s,6*s,6*s,'#d7ae82');rect(x-4*s,y-20*s,8*s,3*s,'#503b30');continue}if(paintExteriorSprite(o,x,y,s))continue;if(o.kind==='prop')continue;if(o.tree){rect(x-2*s,y-14*s,4*s,14*s,'#654b33');for(let j=0;j<7;j++){const xx=x+(rnd(k+j*3)-.5)*18*s,yy=y-(15+rnd(k+j+9)*12)*s;rect(xx-5*s,yy-5*s,10*s,10*s,['#355739','#4e743e','#72964c'][j%3])}}else{const w=13*s,h=12*s,d=7*s;rect(x-w,y-h,w*2,h,['#c4a481','#b6b9aa','#b88771'][k%3]);poly([[x+w,y],[x+w+d,y-d],[x+w+d,y-h-d],[x+w,y-h]],'#8e7764');poly([[x-w-2*s,y-h],[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s],[x-w+d-2*s,y-h-d]],'#66514b');poly([[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s]],'#493d3b');for(const a of [-8,5]){rect(x+a*s,y-9*s,5*s,5*s,'#e6d4ad');rect(x+(a+1)*s,y-8*s,3*s,3*s,'#537a87')}rect(x-2*s,y-7*s,4*s,7*s,'#594333')}}
+for(const o of objects){const x=X(o),y=Y(o),s=z,k=o.k||0;v.globalAlpha=foregroundOpacity(o,x,y,s,heroScreen);if(o.hero){rect(x-3*s,y-13*s,6*s,7*s,'#345b85');const stride=walk?Math.sin(walkPhase)*2*s:0;rect(x-3*s,y-6*s+stride,2*s,6*s,'#30323c');rect(x+s,y-6*s-stride,2*s,6*s,'#30323c');rect(x-3*s,y-19*s,6*s,6*s,'#d7ae82');rect(x-4*s,y-20*s,8*s,3*s,'#503b30');continue}if(paintExteriorSprite(o,x,y,s))continue;if(o.kind==='resident'){rect(x-3*s,y-13*s,6*s,7*s,'#77634f');rect(x-2*s,y-6*s,2*s,6*s,'#343d49');rect(x+s,y-6*s,2*s,6*s,'#343d49');rect(x-3*s,y-19*s,6*s,6*s,'#d7ae82');continue}if(o.kind==='prop')continue;if(o.tree){rect(x-2*s,y-14*s,4*s,14*s,'#654b33');for(let j=0;j<7;j++){const xx=x+(rnd(k+j*3)-.5)*18*s,yy=y-(15+rnd(k+j+9)*12)*s;rect(xx-5*s,yy-5*s,10*s,10*s,['#355739','#4e743e','#72964c'][j%3])}}else{const w=13*s,h=12*s,d=7*s;rect(x-w,y-h,w*2,h,['#c4a481','#b6b9aa','#b88771'][k%3]);poly([[x+w,y],[x+w+d,y-d],[x+w+d,y-h-d],[x+w,y-h]],'#8e7764');poly([[x-w-2*s,y-h],[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s],[x-w+d-2*s,y-h-d]],'#66514b');poly([[x,y-h-10*s],[x+w+2*s,y-h],[x+w+d+2*s,y-h-d],[x+d,y-h-d-10*s]],'#493d3b');for(const a of [-8,5]){rect(x+a*s,y-9*s,5*s,5*s,'#e6d4ad');rect(x+(a+1)*s,y-8*s,3*s,3*s,'#537a87')}rect(x-2*s,y-7*s,4*s,7*s,'#594333')}}
 v.globalAlpha=1;
 paintAmbient(X,Y,z,light);
 // Time and weather are derived from the saved game clock, not wall time.
@@ -233,7 +233,7 @@ v.save();const tint=light.phase==='night'?'rgba(15,25,67,.48)':light.phase==='da
 if(light.weather!=='clear'){v.fillStyle=light.weather==='rain'?'rgba(64,83,105,.23)':'rgba(113,126,140,.13)';v.fillRect(0,0,400,240)}
 if(light.phase==='night'||light.phase==='dusk'){v.globalCompositeOperation='screen';for(const lot of scenery.lots||[]){const x=X(lot),y=Y(lot)-12*z;if(x< -40||x>440||y< -40||y>280)continue;const radius=16*z,glow=v.createRadialGradient(x,y,0,x,y,radius);glow.addColorStop(0,'rgba(255,196,95,.26)');glow.addColorStop(1,'rgba(255,196,95,0)');v.fillStyle=glow;v.fillRect(x-radius,y-radius,radius*2,radius*2)}}
 v.restore();
-g.clearRect(0,0,800,480);g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);const loaded=Object.values(exteriorSprites).flat().filter(im=>im.complete&&im.naturalWidth).length;status.textContent=locations[pos][2]+' · '+clockLabel(s.world)+' · Artwork '+loaded+' loaded';};
+g.clearRect(0,0,800,480);g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);const loaded=Object.values(exteriorSprites).flat().filter(im=>im.complete&&im.naturalWidth).length;status.textContent=locations[pos][2]+' · '+clockLabel(s.world);};
 // Persistent residents share the existing social engine and game clock.
 const residentNames=['Maya','Eli','Jordan','Sam','Alex','Riley','Morgan','Casey'];
 const residentRoles=['student','neighbor','gardener','commuter'];
@@ -278,7 +278,7 @@ function paintAmbient(X,Y,z,light){
  for(let i=0;i<links.length;i++){const [a,b]=links[i],A=nodes.get(a),B=nodes.get(b);if(!A||!B)continue;const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy);if(len<20)continue;
  const f=(rnd(i+81)+t*(light.traffic==='busy'?8:5)/len)%1,x=X({x:A.x+dx*f}),y=Y({y:A.y+dy*f});if(x< -25||x>425||y< -25||y>265)continue;
  if(i%3===0){v.save();v.translate(x,y);v.rotate(Math.atan2(dy*.72,dx));rect(-7*z,-3*z,14*z,6*z,'#303a40');rect(-6*z,-4*z,12*z,6*z,['#b56b58','#718caa','#d1c9a7'][i%3]);rect(-2*z,-3*z,5*z,4*z,'#405d70');rect(5*z,-3*z,1*z,2*z,'#f7df9b');v.restore()}
- if(i%2===0&&residentBehavior(i).active){const q=residentPosition(i),px=X(q),py=Y(q),stride=Math.sin(t*8+i)*z;rect(px-2*z,py-7*z,4*z,4*z,'#b68a62');rect(px-2*z,py-3*z,1.5*z,3*z+stride,'#343d49');rect(px+z,py-3*z,1.5*z,3*z-stride,'#343d49');rect(px-1.5*z,py-10*z,3*z,3*z,'#e1b48d')}
+
  }
  if(light.phase!=='night'&&light.weather!=='rain'){for(let i=0;i<4;i++){const x=(t*12+i*97)%440-20,y=24+i*11+Math.sin(t+i)*5;v.strokeStyle='#39463d';v.lineWidth=1;v.beginPath();v.moveTo(x-4,y+Math.sin(t*9+i)*3);v.lineTo(x,y);v.lineTo(x+4,y+Math.sin(t*9+i)*3);v.stroke()}}
  if(light.weather==='rain'){v.strokeStyle='rgba(190,216,235,.35)';v.lineWidth=1;v.beginPath();for(let i=0;i<55;i++){const x=(rnd(i+88)*420+t*32)%420,y=(rnd(i+12)*260+t*110)%260;v.moveTo(x,y);v.lineTo(x-3,y+8)}v.stroke()}
