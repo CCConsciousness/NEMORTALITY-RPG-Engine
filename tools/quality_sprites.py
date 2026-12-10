@@ -7,7 +7,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "sprite-candidates"
-OUT = ROOT / "sprites"
+OUT = ROOT / "sprite-visual-approved"
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -73,7 +73,7 @@ def main():
         except (OSError, ValueError) as exc:
             issues.append("unreadable image")
         review = reviews.get(e["id"],{})
-        explicit = review.get("sha256")==sha and review.get("decision")=="approved" and bool(review.get("reviewer"))
+        explicit = review.get("sha256")==sha and review.get("decision")=="approved" and bool(review.get("reviewer")) and bool(review.get("visual_evidence")) and sha is not None
         rejected = review.get("sha256")==sha and review.get("decision")=="rejected"
         # Conservative automatic acceptance for isolated upright scenery only.
         auto = False
@@ -103,9 +103,9 @@ def main():
             else:
                 auto = 55<=w<=300 and 55<=h<=300 and .5<=ratio<=2 and .12<=fill<=.85 and largest>=.97 and x>0 and y>0
                 role = "cosmic_decoration"
-        approved = not issues and not rejected and (explicit or auto)
+        approved = not issues and not rejected and explicit
         repaired = None
-        if not approved and not rejected and not issues and (e["id"] not in previous or previous[e["id"]].get("approval_method")=="technical_repair") and e["category"] in {"architecture","vegetation","props","entities"} and e["asset_type"]=="sprite_candidate":
+        if False:  # Destructive component repair requires separate visual review.
             repaired = repair(p,e,stage)
             if repaired and repaired["sha256"] in seen:
                 (stage/e["path"]).unlink()
@@ -113,13 +113,13 @@ def main():
             if repaired:
                 seen.add(repaired["sha256"])
                 published.append(repaired)
-        status = "repaired" if repaired else "approved" if approved else "technical_reject" if issues else "quarantined"
-        report.append(dict(id=e["id"],path=e["path"],category=e["category"],sha256=sha,status=status,issues=issues))
+        status = "repaired" if repaired else "approved" if approved else "technical_reject" if issues else "technical_pass_pending_visual" if auto else "quarantined"
+        report.append(dict(id=e["id"],path=e["path"],category=e["category"],sha256=sha,status=status,issues=issues,technical_pass=auto))
         if approved:
             dest = stage / e["path"]
             dest.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(p,dest)
-            published.append(dict(e,render_role=role,approved=True,sha256=sha,reviewer=review["reviewer"] if explicit else "automated-quality-gate",approval_method="visual_review" if explicit else "technical_auto"))
+            published.append(dict(e,render_role=role,approved=True,sha256=sha,reviewer=review["reviewer"],approval_method="visual_review"))
     # Never silently remove previously published assets.
     missing = set(previous) - {e["id"] for e in published}
     if missing: raise RuntimeError("Previously published assets missing approval: "+str(sorted(missing)))
@@ -132,5 +132,7 @@ def main():
     (SRC/"quality-report.json").write_text(json.dumps({"summary":summary,"sprites":report},indent=2))
     if OUT.exists(): shutil.rmtree(OUT)
     stage.rename(OUT)
+    # Keep candidate artifact self-contained; never touch the live sprites directory.
+    shutil.copytree(OUT, SRC / "visual-approved", dirs_exist_ok=True)
     print(json.dumps(summary,indent=2))
 if __name__ == "__main__": main()
