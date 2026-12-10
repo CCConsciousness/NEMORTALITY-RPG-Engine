@@ -97,7 +97,7 @@ function encounter(e){if(s.choices[e.id])return;const initial={neighbor:['calm',
 const oldDraw=draw;draw=function(){oldDraw()};
 const oldStep=step;step=function(dx,dy){if(panel.open)return;oldStep(dx,dy)};
 c.addEventListener('pointerup',e=>{if(panel.open||walk)return;if(!streetView&&inspectSceneryTap(e))return;const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*800-400,dy=(e.clientY-r.top)/r.height*480-240;if(!streetView&&Math.hypot(dx,dy)>12)step(dx,dy);else if(streetView&&dy<70)investigate.click()});
-const investigate=button('Investigate',()=>{if(!ready||c.hidden)return;const place=locations[pos][2];const e=pos===16?encounters[2]:[1,2,3,4,6,7,9,14,15,26].includes(pos)?encounters[0]:[5,8,10,11,12,13,17,18,19,20,21,22,23,24,25,27,28,29,30,31].includes(pos)?encounters[1]:null;const body=[para('You pause to examine '+place+'.')];advanceExperience(s.world);save();body.push(...communityObservations(),...narrativeButtons());for(const person of nearbyResidents())body.push(button('Speak with '+person.name,()=>residentDialogue(person)));if(e&&!s.choices[e.id])body.push(button('Look closer — '+e.name,()=>encounter(e)));else body.push(para(e?'You recognize this area. No new encounter is available here yet.':'The neighborhood is quiet. You can continue exploring.'));if(pos===16&&s.choices.water)body.push(button('Speak with the mentor',mentorDialogue));if(pos===0)body.push(button('Enter bedroom',()=>{panel.close();$('home').click()}));body.push(button('Observe surroundings',()=>show(place,[para('Notice the streets, nearby buildings and the people around you. You are free to continue whenever you wish.')])));body.push(button('Keep walking',()=>panel.close()));show(place,body)});
+const investigate=button('Investigate',()=>{if(!ready||c.hidden)return;const place=locations[pos][2];const e=pos===16?encounters[2]:[1,2,3,4,6,7,9,14,15,26].includes(pos)?encounters[0]:[5,8,10,11,12,13,17,18,19,20,21,22,23,24,25,27,28,29,30,31].includes(pos)?encounters[1]:null;const body=[para('You pause to examine '+place+'.')];advanceExperience(s.world);save();body.push(...communityObservations(),...narrativeButtons());for(const person of nearbyResidents())body.push(button('Speak with '+person.name,()=>residentDialogue(person)));if(e&&!s.choices[e.id])body.push(button('Look closer — '+e.name,()=>encounter(e)));else body.push(para(e?'You recognize this area. No new encounter is available here yet.':'The neighborhood is quiet. You can continue exploring.'));if(pos===16&&s.choices.water)body.push(button('Speak with the mentor',mentorDialogue));if(pos===0)body.push(button('Enter bedroom',()=>{panel.close();$('home').click()}));else if(pos===16)body.push(button('Enter location',openLocationInterior));body.push(button('Observe surroundings',()=>show(place,[para('Notice the streets, nearby buildings and the people around you. You are free to continue whenever you wish.')])));body.push(button('Keep walking',()=>panel.close()));show(place,body)});
 investigate.id='investigateControl';$('controls').append(investigate);
 const oldHome=$('home').onclick;$('home').onclick=()=>{oldHome();if(s.choices.water&&!s.complete){show('Home again',[para('What will you carry forward from today?'),...['Practice patience','Listen before acting','Keep learning'].map(t=>button(t,()=>{if(s.complete)return;s.complete=true;s.xp+=20;s.character=applyDecision(s.character,{id:'chapter-one-reflection',choice:t,context:'home reflection',effects:{wisdom:5}});s.character=reflect(s.character,t);syncTraits();s.journal.push('Reflection: '+t);s.items.push('First Journey medallion');save();show('Chapter complete',[para('Your books and keepsakes are waiting in your bedroom.'),button('View character',dashboard)])}))])}};
 const shelf=button('Bookshelf',library);shelf.style.cssText='font-size:13px;padding:5px 10px';seal.after(shelf);
@@ -199,6 +199,24 @@ async function loadExteriorSprites(){
 }
 void loadExteriorSprites();
 let sceneHits=[];
+function openLocationInterior(){
+ const place=locations[pos][2],home=pos===0,mentor=pos===16;
+ if(home){panel.close();$('home').click();return}
+ const key='location:'+pos;
+ s.locationVisits??={};
+ s.locationVisits[key]=(s.locationVisits[key]||0)+1;
+ advanceExperience(advanceWorld(s.world,5));save();
+ const art=document.createElement('canvas');art.width=320;art.height=180;art.style.cssText='width:100%;max-height:40vh;image-rendering:pixelated';
+ const g=art.getContext('2d');g.imageSmoothingEnabled=false;
+ const r=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+ r(0,0,320,180,'#26382f');r(12,12,296,100,'#b6a58a');r(12,112,296,56,'#786653');
+ for(let y=112;y<168;y+=14)r(12,y,296,1,'#51473d');
+ r(126,24,68,48,'#493e32');r(130,28,60,40,'#82a5ae');r(159,28,3,40,'#493e32');r(130,47,60,3,'#493e32');
+ r(24,65,64,62,'#514238');for(let y=72;y<120;y+=15){r(28,y,56,2,'#c2a16e');for(let x=30;x<80;x+=8)r(x,y-10,5,10,['#687c66','#8c6454','#b49b67'][x%3])}
+ r(214,83,68,30,'#65513e');r(218,113,5,20,'#493e32');r(273,113,5,20,'#493e32');r(145,148,30,20,'#3b3028');
+ show(place+' · Interior',[art,para('A quiet interior in this simulated neighborhood. Visits: '+s.locationVisits[key]),button('Observe the room',()=>show(place,[art,para('Notice the light, furnishings and atmosphere.'),button('Return to the street',()=>panel.close())])),...(mentor&&s.choices.water?[button('Speak with the mentor',mentorDialogue)]:[]),button('Return to the street',()=>panel.close())]);
+}
+
 function inspectSceneryTap(e){
  if(!ready||c.hidden||!sceneHits.length)return false;
  const r=c.getBoundingClientRect(),scale=Math.min(r.width/400,r.height/240),x=(e.clientX-r.left-(r.width-400*scale)/2)/scale,y=(e.clientY-r.top-(r.height-240*scale)/2)/scale;
