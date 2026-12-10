@@ -224,7 +224,15 @@ function inspectSceneryTap(e){
  if(!hit)return false;
  const o=hit.o;
  if(o.kind==='resident'){residentDialogue(residentAt(o.k*2));return true}
- investigate.click();return true;
+ inspectEnvironmentObject(o);return true;
+}
+function inspectEnvironmentObject(o){
+ const kind=o.kind==='prop'?'Street furnishing':o.tree?'Vegetation':'Building exterior';
+ const key=[kind,Math.round(o.x),Math.round(o.y)].join(':');
+ s.environmentObjects??={};
+ const entry=s.environmentObjects[key]??={visits:0,observations:0,lastMinute:null};
+ entry.visits++;entry.lastMinute=s.world.minute;save();
+ show(kind,[para('You have examined this object '+entry.visits+' time(s).'),para(o.tree?'Notice the shape, shade and seasonal surroundings.':o.kind==='prop'?'Consider how shared public spaces are maintained.':'Observe the architecture from the public street.'),button('Observe closely',()=>{entry.observations++;advanceExperience(advanceWorld(s.world,1));entry.lastMinute=s.world.minute;save();show(kind,[para('Observation recorded. Total: '+entry.observations),button('Return to street',()=>{panel.close();draw()})])}),button('Investigate neighborhood',()=>investigate.click()),button('Return to street',()=>{panel.close();draw()})]);
 }
 const occlusionFade=new WeakMap();
 function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='resident'?21:o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;const anchor=im?.spriteMeta?.anchor??[.5,1];return {im,x:x-w*anchor[0],y:y-h*anchor[1],w,h}}
