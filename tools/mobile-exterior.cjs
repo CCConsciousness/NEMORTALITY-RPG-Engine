@@ -17,10 +17,13 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
  metrics.status=await page.locator('#status').innerText();metrics.visible=await page.locator('#world').isVisible();
  assert(metrics.visible,'Exterior canvas not visible');assert(!/error/i.test(metrics.status),metrics.status);
  const evidence=await page.evaluate(()=>window.renderEvidence);metrics.sprites=evidence.sprites;assert(evidence.sprites.length>0,'No production atlas sprites actually drawn');
- const before=metrics.status;for(const key of ['ArrowRight','ArrowDown','ArrowLeft','ArrowUp']){await page.keyboard.press(key);await page.waitForTimeout(1900);if(await page.locator('#status').innerText()!==before)break}
+ const before=metrics.status;const location=text=>text.split(' · ')[0];const idleFrames=evidence.frames;await page.evaluate(()=>{window.renderEvidence.frames=[]});
+ for(const direction of ['1,0','0,1','-1,0','0,-1']){await page.locator('[data-d="'+direction+'"]').tap();await page.waitForTimeout(1900);if(location(await page.locator('#status').innerText())!==location(before))break}
+ assert.notEqual(location(await page.locator('#status').innerText()),location(before),'Touch navigation did not change location');
+ metrics.idleFrameCount=idleFrames.length;metrics.navigationInput='touch';
  metrics.afterNavigation=await page.locator('#status').innerText();assert.notEqual(metrics.afterNavigation,before,'Navigation did not change status');assert(!/error/i.test(metrics.afterNavigation),metrics.afterNavigation);
  await page.locator('#investigateControl').click();assert(await page.locator('dialog[open]').isVisible(),'Investigation did not open');await page.screenshot({path:'mobile-evidence/interaction.png'});
- const frames=await page.evaluate(()=>window.renderEvidence.frames);const gaps=frames.slice(1).map((t,i)=>t-frames[i]);metrics.renderIntervalsMs=gaps;metrics.medianIntervalMs=gaps.sort((a,b)=>a-b)[Math.floor(gaps.length/2)];metrics.errors=errors;assert(!errors.some(e=>/Exterior render failure|ReferenceError|TypeError/.test(e)),errors.join('; '));
+ const frames=await page.evaluate(()=>window.renderEvidence.frames);const gaps=frames.slice(1).map((t,i)=>t-frames[i]);metrics.renderIntervalsMs=gaps;metrics.medianIntervalMs=gaps.sort((a,b)=>a-b)[Math.floor(gaps.length/2)];metrics.fastFrameIntervalsMs=gaps.filter(n=>n>0&&n<50);metrics.fastFrameMedianMs=metrics.fastFrameIntervalsMs[Math.floor(metrics.fastFrameIntervalsMs.length/2)]??null;metrics.errors=errors;assert(!errors.some(e=>/Exterior render failure|ReferenceError|TypeError/.test(e)),errors.join('; '));
  }catch(e){metrics.failure=e.stack;process.exitCode=1;if(page)await page.screenshot({path:'mobile-evidence/failure.png'}).catch(()=>{});}
  finally{metrics.errors=errors;fs.writeFileSync('mobile-evidence/results.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics,null,2));if(browser)await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
