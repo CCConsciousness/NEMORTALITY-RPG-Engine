@@ -240,7 +240,7 @@ function openLocationInterior(){
 function inspectSceneryTap(e){
  if(!ready||c.hidden||!sceneHits.length)return false;
  const r=c.getBoundingClientRect(),scale=Math.min(r.width/400,r.height/240),x=(e.clientX-r.left-(r.width-400*scale)/2)/scale,y=(e.clientY-r.top-(r.height-240*scale)/2)/scale;
- const hit=[...sceneHits].reverse().find(({o,b})=>b.im?.complete&&b.im.naturalWidth&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h&&Math.hypot(o.x-nodes.get(pos).x,o.y-nodes.get(pos).y)<=65);
+ const hit=[...sceneHits].reverse().find(({o,b})=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h&&Math.hypot(o.x-nodes.get(pos).x,o.y-nodes.get(pos).y)<=65);
  if(!hit)return false;
  const o=hit.o;
  if(o.kind==='resident'){residentDialogue(residentAt(o.k*2));return true}
@@ -280,7 +280,7 @@ function paintSeeker(x,y,s){
 }
 function rect(x,y,w,h,color){v.fillStyle=color;v.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
 function poly(points,color){v.fillStyle=color;v.beginPath();points.forEach(([x,y],i)=>i?v.lineTo(Math.round(x),Math.round(y)):v.moveTo(Math.round(x),Math.round(y)));v.closePath();v.fill()}
-function renderExterior(){if(!ready||c.hidden)return;if(!scenery)scenery=populate();const p=walk?walk.point:nodes.get(pos),z=wide?.55:2.05,cam=walk?walk.camera:p,X=q=>200+(q.x-cam.x)*z,Y=q=>120+(q.y-cam.y)*z*.72;
+function renderExteriorLegacy(){if(!ready||c.hidden)return;if(!scenery)scenery=populate();const p=walk?walk.point:nodes.get(pos),z=wide?.55:2.05,cam=walk?walk.camera:p,X=q=>200+(q.x-cam.x)*z,Y=q=>120+(q.y-cam.y)*z*.72;
 v.clearRect(0,0,400,240);
 v.fillStyle='#627b48';v.fillRect(0,0,400,240);
 // Stable world-space pixel texture, independent of camera position.
@@ -306,6 +306,22 @@ if(light.weather!=='clear'){v.fillStyle=light.weather==='rain'?'rgba(64,83,105,.
 if(light.phase==='night'||light.phase==='dusk'){v.globalCompositeOperation='screen';for(const lot of scenery.lots||[]){const x=X(lot),y=Y(lot)-12*z;if(x< -40||x>440||y< -40||y>280)continue;const radius=16*z,glow=v.createRadialGradient(x,y,0,x,y,radius);glow.addColorStop(0,'rgba(255,196,95,.26)');glow.addColorStop(1,'rgba(255,196,95,0)');v.fillStyle=glow;v.fillRect(x-radius,y-radius,radius*2,radius*2)}}
 v.restore();
 g.clearRect(0,0,800,480);g.imageSmoothingEnabled=false;g.drawImage(view,0,0,800,480);const loaded=Object.values(exteriorSprites).flat().filter(im=>im.complete&&im.naturalWidth).length;status.textContent=locations[pos][2]+' · '+clockLabel(s.world);}
+function renderExterior(){
+if(!ready||c.hidden)return;if(!scenery)scenery=populate();const p=walk?walk.point:nodes.get(pos),cam=walk?walk.camera:p,z=wide?.48:1.05,X=q=>400+(q.x-cam.x)*z,Y=q=>240+(q.y-cam.y)*z*.72;
+const light=worldView(s.world);g.globalAlpha=1;g.fillStyle='#829b64';g.fillRect(0,0,800,480);
+const visible=(x,y,m=50)=>x>-m&&x<800+m&&y>-m&&y<480+m;
+function area(points,color){g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(X({x,y}),Y({x,y})):g.moveTo(X({x,y}),Y({x,y})));g.closePath();g.fill()}
+area([[50,730],[195,730],[174,905],[125,1015],[20,940]],'#567e50');area([[125,1015],[166,940],[260,1050],[285,1155]],'#5e8754');area([[350,1100],[460,1100],[530,1200],[390,1270]],'#678c58');
+g.lineCap='round';g.lineJoin='round';for(const [width,color] of [[24,'#53664b'],[20,'#d1c8ad'],[14,'#626c70']]){g.strokeStyle=color;g.lineWidth=Math.max(2,width*z);g.beginPath();for(const [a,b] of links){g.moveTo(X(nodes.get(a)),Y(nodes.get(a)));g.lineTo(X(nodes.get(b)),Y(nodes.get(b)))}g.stroke()}
+g.strokeStyle='#e3d7aa';g.lineWidth=1;g.setLineDash([5*z,8*z]);g.beginPath();for(const [a,b] of links){g.moveTo(X(nodes.get(a)),Y(nodes.get(a)));g.lineTo(X(nodes.get(b)),Y(nodes.get(b)))}g.stroke();g.setLineDash([]);
+const objects=scenery.filter(o=>visible(X(o),Y(o)));for(let i=0;i<links.length;i+=2){if(residentBehavior(i).active){const q=residentPosition(i);if(visible(X(q),Y(q)))objects.push({...q,k:i/2,kind:'resident'})}}objects.sort((a,b)=>a.y-b.y);sceneHits=[];
+for(const o of objects){const x=X(o),y=Y(o),k=o.k||0,u=Math.max(.65,z);g.fillStyle='#263c3344';g.beginPath();g.ellipse(x+5*u,y+3*u,12*u,5*u,0,0,Math.PI*2);g.fill();if(o.kind==='resident'){g.fillStyle='#e5b88e';g.beginPath();g.arc(x,y-9*u,3*u,0,Math.PI*2);g.fill();g.fillStyle='#365c83';g.fillRect(x-3*u,y-6*u,6*u,8*u)}else if(o.kind==='prop'){g.fillStyle='#b6a17b';g.fillRect(x-3*u,y-4*u,6*u,5*u)}else if(o.tree){g.fillStyle='#66503a';g.fillRect(x-2*u,y-10*u,4*u,10*u);for(const [dx,dy,r,col] of [[0,-14,10,'#365e42'],[-4,-17,7,'#518052'],[3,-20,6,'#78a45e']]){g.fillStyle=col;g.beginPath();g.arc(x+dx*u,y+dy*u,r*u,0,Math.PI*2);g.fill()}}else{g.fillStyle=['#d8bda0','#c4c8b8','#cda48b'][k%3];g.fillRect(x-12*u,y-14*u,24*u,14*u);g.fillStyle='#8e7764';g.beginPath();g.moveTo(x+12*u,y);g.lineTo(x+18*u,y-6*u);g.lineTo(x+18*u,y-20*u);g.lineTo(x+12*u,y-14*u);g.fill();g.fillStyle=['#79534b','#53616b','#75634e'][k%3];g.beginPath();g.moveTo(x-15*u,y-14*u);g.lineTo(x,y-25*u);g.lineTo(x+15*u,y-14*u);g.closePath();g.fill();g.fillStyle='#72939b';g.fillRect(x-8*u,y-10*u,5*u,5*u);g.fillRect(x+3*u,y-10*u,5*u,5*u);g.fillStyle='#574537';g.fillRect(x-2*u,y-7*u,4*u,7*u)}sceneHits.push({o,b:{x:(x-16*u)/2,y:(y-28*u)/2,w:32*u/2,h:32*u/2}})}
+g.fillStyle=light.phase==='night'?'#14264c66':light.phase==='dusk'?'#bd71332b':light.phase==='dawn'?'#f1c17822':'#ffffff00';g.fillRect(0,0,800,480);
+g.font='bold 15px system-ui';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#293a30';g.fillStyle='#fff5d7';const labels=[];for(const [a,b,name] of links){const A=nodes.get(a),B=nodes.get(b),x=(X(A)+X(B))/2,y=(Y(A)+Y(B))/2-10;if(!visible(x,y,0)||Math.hypot(X(A)-X(B),Y(A)-Y(B))<45||labels.some(q=>Math.hypot(q.x-x,q.y-y)<85))continue;labels.push({x,y});g.strokeText(name,x,y);g.fillText(name,x,y)}
+for(const i of [0,16,19,26]){const q=nodes.get(i),x=X(q),y=Y(q);if(!visible(x,y,0))continue;g.fillStyle='#e6c66c';g.beginPath();g.arc(x,y,6,0,Math.PI*2);g.fill();g.font='bold 16px system-ui';g.strokeText(locations[i][2],x,y-19);g.fillStyle='#fff5d7';g.fillText(locations[i][2],x,y-19)}
+for(const e of edges.get(pos)||[]){const q=nodes.get(e.id);g.fillStyle='#b5f1ad';g.beginPath();g.arc(X(q),Y(q),4,0,Math.PI*2);g.fill()}
+g.fillStyle='#173c32';g.strokeStyle='#fff0ac';g.lineWidth=3;g.beginPath();g.arc(X(p),Y(p),9,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#b7f1ad';g.beginPath();g.arc(X(p),Y(p),4,0,Math.PI*2);g.fill();g.textAlign='left';status.textContent=locations[pos][2]+' · '+clockLabel(s.world);
+}
 draw=function(){if(!ready||c.hidden)return;try{renderExterior()}catch(error){console.error('Exterior render failure',error);g.globalAlpha=1;g.fillStyle='#243a30';g.fillRect(0,0,800,480);g.fillStyle='#f3e5bd';g.font='20px system-ui';g.fillText('Exterior rendering error',20,40);status.textContent='Exterior error: '+String(error.message||error);}};
 // Persistent residents share the existing social engine and game clock.
 const residentNames=['Maya','Eli','Jordan','Sam','Alex','Riley','Morgan','Casey'];
