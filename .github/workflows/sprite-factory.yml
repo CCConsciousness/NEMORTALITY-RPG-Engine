@@ -1,13 +1,20 @@
 name: Sprite Factory
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
   push:
     paths:
       - '*atlas*.png'
       - 'tools/extract_sprites.py'
+      - 'tools/quality_sprites.py'
+      - 'tools/sprite-approvals.json'
       - '.github/workflows/sprite-factory.yml'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: sprite-production
+  cancel-in-progress: false
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -20,9 +27,24 @@ jobs:
       - name: Clear tracked candidate output in disposable checkout
         run: rm -rf -- sprite-candidates
       - run: python tools/extract_sprites.py
+      - run: python tools/quality_sprites.py
       - uses: actions/upload-artifact@v4
         with:
           name: sprite-candidates
           path: sprite-candidates/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-sprites
+          path: sprites/
+          if-no-files-found: error
+      - name: Publish reviewed sprites only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'sprite-factory[bot]'
+          git config user.email 'sprite-factory[bot]@users.noreply.github.com'
+          git add -A -- sprites/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish reviewed sprite assets'
+          git push origin HEAD:main
 
