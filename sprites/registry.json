@@ -1,0 +1,5668 @@
+{
+  "sprites": [
+    {
+      "id": "architecture_atlas_38_228",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_38_228.png",
+      "bbox": [
+        38,
+        228,
+        117,
+        152
+      ],
+      "width": 117,
+      "height": 152,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "80c446cee51c6fc53fe31ce8f93e7a8177c140b20cd3144f2b6cd7be0e71cccb",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_174_228",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_174_228.png",
+      "bbox": [
+        174,
+        228,
+        118,
+        152
+      ],
+      "width": 118,
+      "height": 152,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4a7c9377a64ea587af0c01cc291e09789d97b5155578a499ab46af542c1db7c6",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_1217_244",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_1217_244.png",
+      "bbox": [
+        1217,
+        244,
+        110,
+        112
+      ],
+      "width": 110,
+      "height": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "82d4244ac4e9b9b6c697aa67ec48a052dd381c82a5c63e5b5b32385302a41b95",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_1294_410",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_1294_410.png",
+      "bbox": [
+        1294,
+        410,
+        88,
+        113
+      ],
+      "width": 88,
+      "height": 113,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8171c0ef0c6b2eb6d5c0485faf9c4e37ce49f8f5bbfc867d265b440cc1c0a0a5",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_1097_416",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_1097_416.png",
+      "bbox": [
+        1097,
+        416,
+        187,
+        121
+      ],
+      "width": 187,
+      "height": 121,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ee141c7013db539ac2c2c47d9630c1710a6d4380f2e8fbb35af6a80e4c599f87",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_1403_884",
+      "source": "architecture_atlas.png",
+      "path": "architecture_atlas/architecture_atlas_1403_884.png",
+      "bbox": [
+        1403,
+        884,
+        98,
+        100
+      ],
+      "width": 98,
+      "height": 100,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b581f8ef8f8d69e1c557490c3a386b6f8726f8a08591603a0fc479de35f28587",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_366_602",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_366_602.png",
+      "bbox": [
+        366,
+        602,
+        74,
+        114
+      ],
+      "width": 74,
+      "height": 114,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "dd086ac339f2a1beb9e4d3355831efea52cacf8c530db8f55fdb19603166a8ae",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_24_609",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_24_609.png",
+      "bbox": [
+        24,
+        609,
+        135,
+        108
+      ],
+      "width": 135,
+      "height": 108,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fd2c984c603bc699cc1eefd4e6ab6f156a4646caea7b483b73b420f67019003e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_449_612",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_449_612.png",
+      "bbox": [
+        449,
+        612,
+        131,
+        104
+      ],
+      "width": 131,
+      "height": 104,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fe75f7faea9bc716a1f888390b39903fe008c52cdc446278f3ee8aa69504f26f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_1416_716",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_1416_716.png",
+      "bbox": [
+        1416,
+        716,
+        103,
+        94
+      ],
+      "width": 103,
+      "height": 94,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6d01755e58108527b63acc9e5259a35434826c6c780f44568632887225c9446c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_478_724",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_478_724.png",
+      "bbox": [
+        478,
+        724,
+        90,
+        78
+      ],
+      "width": 90,
+      "height": 78,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3819c458480cfc306c3c0732f4c18069bd568b0d03c2146c72dae663fe0f28a7",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_575_725",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_575_725.png",
+      "bbox": [
+        575,
+        725,
+        87,
+        76
+      ],
+      "width": 87,
+      "height": 76,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fefafe921162a9919d9736a1abcb9485c6cafd30a861c009d0f8bf5e134d27e1",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_821_737",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_821_737.png",
+      "bbox": [
+        821,
+        737,
+        99,
+        70
+      ],
+      "width": 99,
+      "height": 70,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fd5776649420ffc63b871bfd41c254e6579dd566ebb09be8b83605011f6d9661",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_704_738",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_704_738.png",
+      "bbox": [
+        704,
+        738,
+        110,
+        70
+      ],
+      "width": 110,
+      "height": 70,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b85e7858588efa0bfa89806659797a0103164e63958699edef6499e0659df52e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_1067_838",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_1067_838.png",
+      "bbox": [
+        1067,
+        838,
+        88,
+        105
+      ],
+      "width": 88,
+      "height": 105,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "384a99943cb2b7759ab0b375b725116a18337729d62125f254f9f4b7bc009945",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_1288_838",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_1288_838.png",
+      "bbox": [
+        1288,
+        838,
+        71,
+        164
+      ],
+      "width": 71,
+      "height": 164,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "742b6f3a390c6e26f5af4d5749e0839a2b062d9a397562a70e6204b33ca8a39a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_175_856",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_175_856.png",
+      "bbox": [
+        175,
+        856,
+        104,
+        76
+      ],
+      "width": 104,
+      "height": 76,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0fa53acb088850318ed341daeec7debfd4abb2282f925bc6c187bd96d1f059f9",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_1438_856",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_1438_856.png",
+      "bbox": [
+        1438,
+        856,
+        75,
+        72
+      ],
+      "width": 75,
+      "height": 72,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3819af4f0a359543bcda629e2bb033091e37654fb44d11b03acb950369caa20e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_716_863",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_716_863.png",
+      "bbox": [
+        716,
+        863,
+        57,
+        138
+      ],
+      "width": 57,
+      "height": 138,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4cff7e520703144a1e119c884736b4ecca70235888318c7adbc690e22718754c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_332_934",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_332_934.png",
+      "bbox": [
+        332,
+        934,
+        114,
+        66
+      ],
+      "width": 114,
+      "height": 66,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "aade7701c24cb864d03a2ecd4488e861c3e609e6652d02c713ff3a2da633b6fc",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "architecture_atlas_02_1050_946",
+      "source": "architecture_atlas_02.png",
+      "path": "architecture_atlas_02/architecture_atlas_02_1050_946.png",
+      "bbox": [
+        1050,
+        946,
+        62,
+        57
+      ],
+      "width": 62,
+      "height": 57,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "architecture",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "644591287efc24377c023589c8569f27a6cbb2ee947609631cf542e434617ebc",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_618_25",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_618_25.png",
+      "bbox": [
+        618,
+        25,
+        71,
+        157
+      ],
+      "width": 71,
+      "height": 157,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e2d37e07b0506b1cb8a99c339857f985e7c80f12f87c94c4efb3e0a73111dc5c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_920_25",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_920_25.png",
+      "bbox": [
+        920,
+        25,
+        85,
+        157
+      ],
+      "width": 85,
+      "height": 157,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1c592e068c07b47dcecc56a093fc58e386995e41dcc0630e60ac10cefcef9303",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1021_25",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1021_25.png",
+      "bbox": [
+        1021,
+        25,
+        83,
+        157
+      ],
+      "width": 83,
+      "height": 157,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c20ac1878cf1d69d45afb51b20f51252cbc3ddef72f23bc4b9bf0ccc7027b386",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1418_25",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1418_25.png",
+      "bbox": [
+        1418,
+        25,
+        81,
+        157
+      ],
+      "width": 81,
+      "height": 157,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e4585aae6d821dec108670bf3834e8ef25197de195327cdea606ab43b1e96c08",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_523_26",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_523_26.png",
+      "bbox": [
+        523,
+        26,
+        76,
+        156
+      ],
+      "width": 76,
+      "height": 156,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9be1c9c92809db8935da9f6e9ea64b448292f201ed0463b70a77deaba8a95093",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1329_26",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1329_26.png",
+      "bbox": [
+        1329,
+        26,
+        77,
+        156
+      ],
+      "width": 77,
+      "height": 156,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0b69a235f5962ba8de64fd1e467b59f2f94e72a63d1d646723a2f5bada9ebc23",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_313_44",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_313_44.png",
+      "bbox": [
+        313,
+        44,
+        58,
+        138
+      ],
+      "width": 58,
+      "height": 138,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "637655ecd643f06b22c6fee891b03f1393df07d91d5ff87e8510d99034a056dc",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1282_198",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1282_198.png",
+      "bbox": [
+        1282,
+        198,
+        83,
+        169
+      ],
+      "width": 83,
+      "height": 169,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8454985aae0101a4a8ad5d130528107bfdab1fb234a2943f133a9e7df2e79253",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_729_201",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_729_201.png",
+      "bbox": [
+        729,
+        201,
+        74,
+        167
+      ],
+      "width": 74,
+      "height": 167,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c95f4def7deb63dcdb422a6c9715262f2b0a2697bc4ebe45c195c7093ab43dc4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_325_205",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_325_205.png",
+      "bbox": [
+        325,
+        205,
+        87,
+        162
+      ],
+      "width": 87,
+      "height": 162,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "598f67d31ee26542670417b12a16b0971b4e08d772151f44053167b7083e459a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_328_382",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_328_382.png",
+      "bbox": [
+        328,
+        382,
+        156,
+        138
+      ],
+      "width": 156,
+      "height": 138,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ab96b350f2a1231c98d6ab56936d3b4f82a850666704744f511313fe1c44e0af",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_657_382",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_657_382.png",
+      "bbox": [
+        657,
+        382,
+        133,
+        138
+      ],
+      "width": 133,
+      "height": 138,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9dfc291bf888d5c6e064014418cc9d9f23e182c872c43784e87dd47dfa49edf8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_507_383",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_507_383.png",
+      "bbox": [
+        507,
+        383,
+        120,
+        137
+      ],
+      "width": 120,
+      "height": 137,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a54862f206cd6effcd9a94c79d1e4da7f6282ba09ace1564fe5ac22562863277",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_28_384",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_28_384.png",
+      "bbox": [
+        28,
+        384,
+        82,
+        136
+      ],
+      "width": 82,
+      "height": 136,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9c40cc25e7901831067dc182fc5ed320fd4f931cc869691f2028b10bbe1d8f21",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_119_384",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_119_384.png",
+      "bbox": [
+        119,
+        384,
+        77,
+        135
+      ],
+      "width": 77,
+      "height": 135,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "43374edf0812d1583d6646196196955a79961a3833a7e7eafb1a9dfc28910424",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_233_535",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_233_535.png",
+      "bbox": [
+        233,
+        535,
+        99,
+        80
+      ],
+      "width": 99,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f1e8237dd5e4974f78843bc40a80c3ec4c5d7621f2170f778e5e1bf24111e555",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_25_542",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_25_542.png",
+      "bbox": [
+        25,
+        542,
+        108,
+        73
+      ],
+      "width": 108,
+      "height": 73,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5cf2c7ef076793a482fcf8260729ba822c1e8c901eb9e45c2beedf792ee5dc68",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_132_542",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_132_542.png",
+      "bbox": [
+        132,
+        542,
+        101,
+        73
+      ],
+      "width": 101,
+      "height": 73,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "35f721c8dab8e6d443c87a7ea270f91aa700e228ae78e68804f137c9f9a7597c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_330_543",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_330_543.png",
+      "bbox": [
+        330,
+        543,
+        82,
+        72
+      ],
+      "width": 82,
+      "height": 72,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "7504c8ed790b9525abb2f3b8bb4c9e3ae5f615271c6a0a2b9c017012de62617f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_642_543",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_642_543.png",
+      "bbox": [
+        642,
+        543,
+        100,
+        72
+      ],
+      "width": 100,
+      "height": 72,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "318ecf5c46571bd709a387eca25ccd0eb8dc148837d973b1c1a5377ffaf3abc7",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_756_544",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_756_544.png",
+      "bbox": [
+        756,
+        544,
+        85,
+        71
+      ],
+      "width": 85,
+      "height": 71,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f46eadf1299fd04070f3bad0425fa736f467a72ffa4495b1e3575061ede86e64",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1168_545",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1168_545.png",
+      "bbox": [
+        1168,
+        545,
+        88,
+        69
+      ],
+      "width": 88,
+      "height": 69,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "eb01070d69bc684379d3f6048d4f4872f05ec8267aaf81eb8e27b2ffc3a14f4a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1270_545",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1270_545.png",
+      "bbox": [
+        1270,
+        545,
+        85,
+        69
+      ],
+      "width": 85,
+      "height": 69,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a95466b9edbaded09ff6b2d388aad364f5ed55948bd1dfb7f0d5b2a1802be3b5",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_880_546",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_880_546.png",
+      "bbox": [
+        880,
+        546,
+        92,
+        69
+      ],
+      "width": 92,
+      "height": 69,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1566e319074fc1bda5038d5609f45adf4a3879cdcf6131ff93491394861c6987",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_416_548",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_416_548.png",
+      "bbox": [
+        416,
+        548,
+        96,
+        67
+      ],
+      "width": 96,
+      "height": 67,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4c08f68b9965a91baf9b5c7ca27387e33fee9fc135b7d5a6c2c235ef56fc2037",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1368_548",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1368_548.png",
+      "bbox": [
+        1368,
+        548,
+        74,
+        66
+      ],
+      "width": 74,
+      "height": 66,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9445c53eff583189c65feac895d98abbcc315deb3ea06824fcba7c61f8d4d8f6",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1447_550",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1447_550.png",
+      "bbox": [
+        1447,
+        550,
+        63,
+        64
+      ],
+      "width": 63,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "aa2f0711876de8ecd942d910a43eefd4e2b4f0dfc9ce4c9efd21c83d3c0bf65d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_998_551",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_998_551.png",
+      "bbox": [
+        998,
+        551,
+        75,
+        63
+      ],
+      "width": 75,
+      "height": 63,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2bfea6e097cc9d9534508913712f0a029728288384bab9b670b3aa1d7657f2a0",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1089_557",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1089_557.png",
+      "bbox": [
+        1089,
+        557,
+        68,
+        57
+      ],
+      "width": 68,
+      "height": 57,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0ffba5c2cdc7bb6795bfc34a4dab98ccf3abc20fcf4c6e767f540e9c62014e32",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1442_629",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1442_629.png",
+      "bbox": [
+        1442,
+        629,
+        66,
+        62
+      ],
+      "width": 66,
+      "height": 62,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5a6da3363b90328ed4ac29e284fbdbb9bfd4250fdf2491b0126adfed6200ddab",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1065_630",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1065_630.png",
+      "bbox": [
+        1065,
+        630,
+        71,
+        67
+      ],
+      "width": 71,
+      "height": 67,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "81d06a5266cc7a4ddc2c9c98bc345f77c9e28ba82fb663ef5171b16a0981fe0b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1357_631",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1357_631.png",
+      "bbox": [
+        1357,
+        631,
+        71,
+        66
+      ],
+      "width": 71,
+      "height": 66,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "92c8f0566a2c2d6911a1d269b37bcef01a65df3a2e03f68f7fdf67ae33071152",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_941_632",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_941_632.png",
+      "bbox": [
+        941,
+        632,
+        74,
+        67
+      ],
+      "width": 74,
+      "height": 67,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "44519ff3c2556aafb22a1b2cf5f04b66d6ab2fcc9e745736b9fd470d66d562b3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1155_632",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1155_632.png",
+      "bbox": [
+        1155,
+        632,
+        75,
+        65
+      ],
+      "width": 75,
+      "height": 65,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0d7a5c9fd408f2cbd65869aa69ad7710b96973028d313ed93b57c6c8f21d2f19",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1253_632",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1253_632.png",
+      "bbox": [
+        1253,
+        632,
+        78,
+        65
+      ],
+      "width": 78,
+      "height": 65,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f4aeea31ff13f09e8c0ed25609b6e9824ad238b878ff1dded8708b8ada22c1b1",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_282_634",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_282_634.png",
+      "bbox": [
+        282,
+        634,
+        83,
+        64
+      ],
+      "width": 83,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4f726f0f8c268d21187a9da5a64cb86fca0e3e328b0d2af8874726cbdeb28450",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_370_635",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_370_635.png",
+      "bbox": [
+        370,
+        635,
+        84,
+        63
+      ],
+      "width": 84,
+      "height": 63,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e5665da0524c100c1a702531b629cd24b35089d15ab1d0201577b0e768b689a9",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_864_635",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_864_635.png",
+      "bbox": [
+        864,
+        635,
+        75,
+        64
+      ],
+      "width": 75,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4a6ed88a0878f15fc3ab7642a837d281ff75de7ffba201a62bf87d723835b0cf",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_23_637",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_23_637.png",
+      "bbox": [
+        23,
+        637,
+        75,
+        62
+      ],
+      "width": 75,
+      "height": 62,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5e9fa505ef084305374060006adc78dc9a80bd584e9e42f0e55cec262b11bfbf",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_102_638",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_102_638.png",
+      "bbox": [
+        102,
+        638,
+        73,
+        61
+      ],
+      "width": 73,
+      "height": 61,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "51f4b9dfdd2df4c6f1c7382677e2219376775f53d593da32dbe70d5845db803c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_188_638",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_188_638.png",
+      "bbox": [
+        188,
+        638,
+        78,
+        61
+      ],
+      "width": 78,
+      "height": 61,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "81794a59cdcdac02799aa0977d24b9e1d9819f5afc9df3354c9cd2665e36bf17",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_789_639",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_789_639.png",
+      "bbox": [
+        789,
+        639,
+        76,
+        60
+      ],
+      "width": 76,
+      "height": 60,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "99bb9315e4a6236d2ee1475e3bd97bbeb42477ce9f06b945c0405bf77da22268",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_469_642",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_469_642.png",
+      "bbox": [
+        469,
+        642,
+        75,
+        56
+      ],
+      "width": 75,
+      "height": 56,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "086d86646dbed8960dde18a34070d20baa2969423bb556887714b767b54e6e96",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_223_718",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_223_718.png",
+      "bbox": [
+        223,
+        718,
+        150,
+        86
+      ],
+      "width": 150,
+      "height": 86,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "34b7ce412fb631fe7a1e05eaa35dd53ab2347fce63202aad4fdc8d1c3dea8002",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_411_718",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_411_718.png",
+      "bbox": [
+        411,
+        718,
+        150,
+        86
+      ],
+      "width": 150,
+      "height": 86,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3a272ed9d3f3082641de3f1e1480f73bb7e52407d35d896db9b53577a7fabb0b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_33_719",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_33_719.png",
+      "bbox": [
+        33,
+        719,
+        152,
+        85
+      ],
+      "width": 152,
+      "height": 85,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1efd4d02f2c815e451d6539e4a8154d89aaff9b90aa880bcf83df81b9a7684a8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_1_1072_836",
+      "source": "entities_atlas(1).png",
+      "path": "entities_atlas_1/entities_atlas_1_1072_836.png",
+      "bbox": [
+        1072,
+        836,
+        186,
+        123
+      ],
+      "width": 186,
+      "height": 123,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2253ff95ee9221bfb241c0b4fb69264f8497f31e860c6faef73accc3082210ce",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1078_103",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1078_103.png",
+      "bbox": [
+        1078,
+        103,
+        90,
+        199
+      ],
+      "width": 90,
+      "height": 199,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c3c3f532c13e336d14dae115193f7a7275c7419be6467f625ea2b0bc482167ed",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_536_117",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_536_117.png",
+      "bbox": [
+        536,
+        117,
+        72,
+        185
+      ],
+      "width": 72,
+      "height": 185,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0f2347a5e508c6c5081dd147ed61269d382d5ef58e2ea399fc4abf8bceeb565e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_258_121",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_258_121.png",
+      "bbox": [
+        258,
+        121,
+        69,
+        181
+      ],
+      "width": 69,
+      "height": 181,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "52f5253c0897d3b2a5b272f97692549090b26763774da888e102244ae0ed2b8c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1418_320",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1418_320.png",
+      "bbox": [
+        1418,
+        320,
+        95,
+        174
+      ],
+      "width": 95,
+      "height": 174,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "21efa372451fbe35a65ac3b09d7c06e558b6ca6fcad1368fe69471385eec153b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1114_521",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1114_521.png",
+      "bbox": [
+        1114,
+        521,
+        131,
+        121
+      ],
+      "width": 131,
+      "height": 121,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ff00523224d5fd44f58ebe9d1ef03a012ad7da2cd830d42b13c8a7587af79415",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1246_523",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1246_523.png",
+      "bbox": [
+        1246,
+        523,
+        121,
+        119
+      ],
+      "width": 121,
+      "height": 119,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "437558a7cf99728af76a1827b0907c8fa5dd4b2391d4b28446576d379ffaae18",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1034_535",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1034_535.png",
+      "bbox": [
+        1034,
+        535,
+        68,
+        106
+      ],
+      "width": 68,
+      "height": 106,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cd268fe2081025795b65500fb94f18d349965d9d8d63967223c4e2c05faae590",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_712_538",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_712_538.png",
+      "bbox": [
+        712,
+        538,
+        89,
+        101
+      ],
+      "width": 89,
+      "height": 101,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "7eb58327978a56884bc23b7bca28ed38d2157836c19fb468c77e3bfe53668be1",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_20_541",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_20_541.png",
+      "bbox": [
+        20,
+        541,
+        116,
+        100
+      ],
+      "width": 116,
+      "height": 100,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c9ff423371da8717b04e2d8590f38bcec952dce80b2704a00d48370d3f5b8760",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_522_541",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_522_541.png",
+      "bbox": [
+        522,
+        541,
+        104,
+        100
+      ],
+      "width": 104,
+      "height": 100,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c43e701e54aaa1c8ac9a10eaac8fb43d98a15439f9ba2d971fe205791b1fd6b2",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_933_543",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_933_543.png",
+      "bbox": [
+        933,
+        543,
+        91,
+        98
+      ],
+      "width": 91,
+      "height": 98,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "828a5c1b17ff939cbe618ba176aaaa3d7c25c41e80d04052db01f519db50530d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_802_544",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_802_544.png",
+      "bbox": [
+        802,
+        544,
+        106,
+        98
+      ],
+      "width": 106,
+      "height": 98,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "12aa05e255f3b8400706d7ec9e7f409a8efde8376aa92ff39807bd3c88fe8d4b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_226_546",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_226_546.png",
+      "bbox": [
+        226,
+        546,
+        92,
+        96
+      ],
+      "width": 92,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "380188b274e3fd24fd47262e0cf9677a23a4fd276853bf320c1e19f424fcda1d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_422_555",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_422_555.png",
+      "bbox": [
+        422,
+        555,
+        96,
+        87
+      ],
+      "width": 96,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e3d1f908e5da130f0e2152655aa4c2a0b965d5788c00bf652417a04a22e4a75e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_327_562",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_327_562.png",
+      "bbox": [
+        327,
+        562,
+        71,
+        80
+      ],
+      "width": 71,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "18efedb88612106b1675f2df1730f3bca1b9d71d22d837f56260009af5d1a737",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_105_673",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_105_673.png",
+      "bbox": [
+        105,
+        673,
+        107,
+        90
+      ],
+      "width": 107,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a9dade647fd02580d1464fe83743d9ac1aafb82b6d1377c93659f385f3a8c7d8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1222_674",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1222_674.png",
+      "bbox": [
+        1222,
+        674,
+        100,
+        84
+      ],
+      "width": 100,
+      "height": 84,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "bd8939e29c30195eb016d792eb1af6aab81af042500051d4c10ced94371af0f3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_481_675",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_481_675.png",
+      "bbox": [
+        481,
+        675,
+        61,
+        88
+      ],
+      "width": 61,
+      "height": 88,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "bb6c244bc7839c2e3018ab838854cf9f689f0f2c6ad96150fd92babefe4f0c86",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_375_679",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_375_679.png",
+      "bbox": [
+        375,
+        679,
+        88,
+        84
+      ],
+      "width": 88,
+      "height": 84,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "491c50117a719947b8de0fc02982243decf60472a2dbee95b36a489828b671ff",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_286_682",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_286_682.png",
+      "bbox": [
+        286,
+        682,
+        89,
+        81
+      ],
+      "width": 89,
+      "height": 81,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3ef064e1f660839f6224a7b725290debc244098c5d971322b1a7d35f19520acc",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_955_685",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_955_685.png",
+      "bbox": [
+        955,
+        685,
+        72,
+        77
+      ],
+      "width": 72,
+      "height": 77,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "88b1a47e2df46db88ebd1cb71b61bec683c7de1ac7ffa34ffedbe100269501a9",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_197_686",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_197_686.png",
+      "bbox": [
+        197,
+        686,
+        87,
+        77
+      ],
+      "width": 87,
+      "height": 77,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "30c9b4fb90f08bdd9c529cf573f8b872d6088761c13b9935fd3d995f9c52be7d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1416_689",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1416_689.png",
+      "bbox": [
+        1416,
+        689,
+        92,
+        60
+      ],
+      "width": 92,
+      "height": 60,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8c1bb2f809bac67298e5a2685ce05ade577197a266385fd0d2e592e191db8f2e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_1327_691",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_1327_691.png",
+      "bbox": [
+        1327,
+        691,
+        80,
+        61
+      ],
+      "width": 80,
+      "height": 61,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "19bc3ee496038085f267718dd897ae7672e6ce878907cb172a0ce43a4cdbe4ff",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_650_822",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_650_822.png",
+      "bbox": [
+        650,
+        822,
+        84,
+        144
+      ],
+      "width": 84,
+      "height": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "18d65d0f45930b0da4a65096eae3935618e90a900323d612a006a808b5149e55",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_739_822",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_739_822.png",
+      "bbox": [
+        739,
+        822,
+        72,
+        144
+      ],
+      "width": 72,
+      "height": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0ab70500b7c1e33195be1372aa2621265b96e915e95d18a3447b4b28d6742841",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "entities_atlas_02_1_899_834",
+      "source": "entities_atlas_02(1).png",
+      "path": "entities_atlas_02_1/entities_atlas_02_1_899_834.png",
+      "bbox": [
+        899,
+        834,
+        57,
+        132
+      ],
+      "width": 57,
+      "height": 132,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "entities",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "88eb43d535a7788e7c41a63a77dc94a25d00aa86210c3868746b3c73ffbbfe09",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_531_19",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_531_19.png",
+      "bbox": [
+        531,
+        19,
+        95,
+        152
+      ],
+      "width": 95,
+      "height": 152,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d541b0d82842d2a50932acd5dd9d67fa1f1cb4db90037cdb31e1f26b3dccbead",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_763_24",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_763_24.png",
+      "bbox": [
+        763,
+        24,
+        113,
+        147
+      ],
+      "width": 113,
+      "height": 147,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0de52022acb9beb2cebf4b15641a4c72aed39063d294209c4f03f0958e3bec8c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_171_26",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_171_26.png",
+      "bbox": [
+        171,
+        26,
+        94,
+        145
+      ],
+      "width": 94,
+      "height": 145,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "19632e3c01d70a4ea78e21497f6bde380343861d200c63c0189ea0f5f5451b21",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_643_26",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_643_26.png",
+      "bbox": [
+        643,
+        26,
+        108,
+        145
+      ],
+      "width": 108,
+      "height": 145,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a4d63eda78a71ebd7625f128a32cb66aa3d02b5d43169070cc051cc933097ed8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_898_37",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_898_37.png",
+      "bbox": [
+        898,
+        37,
+        128,
+        134
+      ],
+      "width": 128,
+      "height": 134,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "84e37d905b016d2defe74ae9b8d72de4808b4c3e50bbaf43c2ee4f30b43d1140",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1274_45",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1274_45.png",
+      "bbox": [
+        1274,
+        45,
+        103,
+        123
+      ],
+      "width": 103,
+      "height": 123,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "59deb939b22f5f991ca1c7971a3448a2d93f8cd38da22321939e3501b9d35661",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_59_89",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_59_89.png",
+      "bbox": [
+        59,
+        89,
+        83,
+        82
+      ],
+      "width": 83,
+      "height": 82,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5e093bcdea301babcb307b5033fcb736b0559f01fb3356b92842bdbf39d71521",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_781_314",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_781_314.png",
+      "bbox": [
+        781,
+        314,
+        231,
+        131
+      ],
+      "width": 231,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3dd7d54278ea42a5229b7cd2f8b18f6b8494f651f922478195b98866469afe4e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1371_455",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1371_455.png",
+      "bbox": [
+        1371,
+        455,
+        138,
+        106
+      ],
+      "width": 138,
+      "height": 106,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "198518a5618ff7c27b0de69787d36e26f70b4b4bf5e01011797ec7dd25980db1",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_369_562",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_369_562.png",
+      "bbox": [
+        369,
+        562,
+        100,
+        156
+      ],
+      "width": 100,
+      "height": 156,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "30639d6dc827bc166ada9624cc86cee92b3fee2025c509fbb01ca0eb66a5d686",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_468_568",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_468_568.png",
+      "bbox": [
+        468,
+        568,
+        127,
+        150
+      ],
+      "width": 127,
+      "height": 150,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "85c7560ee9e030a213b733ef0f027a22586950a5d8c92330e64efc3f1c597639",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1180_590",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1180_590.png",
+      "bbox": [
+        1180,
+        590,
+        102,
+        125
+      ],
+      "width": 102,
+      "height": 125,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e0306efcfdf32e0d7d1f14e7ea4920d68dcdfe5e3e08b2e5895d48c50a766eb4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1068_591",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1068_591.png",
+      "bbox": [
+        1068,
+        591,
+        97,
+        123
+      ],
+      "width": 97,
+      "height": 123,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8793c042fd6cce418b88b6e44657180eed90af0123eaf1e6ccd0ba61074b6f8e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1410_594",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1410_594.png",
+      "bbox": [
+        1410,
+        594,
+        95,
+        120
+      ],
+      "width": 95,
+      "height": 120,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "bff1cec156c1e50f8ac7c6528894ceafe462ac20714a19707c55fec9c32a60f4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_50_719",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_50_719.png",
+      "bbox": [
+        50,
+        719,
+        124,
+        137
+      ],
+      "width": 124,
+      "height": 137,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "47931f859c4e7a31d8f9c5b7a68524165d6c0f8a5430aaa3d5d033e1a96ae58c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_322_724",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_322_724.png",
+      "bbox": [
+        322,
+        724,
+        81,
+        134
+      ],
+      "width": 81,
+      "height": 134,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "008381629d3b25f0e3116954350a6a9fcd80f2d84965da595b1c4428115b7409",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1254_728",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1254_728.png",
+      "bbox": [
+        1254,
+        728,
+        66,
+        129
+      ],
+      "width": 66,
+      "height": 129,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3461447347dd93929ad7466eb9bd17c449f711c1d10330a34208315c43b532f2",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_529_729",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_529_729.png",
+      "bbox": [
+        529,
+        729,
+        77,
+        129
+      ],
+      "width": 77,
+      "height": 129,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8d2b4316bbdbfd68dc3455b3dbe0f5754db37653793993f4645f6fc486ae5799",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_628_730",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_628_730.png",
+      "bbox": [
+        628,
+        730,
+        65,
+        128
+      ],
+      "width": 65,
+      "height": 128,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6804c9dd28a832a1358a31f3b3cffb51464d5d4c34659571262bd01011f6601e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1347_748",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1347_748.png",
+      "bbox": [
+        1347,
+        748,
+        56,
+        107
+      ],
+      "width": 56,
+      "height": 107,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e682cf3d3d24ad9c29ce19c5bcef435d35fa1fbea18d3dec2bfae3727260d341",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1082_844",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1082_844.png",
+      "bbox": [
+        1082,
+        844,
+        68,
+        154
+      ],
+      "width": 68,
+      "height": 154,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6c282f88d15617e687ab5f5cb7431bd125fac76872c547dbadfd00cd41a6e6a0",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_488_859",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_488_859.png",
+      "bbox": [
+        488,
+        859,
+        81,
+        139
+      ],
+      "width": 81,
+      "height": 139,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "580bbeff1f4cc6b36b1bfdebee1fc2920a32c71306123f60fe9a64822c6fd6e3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_581_861",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_581_861.png",
+      "bbox": [
+        581,
+        861,
+        81,
+        137
+      ],
+      "width": 81,
+      "height": 137,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6b82f26c470734eed4d100eb3b1056add5c81569f5b47b038eeb38182fdf0b3c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_385_862",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_385_862.png",
+      "bbox": [
+        385,
+        862,
+        84,
+        136
+      ],
+      "width": 84,
+      "height": 136,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c25798d9557f51160fce65dbc6bc2e8128f1cfd0f299a06ab140b50e39c299df",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_891_863",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_891_863.png",
+      "bbox": [
+        891,
+        863,
+        85,
+        135
+      ],
+      "width": 85,
+      "height": 135,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b50d69c3ab1ebe07d9fbc413d733fa4928b706bf22dc8e7eaba17006e2d68fa6",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_1167_865",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_1167_865.png",
+      "bbox": [
+        1167,
+        865,
+        127,
+        133
+      ],
+      "width": 127,
+      "height": 133,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0fbd3f0d9ea4106b8fa08c81edd9315a1435c159c6806472823dd9d3e87211da",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_35_867",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_35_867.png",
+      "bbox": [
+        35,
+        867,
+        125,
+        131
+      ],
+      "width": 125,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5484a64d5dc546a82123257bb9cf795a0d9a6e7511a4a8643b93b56f3013bcf5",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_1_677_879",
+      "source": "props_atlas(1).png",
+      "path": "props_atlas_1/props_atlas_1_677_879.png",
+      "bbox": [
+        677,
+        879,
+        85,
+        119
+      ],
+      "width": 85,
+      "height": 119,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6a9bd323987ae53af6edca6e6ad8a1600d99136d548b2716130a68667c356362",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_776_5",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_776_5.png",
+      "bbox": [
+        776,
+        5,
+        71,
+        131
+      ],
+      "width": 71,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "801da2bc3eb191faaabcb75a2ddad4a253d8abc03057172e6158b311d686ec06",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_857_6",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_857_6.png",
+      "bbox": [
+        857,
+        6,
+        68,
+        130
+      ],
+      "width": 68,
+      "height": 130,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3bd7d8919527fce6f18589d9be229b98ce204f009705f25a073c03750d0e4e6d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_682_7",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_682_7.png",
+      "bbox": [
+        682,
+        7,
+        85,
+        131
+      ],
+      "width": 85,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "015b84c4194be6a3c228320dbb3da64f659d74ec2e37b954d34ed528f35c1250",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_438_10",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_438_10.png",
+      "bbox": [
+        438,
+        10,
+        131,
+        134
+      ],
+      "width": 131,
+      "height": 134,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "54ab6345c8bbd812276988471af15dc1259ff6b8d7ae24a4983570f0abaf4e68",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_962_11",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_962_11.png",
+      "bbox": [
+        962,
+        11,
+        84,
+        127
+      ],
+      "width": 84,
+      "height": 127,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a8946aa0bc92eeb2fb428a965c52d5fd741c657eaa34753ca45e344ff40aa6c3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_19_13",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_19_13.png",
+      "bbox": [
+        19,
+        13,
+        91,
+        127
+      ],
+      "width": 91,
+      "height": 127,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cab375cac7c522bbe88b9ac20c692ea68d56d36c0825bb868491685bd38fa8e4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_129_13",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_129_13.png",
+      "bbox": [
+        129,
+        13,
+        95,
+        129
+      ],
+      "width": 95,
+      "height": 129,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c216896025e66d6915588e701a205fb5344605ad68be129909ba75e61f684949",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_453_166",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_453_166.png",
+      "bbox": [
+        453,
+        166,
+        129,
+        94
+      ],
+      "width": 129,
+      "height": 94,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a6082060f6342cf0a55fc0d478e55303a3b65315257a834d2e8a6b75f86f2960",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_15_170",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_15_170.png",
+      "bbox": [
+        15,
+        170,
+        161,
+        100
+      ],
+      "width": 161,
+      "height": 100,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a2997f5a0a202f613e219c99164f166a85d3254eb563ae9c3bd7820c7a6ea08c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_179_170",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_179_170.png",
+      "bbox": [
+        179,
+        170,
+        143,
+        97
+      ],
+      "width": 143,
+      "height": 97,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d452a758b0fbf19b4187aef29aeee49bc32cbec4ca3a1a349e24cbdbbf3ae2ae",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_317_171",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_317_171.png",
+      "bbox": [
+        317,
+        171,
+        137,
+        91
+      ],
+      "width": 137,
+      "height": 91,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b8e646b0c98613e086d69bc4cf985c5c45f618fb686e561f6b31a28faf0fd436",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_266_266",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_266_266.png",
+      "bbox": [
+        266,
+        266,
+        93,
+        165
+      ],
+      "width": 93,
+      "height": 165,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f81bdb04a4624d4f8f19937083e65138c0474631728635aff6ded770415a4033",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_386_272",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_386_272.png",
+      "bbox": [
+        386,
+        272,
+        96,
+        159
+      ],
+      "width": 96,
+      "height": 159,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e29fa143e95d4fdafcbf3e028b9b7e6b7375845cf7317e43720bb5b34ddddfd9",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_799_287",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_799_287.png",
+      "bbox": [
+        799,
+        287,
+        125,
+        144
+      ],
+      "width": 125,
+      "height": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cd6745caf84e3da4589544f4992a53dc8d87fa7d624f39d5c3e1102b08d63096",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1022_287",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1022_287.png",
+      "bbox": [
+        1022,
+        287,
+        85,
+        143
+      ],
+      "width": 85,
+      "height": 143,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2db80082ef59ee8e07b4269483ea837a682f1fa221e64ade05c1b200c48029c2",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1119_288",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1119_288.png",
+      "bbox": [
+        1119,
+        288,
+        62,
+        143
+      ],
+      "width": 62,
+      "height": 143,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3d33e64a40eecc253fd22f806f6b289e22524957ca6160c28756613725006371",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1200_288",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1200_288.png",
+      "bbox": [
+        1200,
+        288,
+        67,
+        143
+      ],
+      "width": 67,
+      "height": 143,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f9e8d93e6a86fd5d16112ec4a4e74def468314d633beae29f3bdcb989a962e78",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1285_298",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1285_298.png",
+      "bbox": [
+        1285,
+        298,
+        59,
+        131
+      ],
+      "width": 59,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d9b00d9d47e3bf974526157b53e88e642550c8f300937285dbdc1057f67c0b9a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1040_431",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1040_431.png",
+      "bbox": [
+        1040,
+        431,
+        81,
+        139
+      ],
+      "width": 81,
+      "height": 139,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d42216a56742c4d5f0ddc61d0082dc442e8c17acb2a29cd8ebffe722cfef4e8d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1189_571",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1189_571.png",
+      "bbox": [
+        1189,
+        571,
+        95,
+        115
+      ],
+      "width": 95,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d2d26c4d6d162a348a90ca315e7587d9e519d7fdd871dc1d870d979b68a414de",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1078_575",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1078_575.png",
+      "bbox": [
+        1078,
+        575,
+        106,
+        112
+      ],
+      "width": 106,
+      "height": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "5b25b0d99453af60a2debd301b2772b5e10b65bdb87ffca679ec965a325f130c",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1295_575",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1295_575.png",
+      "bbox": [
+        1295,
+        575,
+        101,
+        108
+      ],
+      "width": 101,
+      "height": 108,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cf5e9dcdfcb0ef910f5d80213d8cb3417bc30aa66392c7897170947dc07b69a3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_391_576",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_391_576.png",
+      "bbox": [
+        391,
+        576,
+        92,
+        113
+      ],
+      "width": 92,
+      "height": 113,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ee9715793a01278e5aa635eda9501a3641e19588871e84360512c52d8993bfce",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_684_581",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_684_581.png",
+      "bbox": [
+        684,
+        581,
+        111,
+        107
+      ],
+      "width": 111,
+      "height": 107,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cd73a5e425d6fd0cdcaa0b725d1e725ef5cd4bd099790c3de5f9bcb2a13a3b14",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_257_582",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_257_582.png",
+      "bbox": [
+        257,
+        582,
+        125,
+        105
+      ],
+      "width": 125,
+      "height": 105,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6945735ae031ec7441995e714f6775d4f3095f85d92082a7dbf9d33827f63e4b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_944_594",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_944_594.png",
+      "bbox": [
+        944,
+        594,
+        130,
+        95
+      ],
+      "width": 130,
+      "height": 95,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ddcd94e6008b6e6cebce8309e41bc68df987d8747637c947652b5141ba9f5b43",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1124_686",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1124_686.png",
+      "bbox": [
+        1124,
+        686,
+        128,
+        184
+      ],
+      "width": 128,
+      "height": 184,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8ede21a9f1017073eb9eb1ed06b2ade206b78461ce75adfe55d4aa869b3db312",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_982_690",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_982_690.png",
+      "bbox": [
+        982,
+        690,
+        125,
+        181
+      ],
+      "width": 125,
+      "height": 181,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d77f6895b6f19d6385026e6d9324c67d79a0ccb6e3277c477d7d0539d8516d39",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_1263_691",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_1263_691.png",
+      "bbox": [
+        1263,
+        691,
+        123,
+        171
+      ],
+      "width": 123,
+      "height": 171,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1518b924a6d6a97d08d024c4d48c8a42b887192210c1f6dcaa7debb9d59d0d20",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_718_694",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_718_694.png",
+      "bbox": [
+        718,
+        694,
+        108,
+        169
+      ],
+      "width": 108,
+      "height": 169,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2593bc32eb805c66c8ab3c8a4e4d27bd3567235dd15eea88485daa1bfbd9842f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_471_702",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_471_702.png",
+      "bbox": [
+        471,
+        702,
+        96,
+        161
+      ],
+      "width": 96,
+      "height": 161,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2056f01b21f783a1181f1422d0a0643d8505e175d4bf78ddd707106a65c53f2b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_722_866",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_722_866.png",
+      "bbox": [
+        722,
+        866,
+        73,
+        140
+      ],
+      "width": 73,
+      "height": 140,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ac262a0cba7a39beef3f78a97bbe53827067e4bf9478e74b8cf4b93ff487e0fe",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_6_868",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_6_868.png",
+      "bbox": [
+        6,
+        868,
+        120,
+        148
+      ],
+      "width": 120,
+      "height": 148,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "51a98dffe9e6d6c678c3a87d9ce1abfa659ee8a24d619d6d5a6eccc4674892fd",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_320_868",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_320_868.png",
+      "bbox": [
+        320,
+        868,
+        74,
+        131
+      ],
+      "width": 74,
+      "height": 131,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8513de2cf0109c4b8a209224dc5dc10fc08e347d3dbc192ec169b4682048be38",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_528_877",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_528_877.png",
+      "bbox": [
+        528,
+        877,
+        84,
+        132
+      ],
+      "width": 84,
+      "height": 132,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2299c20f38f00ea01875139bd7151c23fb49afe9f3b0804c357deb653a4ab5ff",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_400_880",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_400_880.png",
+      "bbox": [
+        400,
+        880,
+        130,
+        123
+      ],
+      "width": 130,
+      "height": 123,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4f9d796b129c39935c8897186ba208591ad2ba951ca0be55580f922afd65ebe6",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "props_atlas_02_1_616_884",
+      "source": "props_atlas_02(1).png",
+      "path": "props_atlas_02_1/props_atlas_02_1_616_884.png",
+      "bbox": [
+        616,
+        884,
+        97,
+        121
+      ],
+      "width": 97,
+      "height": 121,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "props",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0054bf8866d1012ba911d2c4a308f70121bf71d02377ceda2a160c9281ca8e01",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_222_308",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_222_308.png",
+      "bbox": [
+        222,
+        308,
+        184,
+        242
+      ],
+      "width": 184,
+      "height": 242,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b1e8af4de024f6df93f7198a1c297a57052ba49bb5cfd5baa55234d066b9e03f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_419_314",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_419_314.png",
+      "bbox": [
+        419,
+        314,
+        179,
+        239
+      ],
+      "width": 179,
+      "height": 239,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "16f1a113c8fa2a2fc47c0ace9bff4f9336fd2d9fda2eb6a8eaa41ae8a3d79abb",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_599_324",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_599_324.png",
+      "bbox": [
+        599,
+        324,
+        212,
+        226
+      ],
+      "width": 212,
+      "height": 226,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e71193284c0ba83327c1d37029b26f451b18d25aea0dd03686e70d14d7a5d386",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_813_324",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_813_324.png",
+      "bbox": [
+        813,
+        324,
+        193,
+        223
+      ],
+      "width": 193,
+      "height": 223,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1c92fa3f3c954ac7de9d1bae0e23d9e7970d5b69e67b39e6d4c2248bd780dc46",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1009_324",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1009_324.png",
+      "bbox": [
+        1009,
+        324,
+        184,
+        223
+      ],
+      "width": 184,
+      "height": 223,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a0dbd258f5fc5cc9bf2141450f5ce3cbd9aeef0fb9db15bc7940762f4a9fdf18",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1192_342",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1192_342.png",
+      "bbox": [
+        1192,
+        342,
+        170,
+        201
+      ],
+      "width": 170,
+      "height": 201,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a2a0b2796e41d88385aecf19a79df5fbb87803e8940b29999052a5f9f77aabf7",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1367_342",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1367_342.png",
+      "bbox": [
+        1367,
+        342,
+        169,
+        201
+      ],
+      "width": 169,
+      "height": 201,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "081b878f9484efafd1bcfffe2990b880b1058c9f346b1088a95d971cf310bcf4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_195_556",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_195_556.png",
+      "bbox": [
+        195,
+        556,
+        187,
+        154
+      ],
+      "width": 187,
+      "height": 154,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "73d147e3349b539d0095172513abc961aac2a23e52a04c17e2d589cf861391a8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_574_560",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_574_560.png",
+      "bbox": [
+        574,
+        560,
+        173,
+        148
+      ],
+      "width": 173,
+      "height": 148,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "53a0cfdc54f4499c53cb2babde47bc838dbe2538248e6da78678c7b1d8753aca",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_928_564",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_928_564.png",
+      "bbox": [
+        928,
+        564,
+        170,
+        143
+      ],
+      "width": 170,
+      "height": 143,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "59419ad22f5bb662166ee60dd91b92d107c8a64edf4e2b9c801afe389bf385ae",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_389_567",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_389_567.png",
+      "bbox": [
+        389,
+        567,
+        178,
+        141
+      ],
+      "width": 178,
+      "height": 141,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "bc56b161e4951508be4a0160c42cd574e610c0b6d6328c9dda9272b22d0a6ab8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_755_567",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_755_567.png",
+      "bbox": [
+        755,
+        567,
+        166,
+        141
+      ],
+      "width": 166,
+      "height": 141,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c5a6a1e99e6617e95b69c3ae6a8acf67a06bd21d79f08b4f03ac2752cccc04c8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1104_567",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1104_567.png",
+      "bbox": [
+        1104,
+        567,
+        220,
+        138
+      ],
+      "width": 220,
+      "height": 138,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fa48fe1efe2ddc9b67a0506a4f502baacd15cef7793cdcec766b7ae2dbcdfc48",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1331_567",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1331_567.png",
+      "bbox": [
+        1331,
+        567,
+        205,
+        135
+      ],
+      "width": 205,
+      "height": 135,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "fd2dc887dbd7d73fb593f19fc560fb7371c4b9a910e50d07ed686fe1eb21b4e0",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1393_714",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1393_714.png",
+      "bbox": [
+        1393,
+        714,
+        137,
+        146
+      ],
+      "width": 137,
+      "height": 146,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d0437dc6a72c5cf9a72dd20aaa33db5ccfaee23ad340008446b42212702eafcd",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1102_719",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1102_719.png",
+      "bbox": [
+        1102,
+        719,
+        135,
+        146
+      ],
+      "width": 135,
+      "height": 146,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "6d02fd761368ade1e388c3e4f5c03ad2539b80adb67e8202f32c78f6a7344d06",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_1248_719",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_1248_719.png",
+      "bbox": [
+        1248,
+        719,
+        132,
+        143
+      ],
+      "width": 132,
+      "height": 143,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3a13d1aa52c88b77b335e05efed3fa6c388694106229a851cc22a9ef3a7cd5bd",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_679_723",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_679_723.png",
+      "bbox": [
+        679,
+        723,
+        125,
+        140
+      ],
+      "width": 125,
+      "height": 140,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "34f852bbce1a4ec3156fde19d807bab40b1ce638d692daabdd408ce9b566c1f7",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_189_725",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_189_725.png",
+      "bbox": [
+        189,
+        725,
+        149,
+        137
+      ],
+      "width": 149,
+      "height": 137,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "296160d5d556116637776b045f5b21eaad61c96cf1ea6e3a642809f1790fabf0",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_817_728",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_817_728.png",
+      "bbox": [
+        817,
+        728,
+        131,
+        135
+      ],
+      "width": 131,
+      "height": 135,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d74d7842e3e329b1a250031ef55e1957b0410e85259268b8b5d5fcfbc625eb74",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_960_739",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_960_739.png",
+      "bbox": [
+        960,
+        739,
+        129,
+        125
+      ],
+      "width": 129,
+      "height": 125,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8beffcb30edd12bd13ea5efd80b3f08aa43d68d76d2f15409701947608bff879",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_6_869",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_6_869.png",
+      "bbox": [
+        6,
+        869,
+        133,
+        122
+      ],
+      "width": 133,
+      "height": 122,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "2a0626d8ddbd43a3f3a96312cb466f2cb120d553a5cdd7d6d189caf89cc1a59f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_143_885",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_143_885.png",
+      "bbox": [
+        143,
+        885,
+        127,
+        107
+      ],
+      "width": 127,
+      "height": 107,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "009d7df57c88c47f3de5578a7595d8eb89a1ed0fc7b1e6c4a779d67eedfde90f",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_960_888",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_960_888.png",
+      "bbox": [
+        960,
+        888,
+        196,
+        109
+      ],
+      "width": 196,
+      "height": 109,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "3d7f85aa0d63d5f7a4dee6f7f6e57045e90c439360080cb3564490f3b031c2fd",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_585_931",
+      "source": "vegetation_atlas.png",
+      "path": "vegetation_atlas/vegetation_atlas_585_931.png",
+      "bbox": [
+        585,
+        931,
+        62,
+        60
+      ],
+      "width": 62,
+      "height": 60,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "08217067feaaf8386ead2962e1621896b03ecae7c8745935e97a1d56bb3af7cc",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_351_210",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_351_210.png",
+      "bbox": [
+        351,
+        210,
+        188,
+        175
+      ],
+      "width": 188,
+      "height": 175,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d9c9f6c5d2f82e32d186f2f68c06c03614ac6eaa9d4b6b93bc9dec800a08d5ab",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_539_210",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_539_210.png",
+      "bbox": [
+        539,
+        210,
+        239,
+        175
+      ],
+      "width": 239,
+      "height": 175,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "bccc5ceec8f3a190c7ffa6a288642d7d5a7e1eedb65e57ddd28dffdef1f9b39b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_961_219",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_961_219.png",
+      "bbox": [
+        961,
+        219,
+        188,
+        166
+      ],
+      "width": 188,
+      "height": 166,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d934a83a0bf151c2a4a345b00558e45751ff6b44bf8a782f966401aaa622e195",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1149_219",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1149_219.png",
+      "bbox": [
+        1149,
+        219,
+        173,
+        166
+      ],
+      "width": 173,
+      "height": 166,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "dfb8ab9abc457dae599c393dbd5ef19a21fbf83be8fdde8baf92cc081a0a9d42",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1322_219",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1322_219.png",
+      "bbox": [
+        1322,
+        219,
+        214,
+        166
+      ],
+      "width": 214,
+      "height": 166,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8817620430182a4d136caeb5d862b5813907ed44508e6337473b74cf944f5257",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_174_385",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_174_385.png",
+      "bbox": [
+        174,
+        385,
+        168,
+        130
+      ],
+      "width": 168,
+      "height": 130,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "00e8b97c7bb0d617fd5363bc6b80c285473035fbe5b25e7817c6ccc1842a6303",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1146_385",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1146_385.png",
+      "bbox": [
+        1146,
+        385,
+        138,
+        130
+      ],
+      "width": 138,
+      "height": 130,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4994978a11ed3e94aa2c21af747faf48766ac6d10d2e94865e4533bd42fb9469",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1284_385",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1284_385.png",
+      "bbox": [
+        1284,
+        385,
+        129,
+        130
+      ],
+      "width": 129,
+      "height": 130,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d8b9fcd60a6ef77fe212ed132c06434cf6cfdd40a2d1dbaec0b007641f65d450",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_172_515",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_172_515.png",
+      "bbox": [
+        172,
+        515,
+        140,
+        110
+      ],
+      "width": 140,
+      "height": 110,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "cca3f3ebf06f817d93a4916288f10dd4183d466a31e41e16534f835fed1d12f3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_312_515",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_312_515.png",
+      "bbox": [
+        312,
+        515,
+        136,
+        110
+      ],
+      "width": 136,
+      "height": 110,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f17e06649dda47774f9ba8f8cb15e364fe1bf1a32e96f3e933ddfa2fe260f1bf",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_448_515",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_448_515.png",
+      "bbox": [
+        448,
+        515,
+        151,
+        110
+      ],
+      "width": 151,
+      "height": 110,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "8821ff84a92d5f840d308e238c416c802e9d34ad90d01b223758a9a77a0349ce",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1184_515",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1184_515.png",
+      "bbox": [
+        1184,
+        515,
+        178,
+        110
+      ],
+      "width": 178,
+      "height": 110,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "99b0c2b17d796ec622f86b64e0a6e85afa216ca4bd1505a0b6b5cf36f83a46f6",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1362_515",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1362_515.png",
+      "bbox": [
+        1362,
+        515,
+        174,
+        110
+      ],
+      "width": 174,
+      "height": 110,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1553060df14b270a60c45a0241d9b650402edacb1c50cec4f102be97c60099f4",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_297_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_297_625.png",
+      "bbox": [
+        297,
+        625,
+        97,
+        115
+      ],
+      "width": 97,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "21fd9f1bb5bc2f166a18d2ce1e7c20c2cd2f20f6868a66bbe7e1bf5f27e16ebd",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_394_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_394_625.png",
+      "bbox": [
+        394,
+        625,
+        104,
+        115
+      ],
+      "width": 104,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c3ef5b245d331cc2d5dca69fd0c9c01a75738d3cfd5c143965a87b5cc44a2798",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_498_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_498_625.png",
+      "bbox": [
+        498,
+        625,
+        129,
+        115
+      ],
+      "width": 129,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "abcfc48046869b99b11e4030b8ffa4c52a8b3535ff1870410da5bbb4bceb6410",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_627_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_627_625.png",
+      "bbox": [
+        627,
+        625,
+        141,
+        115
+      ],
+      "width": 141,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "42110c49f874d7de161980edaaa49dbf0b5b44669dfb42c4e83fd06f733a3c26",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_768_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_768_625.png",
+      "bbox": [
+        768,
+        625,
+        136,
+        115
+      ],
+      "width": 136,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a0c0d66b66ad492893fc9646711f77e17d543d5abf4894d6f50152f4c2a67b87",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_904_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_904_625.png",
+      "bbox": [
+        904,
+        625,
+        83,
+        115
+      ],
+      "width": 83,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "e20640210d4bfd32afe414cabf0c661e4e6bea59019c987f1b548ac059344658",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_987_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_987_625.png",
+      "bbox": [
+        987,
+        625,
+        97,
+        115
+      ],
+      "width": 97,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "a8a7f9cb8fec84f34e3ff40d46083b79e27a019a41411edb2105e21b1684486b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1084_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1084_625.png",
+      "bbox": [
+        1084,
+        625,
+        112,
+        115
+      ],
+      "width": 112,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f9f831537928dae7435e08ba6f6188b47294054b5ebba9d50e21ca2b78549c2b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1322_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1322_625.png",
+      "bbox": [
+        1322,
+        625,
+        115,
+        115
+      ],
+      "width": 115,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b4d1b810ed6a54ec6dbf11c61d889ca81cfd3b71fcb86aa9bd36c523fe06da0b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1437_625",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1437_625.png",
+      "bbox": [
+        1437,
+        625,
+        99,
+        115
+      ],
+      "width": 99,
+      "height": 115,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "75df82c85252f0d7869ff78b1d210d20f333f91c800ea6639c992dbaa222dec1",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_287_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_287_740.png",
+      "bbox": [
+        287,
+        740,
+        91,
+        92
+      ],
+      "width": 91,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "4c79c14aa286d14efe9d02c6af89240eee1a4db665ca64bf73d9b1220fb19348",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_378_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_378_740.png",
+      "bbox": [
+        378,
+        740,
+        120,
+        92
+      ],
+      "width": 120,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "f29a31b98f330a3fcb7b6bd78f72ae990830757d40a0f2209b2acecf77e27102",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_498_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_498_740.png",
+      "bbox": [
+        498,
+        740,
+        78,
+        92
+      ],
+      "width": 78,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "89eb3326b41d1a3986631a3089dbb18a8cbd2af7201a4fbf9e43caccb20f7131",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_681_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_681_740.png",
+      "bbox": [
+        681,
+        740,
+        87,
+        92
+      ],
+      "width": 87,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "50af1ecbacab7c7bab6d04411b11b69cfd7da6c842e68f46b659dc35430bd8de",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_768_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_768_740.png",
+      "bbox": [
+        768,
+        740,
+        138,
+        92
+      ],
+      "width": 138,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "12d2124f79bbb6177d24e800114869cb0753bb422f8ca98bde4df2f3e33cde7e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_906_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_906_740.png",
+      "bbox": [
+        906,
+        740,
+        104,
+        92
+      ],
+      "width": 104,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "b73298ff4cd2634e91131b1b21f1a7bc76d57db5fd5aa0a24c39676acbfc9c21",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1010_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1010_740.png",
+      "bbox": [
+        1010,
+        740,
+        96,
+        92
+      ],
+      "width": 96,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "660777c2209bf75c349857a296f253ec4cb7f2ba3cb82eb7c42615e34c187126",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1106_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1106_740.png",
+      "bbox": [
+        1106,
+        740,
+        90,
+        92
+      ],
+      "width": 90,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "64c5e5ee4ed5d5a77066adaa304e0fe00b74408df81693e6657c0cb349c6c9db",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1322_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1322_740.png",
+      "bbox": [
+        1322,
+        740,
+        115,
+        92
+      ],
+      "width": 115,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d10380552e85a0478f2de9d5f82f628ccee03c7225c6ffb0d250071097ce602b",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1437_740",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1437_740.png",
+      "bbox": [
+        1437,
+        740,
+        99,
+        92
+      ],
+      "width": 99,
+      "height": 92,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "811eae4c7234daf0d3c8084fe9c13118919099450819cf1f5402bf3f8a182c48",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_256_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_256_832.png",
+      "bbox": [
+        256,
+        832,
+        77,
+        87
+      ],
+      "width": 77,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d6a37e7a0a225724f370fbde6c9432cccb614634c3c1700883397603d6c4203e",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_333_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_333_832.png",
+      "bbox": [
+        333,
+        832,
+        77,
+        87
+      ],
+      "width": 77,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c2a1a8365c012c31447afd4bdbe0be282b46d93cfff6beb65a06339dd0326922",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_410_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_410_832.png",
+      "bbox": [
+        410,
+        832,
+        89,
+        87
+      ],
+      "width": 89,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "965d3975b5287fef4515a61279701488e1143d0d2297714439cb4589c3af2413",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_499_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_499_832.png",
+      "bbox": [
+        499,
+        832,
+        115,
+        87
+      ],
+      "width": 115,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "859cb2461fc3b12cf5fb7770ecdad97cb820aedfcef7d06dfbd6e133110fe4e0",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_614_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_614_832.png",
+      "bbox": [
+        614,
+        832,
+        103,
+        87
+      ],
+      "width": 103,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "d021a66bdde2f209cf7263d856d5b56ef05e04bafe6c1a5b7580ba946498faf8",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_717_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_717_832.png",
+      "bbox": [
+        717,
+        832,
+        96,
+        87
+      ],
+      "width": 96,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "0af043d04cf805480e23a25c206d0d0b3ce350bcfbf4eb880e1e808b1bf06629",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_813_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_813_832.png",
+      "bbox": [
+        813,
+        832,
+        118,
+        87
+      ],
+      "width": 118,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "edc015e749fd756564a334d2694612f55f854e77e23e0ae1d4bdbc5e4f1a0b47",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_931_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_931_832.png",
+      "bbox": [
+        931,
+        832,
+        119,
+        87
+      ],
+      "width": 119,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "dce3c67f6093a9ebaf5a26580dcdb49414398f184a76c6da60bd8425062e3d58",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1050_832",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1050_832.png",
+      "bbox": [
+        1050,
+        832,
+        128,
+        87
+      ],
+      "width": 128,
+      "height": 87,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "c2ba97d2e63163deffaccde746ab878599af3c0c5fdc4ee5e16ea85613b96f1a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_147_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_147_919.png",
+      "bbox": [
+        147,
+        919,
+        132,
+        90
+      ],
+      "width": 132,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9e321925878d5eebe3697b19e6d83eeec137145f99066d0ee2691dcdecd7b252",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_279_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_279_919.png",
+      "bbox": [
+        279,
+        919,
+        118,
+        90
+      ],
+      "width": 118,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "ded721f9474b5daea68c42b9dcadb76937be0a0c7223837e6783cdab9724fff3",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_397_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_397_919.png",
+      "bbox": [
+        397,
+        919,
+        107,
+        90
+      ],
+      "width": 107,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "839db6f829e6ec5cfc8784ef3d4932e5d6b9da71d2c6b8a9b1dd8c5d60350ed2",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_627_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_627_919.png",
+      "bbox": [
+        627,
+        919,
+        96,
+        90
+      ],
+      "width": 96,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1d8d5d29a55a2626fdcc0dcda6f2de089016dcd9514c7731d92c80e2722b8cf2",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_723_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_723_919.png",
+      "bbox": [
+        723,
+        919,
+        145,
+        90
+      ],
+      "width": 145,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "555b4b41d88da16d8f1c7f734504096b055260e07d27f68c117398ee2d075f80",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_868_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_868_919.png",
+      "bbox": [
+        868,
+        919,
+        141,
+        90
+      ],
+      "width": 141,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "1226caab999dce04e29f1c183a7ea931d1861f15ac0321286c7a6abcd59a64c5",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1009_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1009_919.png",
+      "bbox": [
+        1009,
+        919,
+        111,
+        90
+      ],
+      "width": 111,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "9ebfb8d0ea5752fc34f254752f4fa2545ce6303dd778b0d084dbe01a64555b88",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1120_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1120_919.png",
+      "bbox": [
+        1120,
+        919,
+        134,
+        90
+      ],
+      "width": 134,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "06992cf8bce663bb90c8b52918ed46045a79f2e39e913258b4929b8bc83d176d",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    },
+    {
+      "id": "vegetation_atlas_02_1254_919",
+      "source": "vegetation_atlas_02.png",
+      "path": "vegetation_atlas_02/vegetation_atlas_02_1254_919.png",
+      "bbox": [
+        1254,
+        919,
+        122,
+        90
+      ],
+      "width": 122,
+      "height": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "category": "vegetation",
+      "asset_type": "sprite_candidate",
+      "approved": true,
+      "collision": null,
+      "sha256": "03e980eaecb51437607cb46fc4d91381970ec3471d66e9327513352254d0676a",
+      "reviewer": "automated-quality-gate",
+      "approval_method": "technical_auto"
+    }
+  ]
+}
