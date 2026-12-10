@@ -96,7 +96,7 @@ function encounter(e){if(s.choices[e.id])return;const initial={neighbor:['calm',
 
 const oldDraw=draw;draw=function(){oldDraw()};
 const oldStep=step;step=function(dx,dy){if(panel.open)return;oldStep(dx,dy)};
-c.addEventListener('pointerup',e=>{if(panel.open)return;const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*800-400,dy=(e.clientY-r.top)/r.height*480-240;if(!streetView&&Math.hypot(dx,dy)>12)step(dx,dy);else if(streetView&&dy<70)investigate.click()});
+c.addEventListener('pointerup',e=>{if(panel.open||walk)return;if(!streetView&&inspectSceneryTap(e))return;const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*800-400,dy=(e.clientY-r.top)/r.height*480-240;if(!streetView&&Math.hypot(dx,dy)>12)step(dx,dy);else if(streetView&&dy<70)investigate.click()});
 const investigate=button('Investigate',()=>{if(!ready||c.hidden)return;const place=locations[pos][2];const e=pos===16?encounters[2]:[1,2,3,4,6,7,9,14,15,26].includes(pos)?encounters[0]:[5,8,10,11,12,13,17,18,19,20,21,22,23,24,25,27,28,29,30,31].includes(pos)?encounters[1]:null;const body=[para('You pause to examine '+place+'.')];advanceExperience(s.world);save();body.push(...communityObservations(),...narrativeButtons());for(const person of nearbyResidents())body.push(button('Speak with '+person.name,()=>residentDialogue(person)));if(e&&!s.choices[e.id])body.push(button('Look closer — '+e.name,()=>encounter(e)));else body.push(para(e?'You recognize this area. No new encounter is available here yet.':'The neighborhood is quiet. You can continue exploring.'));if(pos===16&&s.choices.water)body.push(button('Speak with the mentor',mentorDialogue));if(pos===0)body.push(button('Enter bedroom',()=>{panel.close();$('home').click()}));body.push(button('Observe surroundings',()=>show(place,[para('Notice the streets, nearby buildings and the people around you. You are free to continue whenever you wish.')])));body.push(button('Keep walking',()=>panel.close()));show(place,body)});
 investigate.id='investigateControl';$('controls').append(investigate);
 const oldHome=$('home').onclick;$('home').onclick=()=>{oldHome();if(s.choices.water&&!s.complete){show('Home again',[para('What will you carry forward from today?'),...['Practice patience','Listen before acting','Keep learning'].map(t=>button(t,()=>{if(s.complete)return;s.complete=true;s.xp+=20;s.character=applyDecision(s.character,{id:'chapter-one-reflection',choice:t,context:'home reflection',effects:{wisdom:5}});s.character=reflect(s.character,t);syncTraits();s.journal.push('Reflection: '+t);s.items.push('First Journey medallion');save();show('Chapter complete',[para('Your books and keepsakes are waiting in your bedroom.'),button('View character',dashboard)])}))])}};
@@ -198,6 +198,16 @@ async function loadExteriorSprites(){
  }catch(error){console.warn('Prepared sprites unavailable; using fallback scenery',error)}
 }
 void loadExteriorSprites();
+let sceneHits=[];
+function inspectSceneryTap(e){
+ if(!ready||c.hidden||!sceneHits.length)return false;
+ const r=c.getBoundingClientRect(),scale=Math.min(r.width/400,r.height/240),x=(e.clientX-r.left-(r.width-400*scale)/2)/scale,y=(e.clientY-r.top-(r.height-240*scale)/2)/scale;
+ const hit=[...sceneHits].reverse().find(({o,b})=>b.im?.complete&&b.im.naturalWidth&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h&&Math.hypot(o.x-nodes.get(pos).x,o.y-nodes.get(pos).y)<=65);
+ if(!hit)return false;
+ const o=hit.o;
+ if(o.kind==='resident'){residentDialogue(residentAt(o.k*2));return true}
+ investigate.click();return true;
+}
 const occlusionFade=new WeakMap();
 function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='resident'?21:o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;const anchor=im?.spriteMeta?.anchor??[.5,1];return {im,x:x-w*anchor[0],y:y-h*anchor[1],w,h}}
 function paintExteriorSprite(o,x,y,z){const b=spriteBounds(o,x,y,z);if(!b.im?.complete||!b.im.naturalWidth)return false;v.drawImage(b.im,Math.round(b.x),Math.round(b.y),Math.max(1,Math.round(b.w)),Math.max(1,Math.round(b.h)));return true}
@@ -205,7 +215,7 @@ function foregroundOpacity(o,x,y,z,hero){if(o.hero||o.kind==='prop'||o.kind==='r
 
 
 function distanceToRoad(x,y){return Math.min(...links.map(([a,b])=>{const A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,t=Math.max(0,Math.min(1,((x-A.x)*dx+(y-A.y)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-A.x-t*dx,y-A.y-t*dy)}))}
-function populate(){const out=[],lots=[];for(let i=0;i<links.length;i++){const [a,b]=links[i],A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy);if(l<1)continue;const n=Math.max(1,Math.floor(l/58));for(let j=0;j<n;j++)for(const side of [-1,1]){const t=(j+.5)/n,k=i*97+j*7+side+2,nx=-dy/l*side,ny=dx/l*side,rx=A.x+dx*t,ry=A.y+dy*t,x=rx+nx*43,y=ry+ny*43;if(distanceToRoad(x,y)<32||lots.some(o=>Math.hypot(x-o.x,y-o.y)<48))continue;lots.push({x,y,rx,ry,nx,ny,k});out.push({x,y,k});for(const offset of [-1,1]){const tx=x+dx/l*offset*23+nx*12,ty=y+dy/l*offset*23+ny*12;if(distanceToRoad(tx,ty)>24)out.push({x:tx,y:ty,k:k+offset+12,tree:true})}out.push({x:rx+nx*19+dx/l*13,y:ry+ny*19+dy/l*13,k:k+31,kind:'prop'})}}out.lots=lots;return out}
+function populate(){const out=[],lots=[];const placeObject=(o,r)=>{if(distanceToRoad(o.x,o.y)<12+r||out.some(p=>Math.hypot(p.x-o.x,p.y-o.y)<r+p.radius))return;out.push({...o,radius:r})};for(let i=0;i<links.length;i++){const [a,b]=links[i],A=nodes.get(a),B=nodes.get(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy);if(l<1)continue;const n=Math.max(1,Math.floor(l/58));for(let j=0;j<n;j++)for(const side of [-1,1]){const t=(j+.5)/n,k=i*97+j*7+side+2,nx=-dy/l*side,ny=dx/l*side,rx=A.x+dx*t,ry=A.y+dy*t,x=rx+nx*43,y=ry+ny*43;if(distanceToRoad(x,y)<32||lots.some(o=>Math.hypot(x-o.x,y-o.y)<48))continue;lots.push({x,y,rx,ry,nx,ny,k});placeObject({x,y,k},15);for(const offset of [-1,1]){const tx=x+dx/l*offset*23+nx*12,ty=y+dy/l*offset*23+ny*12;if(distanceToRoad(tx,ty)>24)placeObject({x:tx,y:ty,k:k+offset+12,tree:true},7)}placeObject({x:rx+nx*19+dx/l*13,y:ry+ny*19+dy/l*13,k:k+31,kind:'prop'},3)}}out.lots=lots;return out}
 const surfaceCache=new Map(),surfacePatterns=new Map();let surfaceOrigin={x:0,y:0,z:1};
 function surfaceTile(kind){if(surfaceCache.has(kind))return surfaceCache.get(kind);const cv=document.createElement('canvas');cv.width=cv.height=64;const ctx=cv.getContext('2d');const palettes={grass:['#718e4c','#668347','#829b57','#58753d'],asphalt:['#565d63','#62696d','#4e555b','#71767a'],concrete:['#b8b3a2','#c5bfad','#a9a695','#d1cbb7'],soil:['#67543b','#796347','#584832','#927658']};const p=palettes[kind];ctx.fillStyle=p[0];ctx.fillRect(0,0,64,64);for(let i=0;i<240;i++){ctx.fillStyle=p[1+i%3];const x=Math.floor(rnd(i+13)*64),y=Math.floor(rnd(i+991)*64),w=1+i%3,h=kind==='grass'?2:1;for(const dx of [0,-64])for(const dy of [0,-64])ctx.fillRect(x+dx,y+dy,w,h)}if(kind==='concrete'){ctx.fillStyle=p[2];ctx.fillRect(0,0,64,1);ctx.fillRect(0,0,1,64)}surfaceCache.set(kind,cv);return cv}
 function surfacePattern(kind){if(!surfacePatterns.has(kind))surfacePatterns.set(kind,v.createPattern(surfaceTile(kind),'repeat'));const pattern=surfacePatterns.get(kind);if(pattern?.setTransform&&typeof DOMMatrix!=='undefined'){const {x,y,z}=surfaceOrigin;pattern.setTransform(new DOMMatrix([z,0,0,z*.72,x,y]));}return pattern}
@@ -234,6 +244,7 @@ for(const [w,color] of [[24,'#48593d'],[21,'#b2a991'],[16,'#d0c6a8'],[12,'#555c6
 v.strokeStyle='#b7b6a0';v.lineWidth=Math.max(1,z*.65);v.setLineDash([5*z,7*z]);for(const [a,b] of links){v.beginPath();v.moveTo(X(nodes.get(a)),Y(nodes.get(a)));v.lineTo(X(nodes.get(b)),Y(nodes.get(b)));v.stroke()}v.setLineDash([]);
 paintLots(X,Y,z);
 const objects=scenery.filter(o=>X(o)>-160&&X(o)<560&&Y(o)>-40&&Y(o)<360);for(let i=0;i<links.length;i+=2){if(!residentBehavior(i).active)continue;const q=residentPosition(i);if(X(q)>-40&&X(q)<440&&Y(q)>-40&&Y(q)<280)objects.push({...q,k:i/2,kind:'resident'})}objects.push({x:p.x,y:p.y,hero:true});objects.sort((a,b)=>a.y-b.y||a.x-b.x);
+sceneHits=objects.filter(o=>!o.hero).map(o=>({o,b:spriteBounds(o,X(o),Y(o),z)}));
 const heroScreen={x:X(p),y:Y(p),worldY:p.y};
 const light=worldView(s.world),hour=light.hour+light.minute/60,sun=Math.max(0,Math.sin((hour-6)*Math.PI/14)),shadowLength=light.phase==='night'?0:5+15*(1-sun),shadowDirection=hour<13?1:-1;
 // Ground shadows are drawn before all upright objects, never across the seeker.
