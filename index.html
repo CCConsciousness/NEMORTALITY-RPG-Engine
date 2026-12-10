@@ -190,14 +190,16 @@ async function loadExteriorSprites(){
  if(!registry){const response=await fetch('./sprite-candidates/registry.json');if(!response.ok)throw Error('Sprite registry unavailable');registry=await response.json()}
  for(const [type,category] of [['house','architecture'],['tree','vegetation'],['prop','props'],['resident','entities']]){
  const candidates=registry.sprites.filter(e=>e.category===category&&e.asset_type==='sprite_candidate'&&e.width>=55&&e.height>=55&&e.width/e.height>=.45&&e.width/e.height<=1.8&&/^[a-z0-9_]+\/[a-z0-9_]+\.png$/.test(e.path));
- const preferred=candidates.filter(e=>e.approved);const pool=preferred.length?preferred:candidates.filter(e=>type==='house'?e.source==='architecture_atlas.png'&&e.bbox[1]<200&&e.width>=140&&e.width<=210:type==='tree'?e.bbox[1]>=300&&e.bbox[1]<550&&e.height>=190&&e.width<=220:type==='resident'?e.source==='entities_atlas_1.png'&&e.bbox[1]<40&&e.width<=100:e.width<=130&&e.height<=180);const selected=pool.slice(0,type==='resident'?12:type==='prop'?8:12);
- exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.src=assetRoot+e.path;return im});
+ const eligible=candidates.filter(e=>{const ratio=e.width/e.height;return type==='house'?e.source==='architecture_atlas.png'&&e.bbox[1]<200&&e.width>=140&&e.width<=210:type==='tree'?e.bbox[1]>=300&&e.bbox[1]<550&&e.height>=190&&e.width<=220:type==='resident'?e.source==='entities_atlas(1).png'&&e.bbox[1]<40&&ratio<=.75:e.width<=130&&e.height<=180});
+ const pool=eligible.filter(e=>e.approved||assetRoot.includes('sprite-candidates'));
+ const selected=pool.sort((a,b)=>a.id.localeCompare(b.id)).slice(0,type==='prop'?16:24);
+ exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.onerror=queueSpriteRedraw;im.spriteMeta=e;im.src=assetRoot+e.path;return im});
  }
  }catch(error){console.warn('Prepared sprites unavailable; using fallback scenery',error)}
 }
 void loadExteriorSprites();
 const occlusionFade=new WeakMap();
-function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='resident'?21:o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;return {im,x:x-w/2,y:y-h,w,h}}
+function spriteBounds(o,x,y,z){const list=exteriorSprites[o.kind||(o.tree?'tree':'house')],im=list.length?list[Math.abs(o.k)%list.length]:null;const h=(o.kind==='resident'?21:o.kind==='prop'?14:o.tree?38:42)*z,w=im?.naturalWidth?h*im.naturalWidth/im.naturalHeight:(o.tree?26:33)*z;const anchor=im?.spriteMeta?.anchor??[.5,1];return {im,x:x-w*anchor[0],y:y-h*anchor[1],w,h}}
 function paintExteriorSprite(o,x,y,z){const b=spriteBounds(o,x,y,z);if(!b.im?.complete||!b.im.naturalWidth)return false;v.drawImage(b.im,Math.round(b.x),Math.round(b.y),Math.max(1,Math.round(b.w)),Math.max(1,Math.round(b.h)));return true}
 function foregroundOpacity(o,x,y,z,hero){if(o.hero||o.kind==='prop'||o.kind==='resident')return 1;const b=spriteBounds(o,x,y,z),hx=hero.x,hy=hero.y;const overlap=Math.max(0,Math.min(b.x+b.w,hx+5*z)-Math.max(b.x,hx-5*z))*Math.max(0,Math.min(b.y+b.h,hy)-Math.max(b.y,hy-20*z));const hides=o.y>hero.worldY&&overlap>18*z*z;const target=hides?.38:1;const old=occlusionFade.get(o)??1;const next=Math.abs(old-target)<.025?target:old+(target-old)*.35;occlusionFade.set(o,next);return next}
 
