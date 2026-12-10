@@ -82,6 +82,27 @@ def main():
             largest = areas[0]/max(1,mask.sum()) if len(areas) else 0
             x,y,bw,bh = e["bbox"]
             auto = (55<=w<=240 and 55<=h<=260 and .35<=ratio<=1.8 and .12<=fill<=.85 and largest>=.94 and x>0 and y>0)
+        # Specialized classes are published separately from upright scenery.
+        role = "scenery"
+        if not issues and e["asset_type"]=="sky_panel":
+            auto = 200<=w<=1024 and 120<=h<=768 and 1.2<=w/h<=2.5 and float((a>240).mean())>=.98
+            role = "sky_backdrop"
+        elif not issues and e["category"] in {"temples","masters","cosmic","terrain"}:
+            ratio = w/h
+            largest = areas[0]/max(1,mask.sum()) if len(areas) else 0
+            x,y,_,_ = e["bbox"]
+            if e["category"]=="terrain":
+                auto = 100<=w<=260 and 100<=h<=260 and .8<=ratio<=1.25 and .35<=fill<=.98 and largest>=.97 and x>0 and y>0
+                role = "terrain_candidate"
+            elif e["category"]=="temples":
+                auto = 100<=w<=500 and 100<=h<=500 and .55<=ratio<=2.2 and .15<=fill<=.9 and largest>=.97 and x>0 and y>0
+                role = "landmark"
+            elif e["category"]=="masters":
+                auto = 55<=w<=240 and 100<=h<=300 and .3<=ratio<=1.1 and .12<=fill<=.85 and largest>=.97 and x>0 and y>0
+                role = "character_candidate"
+            else:
+                auto = 55<=w<=300 and 55<=h<=300 and .5<=ratio<=2 and .12<=fill<=.85 and largest>=.97 and x>0 and y>0
+                role = "cosmic_decoration"
         approved = not issues and not rejected and (explicit or auto)
         repaired = None
         if not approved and not rejected and not issues and (e["id"] not in previous or previous[e["id"]].get("approval_method")=="technical_repair") and e["category"] in {"architecture","vegetation","props","entities"} and e["asset_type"]=="sprite_candidate":
@@ -98,12 +119,16 @@ def main():
             dest = stage / e["path"]
             dest.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(p,dest)
-            published.append(dict(e,approved=True,sha256=sha,reviewer=review["reviewer"] if explicit else "automated-quality-gate",approval_method="visual_review" if explicit else "technical_auto"))
+            published.append(dict(e,render_role=role,approved=True,sha256=sha,reviewer=review["reviewer"] if explicit else "automated-quality-gate",approval_method="visual_review" if explicit else "technical_auto"))
     # Never silently remove previously published assets.
     missing = set(previous) - {e["id"] for e in published}
     if missing: raise RuntimeError("Previously published assets missing approval: "+str(sorted(missing)))
+    categories = {}
+    for asset in published:
+        category = asset["category"]
+        categories[category] = categories.get(category,0)+1
     (stage/"registry.json").write_text(json.dumps({"sprites":published},indent=2)+"\n")
-    summary = {"candidates":len(report),"technical_rejects":sum(r["status"]=="technical_reject" for r in report),"quarantined":sum(r["status"]=="quarantined" for r in report),"repaired":sum(r["status"]=="repaired" for r in report),"approved":len(published),"newly_published":sum(e["id"] not in previous for e in published)}
+    summary = {"candidates":len(report),"technical_rejects":sum(r["status"]=="technical_reject" for r in report),"quarantined":sum(r["status"]=="quarantined" for r in report),"repaired":sum(r["status"]=="repaired" for r in report),"approved":len(published),"newly_published":sum(e["id"] not in previous for e in published),"by_category":categories}
     (SRC/"quality-report.json").write_text(json.dumps({"summary":summary,"sprites":report},indent=2))
     if OUT.exists(): shutil.rmtree(OUT)
     stage.rename(OUT)
