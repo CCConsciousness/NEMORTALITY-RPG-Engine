@@ -185,12 +185,13 @@ const exteriorSprites={house:[],tree:[],prop:[],resident:[]};
 let spriteRedrawPending=false;function queueSpriteRedraw(){if(spriteRedrawPending)return;spriteRedrawPending=true;requestAnimationFrame(()=>{spriteRedrawPending=false;if(ready&&!c.hidden&&!document.hidden)draw()})}
 async function loadExteriorSprites(){
  try{
- const response=await fetch('./sprite-candidates/registry.json');if(!response.ok)throw Error('Sprite registry unavailable');
- const registry=await response.json();
+ let registry,assetRoot='./sprite-candidates/';
+ try{const production=await fetch('./sprites/registry.json');if(production.ok){const data=await production.json();if(Array.isArray(data.sprites)&&data.sprites.length){registry=data;assetRoot='./sprites/'}}}catch(error){console.warn('Production registry unavailable',error)}
+ if(!registry){const response=await fetch('./sprite-candidates/registry.json');if(!response.ok)throw Error('Sprite registry unavailable');registry=await response.json()}
  for(const [type,category] of [['house','architecture'],['tree','vegetation'],['prop','props'],['resident','entities']]){
  const candidates=registry.sprites.filter(e=>e.category===category&&e.asset_type==='sprite_candidate'&&e.width>=55&&e.height>=55&&e.width/e.height>=.45&&e.width/e.height<=1.8&&/^[a-z0-9_]+\/[a-z0-9_]+\.png$/.test(e.path));
  const preferred=candidates.filter(e=>e.approved);const pool=preferred.length?preferred:candidates.filter(e=>type==='house'?e.source==='architecture_atlas.png'&&e.bbox[1]<200&&e.width>=140&&e.width<=210:type==='tree'?e.bbox[1]>=300&&e.bbox[1]<550&&e.height>=190&&e.width<=220:type==='resident'?e.source==='entities_atlas_1.png'&&e.bbox[1]<40&&e.width<=100:e.width<=130&&e.height<=180);const selected=pool.slice(0,type==='resident'?12:type==='prop'?8:12);
- exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.src='./sprite-candidates/'+e.path;return im});
+ exteriorSprites[type]=selected.map(e=>{const im=new Image();im.onload=queueSpriteRedraw;im.src=assetRoot+e.path;return im});
  }
  }catch(error){console.warn('Prepared sprites unavailable; using fallback scenery',error)}
 }
