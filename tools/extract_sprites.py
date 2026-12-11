@@ -58,15 +58,30 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             x,y = round(l*w/1200),round(t*h/600)
             boxes.append((x,y,round(r*w/1200)-x,round(b*h/600)-y))
         method = "six reviewed sky interior rectangles; provisional"
+    # QA 2026-12-11: inspected actual run 48295798780 terrain review.png.
+    # Main grid labels overlap the bottom of each tile; crop conservative interiors.
+    # Bottom transitions and decals remain pending separate mapping.
+    is_terrain = path.name == "terrain_atlas_02.png"
+    terrain_names = ["lush_grass","short_grass","dry_grass","grass_leaves","dirt","wet_mud","gravel","pebbles",
+        "asphalt","cracked_asphalt","concrete","cracked_concrete","sidewalk","paver_bricks","brick_path","stone_path",
+        "stepping_stones","cobblestone","mossy_stone","moss_ground","forest_floor","autumn_leaves","snow","patchy_snow",
+        "clear_puddle","rain_puddle","wet_ground","sand","riverbank","shallow_water","deep_water","waterfall"]
+    if is_terrain:
+        boxes = []
+        for t,b in [(65,183),(222,337),(379,487),(528,637)]:
+            for l,r in [(11,147),(163,296),(312,443),(460,592),(609,740),(757,891),(907,1038),(1055,1190)]:
+                x,y = round(l*w/1200),round(t*h/800)
+                boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
+        method = "32 label-free terrain interior candidates; bottom rows pending; output not visually reviewed"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
     preview = im.copy()
     draw = ImageDraw.Draw(preview)
     for index,(x,y,bw,bh) in enumerate(boxes):
-        ident = f"sky_{sky_names[index]}" if is_sky else f"{slug}_{x}_{y}"
+        ident = f"sky_{sky_names[index]}" if is_sky else f"terrain_{terrain_names[index]}" if is_terrain else f"{slug}_{x}_{y}"
         crop = a[y:y+bh,x:x+bw].copy()
-        if not has_alpha and not is_sky:
+        if not has_alpha and not is_sky and not is_terrain:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
@@ -82,7 +97,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
-        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="sky_panel" if is_sky else "sprite_candidate",approved=False,collision=None))
+        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="sky_panel" if is_sky else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
     preview.thumbnail((1200,1200))
     preview.save(folder/"review.png")
     reports.append(dict(source=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),method=method,candidates=len(boxes),requires_review=True))
