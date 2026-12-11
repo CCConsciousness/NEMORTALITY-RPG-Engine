@@ -402,16 +402,25 @@ $('zoom').textContent='🔍 Zoom map';const magnifier=$('mapMagnifier');function
 $('exit').onclick=null;$('exit').disabled=true;$('exit').hidden=true;$('mapFrame').hidden=true;c.hidden=true;$('controls').hidden=true;credit.hidden=true;$('room').hidden=false;
 </script><script>
 (function(){
- const audio=new Audio('./ambience.mp3'); audio.loop=true; audio.preload='auto'; audio.autoplay=true; audio.volume=0.55;
- let enabled=true; try{enabled=localStorage.getItem('yodabuntu-ambience')!=='off'}catch(e){}
- const button=document.createElement('button'); button.type='button'; button.id='ambienceToggle';
+ const audio=new Audio('./ambience.mp3');audio.loop=true;audio.preload='auto';audio.volume=.55;
+ let enabled=true;try{enabled=localStorage.getItem('yodabuntu-ambience')!=='off'}catch(e){}
+ const button=document.createElement('button');button.type='button';button.id='ambienceToggle';
  button.style.cssText='position:fixed;right:12px;bottom:12px;z-index:10000;width:44px;height:44px;padding:0;border-radius:50%;background:#10251f;color:#fff;border:1px solid #698d76';
+ let ctx,master,buffer,loading,source,starting=false,failed=false;
  function sync(){button.textContent=enabled?'🔊':'🔇';button.setAttribute('aria-label',enabled?'Mute ambience':'Enable ambience');button.setAttribute('aria-pressed',String(enabled))}
- function play(){if(enabled&&audio.paused)audio.play().catch(()=>{})}
+ function prepare(){if(loading)return loading;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio unavailable');ctx=new C();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);
+ loading=fetch('./ambience.mp3').then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).then(raw=>{
+ const n=raw.length,f=Math.min(Math.floor(raw.sampleRate*2),Math.floor(n/4));if(f<2)return raw;
+ const loop=ctx.createBuffer(raw.numberOfChannels,n-f,raw.sampleRate);
+ for(let c=0;c<raw.numberOfChannels;c++){const input=raw.getChannelData(c),out=loop.getChannelData(c);out.set(input.subarray(f,n-f));for(let i=0;i<f;i++){const t=i/(f-1);const w=.5-.5*Math.cos(Math.PI*t);out[n-2*f+i]=input[n-f+i]*(1-w)+input[i]*w}}return loop;
+ }).then(b=>buffer=b);return loading}
+ function fallback(){if(enabled&&audio.paused)audio.play().catch(()=>{})}
+ function play(){if(!enabled)return;if(failed){fallback();return}try{const ready=prepare();const resume=ctx.resume();if(starting||source){resume.catch(()=>{});return}starting=true;Promise.all([ready,resume]).then(()=>{if(!enabled||source||ctx.state!=='running')return;source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(master);source.start()}).catch(()=>{if(!buffer&&ctx.state==='running'){failed=true;fallback()}}).finally(()=>{starting=false})}catch(e){failed=true;fallback()}}
+ function stop(){if(source){source.stop();source.disconnect();source=null}audio.pause()}
  function unlock(e){if(e.target!==button)play()}
  document.addEventListener('click',unlock,true);document.addEventListener('pointerup',unlock,true);document.addEventListener('touchend',unlock,true);document.addEventListener('keydown',unlock,true);window.addEventListener('pageshow',play);
- button.addEventListener('click',()=>{enabled=!enabled;audio.autoplay=enabled;try{localStorage.setItem('yodabuntu-ambience',enabled?'on':'off')}catch(e){} if(enabled)play();else audio.pause();sync()});
- sync();document.body.appendChild(button);audio.autoplay=enabled;play();
+ button.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('yodabuntu-ambience',enabled?'on':'off')}catch(e){}if(enabled)play();else stop();sync()});
+ sync();document.body.appendChild(button);play();
 })();
 </script><script>
 (()=>{
