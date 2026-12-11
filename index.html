@@ -400,16 +400,16 @@ $('zoom').textContent='🔍 Zoom map';const magnifier=$('mapMagnifier');function
 $('exit').onclick=null;$('exit').disabled=true;$('exit').hidden=true;$('mapFrame').hidden=true;c.hidden=true;$('controls').hidden=true;credit.hidden=true;$('room').hidden=false;
 </script><script>
 (function(){
- const audio=new Audio('./ambience.mp3'); audio.loop=true; audio.preload='none'; audio.volume=0.55;
+ const audio=new Audio('./ambience.mp3'); audio.loop=true; audio.preload='auto'; audio.autoplay=true; audio.volume=0.55;
  let enabled=true; try{enabled=localStorage.getItem('yodabuntu-ambience')!=='off'}catch(e){}
  const button=document.createElement('button'); button.type='button'; button.id='ambienceToggle';
  button.style.cssText='position:fixed;right:12px;bottom:12px;z-index:10000;width:44px;height:44px;padding:0;border-radius:50%;background:#10251f;color:#fff;border:1px solid #698d76';
  function sync(){button.textContent=enabled?'🔊':'🔇';button.setAttribute('aria-label',enabled?'Mute ambience':'Enable ambience');button.setAttribute('aria-pressed',String(enabled))}
  function play(){if(enabled&&audio.paused)audio.play().catch(()=>{})}
  function unlock(e){if(e.target!==button)play()}
- document.addEventListener('click',unlock,true);document.addEventListener('keydown',unlock,true);
- button.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('yodabuntu-ambience',enabled?'on':'off')}catch(e){} if(enabled)play();else audio.pause();sync()});
- sync();document.body.appendChild(button);
+ document.addEventListener('click',unlock,true);document.addEventListener('pointerup',unlock,true);document.addEventListener('touchend',unlock,true);document.addEventListener('keydown',unlock,true);window.addEventListener('pageshow',play);
+ button.addEventListener('click',()=>{enabled=!enabled;audio.autoplay=enabled;try{localStorage.setItem('yodabuntu-ambience',enabled?'on':'off')}catch(e){} if(enabled)play();else audio.pause();sync()});
+ sync();document.body.appendChild(button);audio.autoplay=enabled;play();
 })();
 </script><script>
 (()=>{
