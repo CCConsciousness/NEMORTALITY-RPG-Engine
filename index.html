@@ -151,7 +151,9 @@ function restPanel(){
  show('A new day',[para('Day '+s.day+' · +'+(s.stats[trait]-before)+' '+trait+' integrated.'),para('Carry this intention into your next journey.'),button('Begin day',()=>panel.close())]);
  }))]);
 }
-seal.remove();shelf.remove();makeHot($('room'),'Rest in bed',[48,29,21,57],restPanel);
+seal.remove();shelf.remove();
+const characterLink=button('🌹 Character Stats & Inventory',()=>{const meter=(name,value)=>{const p=para(name+' · '+value+'/100');const m=document.createElement('progress');m.max=100;m.value=value;m.style.cssText='width:100%;accent-color:#43c58b';p.append(document.createElement('br'),m);return p};const heading=t=>{const h=document.createElement('h3');h.textContent=t;return h};show('The Seeker',[para('Level '+(1+Math.floor(s.xp/40))+' · '+s.xp+' XP · Day '+s.day),heading('Stance'),meter('Willpower',s.stance.willpower),meter('Capacity for change',s.stance.capacityForChange),heading('Attributes'),...Object.entries(s.stats).map(([k,v])=>meter(k,v)),heading('Inventory'),...(s.items.length?s.items.map(para):[para('No items collected yet.')]),heading('Collected books'),...(s.books.length?s.books.map(para):[para('No books collected yet.')])])});characterLink.id='characterStatsLink';characterLink.style.cssText='display:block;margin:12px auto;padding:8px 14px;border:1px solid #4e9e78;border-radius:8px;background:#102b22;color:#c8f6dd;font-size:14px';$('room').before(characterLink);
+makeHot($('room'),'Rest in bed',[48,29,21,57],restPanel);
 
 
 for(const d of document.querySelectorAll('.expansionDialog')){const n=d.getAttribute('aria-label');if(n==='Whiteboards')d.append(button('Quest board',quests));}
