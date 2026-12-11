@@ -116,7 +116,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             structure_boxes[(x,y,round(r*w/1200)-x,round(b*h/800)-y)] = name
         boxes = [box for box in boxes if not any(box[0]<x+bw and box[0]+box[2]>x and box[1]<y+bh and box[1]+box[3]>y for x,y,bw,bh in structure_boxes)]
         boxes = list(structure_boxes) + boxes
-        method = "17 reviewed door, garage and gable rectangles; provisional background mask; other candidates heuristic"
+        method = "17 reviewed door, garage and gable rectangles; perimeter-connected background mask; dark interior preservation pending output QA; gable borders unresolved"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
@@ -132,6 +132,16 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         crop = a[y:y+bh,x:x+bw].copy()
         if not has_alpha and not is_sky and not is_terrain and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
+        # Architecture QA: dark glazing and panels must not become transparent.
+        # Only remove background-like pixels connected to the crop perimeter.
+        # Preserve enclosed dark regions and original RGB; gable frame cleanup
+        # remains pending visual review. Existing source alpha is authoritative.
+        if not has_alpha and (x,y,bw,bh) in structure_boxes:
+            background = (mask[y:y+bh,x:x+bw] == 0).astype(np.uint8)
+            _, regions = cv2.connectedComponents(background, connectivity=4)
+            edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
+            edge = edge[edge != 0]
+            crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
         # for grouping; never paint new pixels or alter retained alpha.
