@@ -114,7 +114,7 @@ def main():
                 seen.add(repaired["sha256"])
                 published.append(repaired)
         status = "repaired" if repaired else "approved" if approved else "technical_reject" if issues else "technical_pass_pending_visual" if auto else "quarantined"
-        report.append(dict(id=e["id"],path=e["path"],category=e["category"],sha256=sha,status=status,issues=issues,technical_pass=auto))
+        report.append(dict(id=e["id"],path=e["path"],category=e["category"],sha256=sha,status=status,issues=issues,technical_pass=bool(auto)))
         if approved:
             dest = stage / e["path"]
             dest.parent.mkdir(parents=True,exist_ok=True)
