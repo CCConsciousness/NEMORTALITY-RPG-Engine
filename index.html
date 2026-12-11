@@ -127,7 +127,6 @@ const investigate=button('Investigate',()=>{if(!ready||c.hidden)return;const pla
 investigate.id='investigateControl';$('controls').append(investigate);
 const oldHome=$('home').onclick;$('home').onclick=()=>{oldHome();if(s.choices.water&&!s.complete){show('Home again',[para('What will you carry forward from today?'),...['Practice patience','Listen before acting','Keep learning'].map(t=>button(t,()=>{if(s.complete)return;s.complete=true;s.xp+=20;s.character=applyDecision(s.character,{id:'chapter-one-reflection',choice:t,context:'home reflection',effects:{wisdom:5}});s.character=reflect(s.character,t);syncTraits();s.journal.push('Reflection: '+t);s.items.push('First Journey medallion');save();show('Chapter complete',[para('Your books and keepsakes are waiting in your bedroom.'),button('View character',dashboard)])}))])}};
 const shelf=button('Bookshelf',library);shelf.style.cssText='font-size:13px;padding:5px 10px';seal.after(shelf);
-const rest=button('Rest',restPanel);
 function restPanel(){
  const cursor=Number.isInteger(s.restCursor)?Math.max(0,Math.min(s.journal.length,s.restCursor)):0;
  const pending=s.journal.length-cursor;
@@ -141,7 +140,8 @@ function restPanel(){
  show('A new day',[para('Day '+s.day+' · +'+(s.stats[trait]-before)+' '+trait+' integrated.'),para('Carry this intention into your next journey.'),button('Begin day',()=>panel.close())]);
  }))]);
 }
-shelf.after(rest);const topNav=document.createElement('nav');topNav.setAttribute('aria-label','Character controls');topNav.style.cssText='display:flex;justify-content:center;gap:6px;width:min(100%,390px);margin:8px auto';seal.before(topNav);seal.hidden=true;shelf.hidden=true;for(const control of [rest]){control.style.cssText='flex:1 1 0;min-width:0;font-size:13px;padding:7px 3px;margin:0;min-height:36px;white-space:nowrap';topNav.append(control)}
+seal.remove();shelf.remove();makeHot($('room'),'Rest in bed',[48,29,21,57],restPanel);
+
 $('dresserDialog').append(button('Journey artifacts',()=>show('Journey artifacts',[para(s.items.join(' · ')||'No new artifacts yet.')])));
 for(const d of document.querySelectorAll('.expansionDialog')){const n=d.getAttribute('aria-label');if(n==='Whiteboards')d.append(button('Quest board',quests));if(n==='Safe')d.append(button('Achievements',()=>show('Achievements',[para(s.complete?'First Journey medallion':'Complete your first journey to earn a medallion.')])));if(n==='Desk')d.append(button('Journey journal',()=>show('Journey journal',s.journal.map(para))))}
 // Fixed, reference-inspired neighborhood graph. Coordinates are game units, not GPS.
