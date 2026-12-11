@@ -73,6 +73,20 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 x,y = round(l*w/1200),round(t*h/800)
                 boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
         method = "32 label-free terrain interior candidates; bottom rows pending; output not visually reviewed"
+    # Architecture 02 review: 12 material interiors, excluding labels and red review outlines.
+    # Other architecture candidates remain heuristic and unapproved.
+    architecture_names = ["red_brick","white_siding","tan_siding","wood_plank","stone","stucco",
+                          "charcoal_shingle","gray_shingle","brown_shingle","green_shingle","red_shingle","metal_roof"]
+    architecture_boxes = {}
+    if path.name == "architecture_atlas_02.png":
+        for i,(t,b) in enumerate([(100,165),(197,260)]):
+            for j,(l,r) in enumerate([(24,93),(110,178),(193,261),(278,345),(361,428),(444,512)]):
+                x,y = round(l*w/1200),round(t*h/800)
+                box = (x,y,round(r*w/1200)-x,round(b*h/800)-y)
+                architecture_boxes[box] = architecture_names[i*6+j]
+        boxes = [box for box in boxes if not (box[0] < round(530*w/1200) and box[1] < round(306*h/800))]
+        boxes = list(architecture_boxes) + boxes
+        method = "12 reviewed architecture material interiors; other candidates heuristic; outputs pending review"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
@@ -80,8 +94,11 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     draw = ImageDraw.Draw(preview)
     for index,(x,y,bw,bh) in enumerate(boxes):
         ident = f"sky_{sky_names[index]}" if is_sky else f"terrain_{terrain_names[index]}" if is_terrain else f"{slug}_{x}_{y}"
+        is_material = (x,y,bw,bh) in architecture_boxes
+        if is_material:
+            ident = "architecture_material_" + architecture_boxes[(x,y,bw,bh)]
         crop = a[y:y+bh,x:x+bw].copy()
-        if not has_alpha and not is_sky and not is_terrain:
+        if not has_alpha and not is_sky and not is_terrain and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
@@ -97,7 +114,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
-        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="sky_panel" if is_sky else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
+        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
     preview.thumbnail((1200,1200))
     preview.save(folder/"review.png")
     reports.append(dict(source=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),method=method,candidates=len(boxes),requires_review=True))
