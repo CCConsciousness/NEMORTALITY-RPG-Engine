@@ -87,6 +87,36 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         boxes = [box for box in boxes if not (box[0] < round(530*w/1200) and box[1] < round(306*h/800))]
         boxes = list(architecture_boxes) + boxes
         method = "12 reviewed architecture material interiors; other candidates heuristic; outputs pending review"
+    # QA 2026-12-11: inspected architecture_atlas/review.png from artifact 16553442791.
+    # Door panels were fragmented by connected components; preserve complete door rectangles.
+    # Gables were merged into neighboring cells. These are provisional crops, not approvals.
+    structure_boxes = {}
+    if path.name == "architecture_atlas.png":
+        structures = [
+            ("white_glazed_door",29,432,119,571),
+            ("black_glazed_door",134,432,219,571),
+            ("screen_door",235,432,320,571),
+            ("black_fanlight_door",335,432,422,571),
+            ("oval_glass_door",438,432,523,571),
+            ("double_glazed_door",538,432,641,571),
+            ("red_panel_door",656,432,745,571),
+            ("gable_cream",750,426,944,505),
+            ("gable_gray",948,423,1173,505),
+            ("gable_plain",751,506,961,570),
+            ("gable_truss",963,506,1175,570),
+            ("garage_rectangular",24,582,163,672),
+            ("garage_arched",174,582,315,672),
+            ("garage_crossbuck",326,582,469,672),
+            ("gable_brick",479,580,639,672),
+            ("gable_siding",639,580,762,672),
+            ("gable_vent",762,580,881,672),
+        ]
+        for name,l,t,r,b in structures:
+            x,y = round(l*w/1200),round(t*h/800)
+            structure_boxes[(x,y,round(r*w/1200)-x,round(b*h/800)-y)] = name
+        boxes = [box for box in boxes if not any(box[0]<x+bw and box[0]+box[2]>x and box[1]<y+bh and box[1]+box[3]>y for x,y,bw,bh in structure_boxes)]
+        boxes = list(structure_boxes) + boxes
+        method = "17 reviewed door, garage and gable rectangles; provisional background mask; other candidates heuristic"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
@@ -97,6 +127,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         is_material = (x,y,bw,bh) in architecture_boxes
         if is_material:
             ident = "architecture_material_" + architecture_boxes[(x,y,bw,bh)]
+        if (x,y,bw,bh) in structure_boxes:
+            ident = "architecture_structure_" + structure_boxes[(x,y,bw,bh)]
         crop = a[y:y+bh,x:x+bw].copy()
         if not has_alpha and not is_sky and not is_terrain and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
