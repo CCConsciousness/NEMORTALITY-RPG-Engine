@@ -230,16 +230,56 @@ function installBedroomSeeker(){
  const room=$('room'),art=room.querySelector('img'),sprite=document.createElement('canvas');sprite.width=48;sprite.height=56;sprite.setAttribute('aria-hidden','true');sprite.style.cssText='position:absolute;pointer-events:none;z-index:5;background:transparent;image-rendering:pixelated;object-fit:fill;max-height:none;filter:drop-shadow(0 0 4px #8fe8c388);transform:translate(-50%,-50%)';room.append(sprite);
  const ctx=sprite.getContext('2d');if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,random=(a,b)=>a+Math.random()*(b-a),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- let x=.48,y=.7,tx=.7,ty=.5,mode='walk',age=0,duration=3,last=0,dir=1,phase=0,teleported=false;
- function choose(){const modes=['walk','walk','run','dance','jump','flip','wave','vanish','spin','float','idle'];mode=modes[Math.floor(Math.random()*modes.length)];age=0;duration=mode==='flip'?1.1:mode==='vanish'?2:mode==='jump'?1.4:random(1.6,4);tx=random(.13,.87);ty=random(.2,.8);teleported=false;}
- function draw(){ctx.clearRect(0,0,48,56);const female=s.identity==='Woman',look=lineageLook(),skin=look.skin,hair=look.hair,coat=look.coat;const q=clamp(age/duration,0,1),wave=Math.sin(phase),walking=mode==='walk'||mode==='run';let lift=0,angle=0,alpha=.92,arm=0,leg=0,side=0;
+ let x=.48,y=.7,tx=.7,ty=.5,mode='walk',age=0,duration=3,last=0,dir=1,phase=0,teleported=false,variant=0,tempo=1,amplitude=1;
+ function choose(){const modes=["walk","run","dance","jump","flip","wave","vanish","spin","float","idle","jacks","cartwheel","somersault","moonwalk","crab","worm","pretzel","headstand","handstand","robot","twitch","collapse","rise","stretch","squash","levitate","possessed","sneak","freeze","kick","dab","windmill","pirouette","shuffle","hop","backflip","breakdance","bow","limbo","stomp","peek","glitch","bounce","crawl","spider","shuffleback","flail","sway","sneeze","laugh","tiptoe","skate","spiral","ragdoll","sideflip","airwalk","march","twist","rubber","statue","roll","wiggle","squat","salute","faceplant","zombie","orbit","boing","disco","scare","tumble","matrix"];mode=modes[Math.floor(Math.random()*modes.length)];age=0;variant=Math.floor(random(0,8));tempo=random(.65,1.8);amplitude=random(.65,1.35);duration=mode==='flip'?1.1:mode==='vanish'?2:mode==='jump'?1.4:random(1.6,4);tx=random(.13,.87);ty=random(.2,.8);teleported=false;}
+ function draw(){ctx.clearRect(0,0,48,56);const female=s.identity==='Woman',look=lineageLook(),skin=look.skin,hair=look.hair,coat=look.coat;const q=clamp(age/duration,0,1),wave=Math.sin(phase),walking=mode==='walk'||mode==='run';let lift=0,angle=0,alpha=.92,arm=0,leg=0,side=0,sx=1,sy=1,bend=0,head=0,elbow=0,knee=0,asym=0;
  if(walking){lift=Math.abs(wave)*2;arm=wave*5;leg=wave*5}if(mode==='dance'){lift=Math.abs(wave)*4;arm=wave*10;leg=wave*4;angle=wave*.18;side=wave*3}if(mode==='jump'||mode==='flip'){lift=Math.sin(q*Math.PI)*12;arm=9;leg=3;if(mode==='flip')angle=q*Math.PI*2}if(mode==='wave')arm=8+wave*3;if(mode==='spin')angle=q*Math.PI*4;if(mode==='float'){lift=4+wave*3;arm=5;alpha=.65}if(mode==='vanish')alpha=Math.abs(2*q-1)*.92;
- ctx.globalAlpha=alpha;ctx.save();ctx.translate(24+side,28-lift);ctx.rotate(angle);ctx.scale(dir,1);
+ const z=phase*tempo,v=Math.sin(z),w=Math.cos(z),pulse=Math.abs(v),arc=Math.sin(q*Math.PI),M=Math.PI;
+ switch(mode){
+ case 'jacks':arm=12*pulse;leg=12*pulse;lift=5*pulse;break;
+ case 'cartwheel':case 'sideflip':angle=q*M*2;side=7*Math.sin(q*M);arm=12;leg=10;lift=5*arc;break;
+ case 'somersault':case 'roll':case 'tumble':angle=q*M*4;sy=.65;sx=.8;knee=1.6;elbow=1.5;break;
+ case 'backflip':angle=-q*M*2;lift=10*arc;knee=1.4;break;
+ case 'moonwalk':case 'shuffleback':leg=7*v;arm=3*w;side=2*v;break;
+ case 'crab':case 'spider':angle=M/2;sy=.75;arm=10*v;leg=12*w;elbow=1.2;knee=1.2;break;
+ case 'worm':case 'crawl':angle=M/2;sy=.65;sx=1+.25*v;bend=.5*v;leg=8*v;arm=8*w;break;
+ case 'pretzel':bend=.8*v;head=-.8*w;elbow=2;knee=2;asym=1.2;angle=.4*v;break;
+ case 'headstand':case 'handstand':angle=M;arm=mode==='handstand'?12:4;leg=8*v;lift=2;break;
+ case 'robot':arm=Math.round(v*2)*5;leg=Math.round(w*2)*4;head=Math.round(v*2)*.2;elbow=1.5;break;
+ case 'twitch':case 'glitch':angle=.45*Math.sin(z*7);side=4*Math.sin(z*9);alpha=.55+.4*pulse;sx=1+.2*w;break;
+ case 'collapse':case 'faceplant':angle=M/2*Math.min(1,q*3);sy=1-.4*q;break;
+ case 'rise':angle=M/2*(1-q);sy=.6+.4*q;break;
+ case 'stretch':case 'rubber':sy=1+.35*v;sx=1-.25*v;arm=10;break;
+ case 'squash':case 'squat':sy=.65+.35*pulse;sx=1.15;knee=1.2;break;
+ case 'levitate':case 'airwalk':lift=7+5*v;arm=9*w;leg=7*v;alpha=.8;break;
+ case 'possessed':case 'matrix':angle=.6*v;bend=1.1*w;head=-1.1*v;elbow=1.6;knee=1.4;lift=5*pulse;break;
+ case 'sneak':case 'tiptoe':sy=.85;angle=.2;leg=5*v;arm=4;break;
+ case 'freeze':case 'statue':arm=9;leg=5;head=.3;break;
+ case 'kick':arm=7;leg=12*pulse;asym=1.1;break;
+ case 'dab':arm=12;asym=1.5;head=.6;angle=.2;break;
+ case 'windmill':case 'flail':arm=12*v;asym=2*w;elbow=.8;break;
+ case 'pirouette':sx=Math.cos(z);angle=.1*v;arm=9;break;
+ case 'shuffle':case 'march':case 'stomp':leg=9*v;arm=7*w;lift=3*pulse;break;
+ case 'hop':case 'bounce':case 'boing':lift=10*pulse;sy=.8+.2*pulse;arm=8;break;
+ case 'breakdance':angle=M/2+q*M*4;leg=10*v;arm=10*w;break;
+ case 'bow':case 'limbo':bend=(mode==='bow'?1:-1)*arc;head=.5*arc;break;
+ case 'peek':head=.7*v;side=5*v;alpha=.6+.4*pulse;break;
+ case 'sway':case 'wiggle':bend=.5*v;angle=.2*w;side=4*v;break;
+ case 'sneeze':case 'laugh':sy=1-.2*pulse;head=.4*v;lift=2*pulse;break;
+ case 'skate':leg=5;arm=8*v;angle=.2*w;break;
+ case 'spiral':case 'orbit':angle=q*M*2;side=6*v;lift=5+5*w;break;
+ case 'ragdoll':angle=.8*v;elbow=1.5*w;knee=1.5*v;asym=1.2;break;
+ case 'twist':sx=.65+.35*pulse;head=.7*w;arm=8*v;break;
+ case 'salute':arm=11;asym=1;break;
+ case 'zombie':arm=12;elbow=.7;leg=3*v;head=.3;break;
+ case 'disco':arm=11*v;asym=1.3;leg=6*w;lift=3*pulse;break;
+ case 'scare':arm=12;head=.4*v;sx=1+.15*pulse;alpha=.8+.2*pulse;break;
+ }angle*=amplitude;arm*=amplitude;leg*=amplitude;ctx.globalAlpha=alpha;ctx.save();ctx.translate(24+side,28-lift);ctx.rotate(angle);ctx.scale(dir*sx,sy);ctx.transform(1,0,bend*.35,1,0,0);
  const p=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
- function limb(x,y,rotation,length,color,end){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);p(-2,0,4,length,color);p(-2,length,4,3,end);ctx.restore()}
+ function limb(x,y,rotation,length,color,end){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);const half=length/2;p(-2,0,4,half+1,color);ctx.translate(0,half);ctx.rotate((y<5?elbow:knee)*(x<0?1:-1));p(-2,0,4,half,color);p(-2,half,4,3,end);ctx.restore()}
  const form=s.avatarShape??look.trim;
  function formPath(x,y,w,h){ctx.beginPath();if(form===1||form===4){ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2)}else if(form===2){ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath()}else if(form===3||form===5){ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h*.25);ctx.lineTo(x+w,y+h*.75);ctx.lineTo(x+w/2,y+h);ctx.lineTo(x,y+h*.75);ctx.lineTo(x,y+h*.25);ctx.closePath()}else ctx.rect(x,y,w,h)}
- p(-7,-17,14,12,hair);p(-8,-14,16,female?16:8,hair);ctx.fillStyle=skin;formPath(-6,-14,12,12);ctx.fill();p(3,-10,2,2,'#29252c');p(-5,-4,10,3,'#a77b65');ctx.fillStyle=coat;formPath(-9,-2,18,15);ctx.fill();ctx.save();ctx.clip();p(-3,1,2,10,look.accent);p(3,3,3,3,look.accent);
+ ctx.save();ctx.translate(0,-5);ctx.rotate(head);ctx.translate(0,5);p(-7,-17,14,12,hair);p(-8,-14,16,female?16:8,hair);ctx.fillStyle=skin;formPath(-6,-14,12,12);ctx.fill();p(3,-10,2,2,'#29252c');p(-5,-4,10,3,'#a77b65');if(['scare','possessed','zombie','glitch'].includes(mode)){p(-4,-10,2,2,'#ff5252');p(3,-10,2,2,'#ff5252')}ctx.restore();ctx.fillStyle=coat;formPath(-9,-2,18,15);ctx.fill();ctx.save();ctx.clip();p(-3,1,2,10,look.accent);p(3,3,3,3,look.accent);
  if(look.trim===0){p(-8,0,16,2,look.accent);p(-7,9,14,2,look.accent)}
  if(look.trim===1){p(-7,0,3,12,look.accent);p(4,0,3,12,look.accent)}
  if(look.trim===2){for(let j=0;j<5;j++)p(-6+j*2,j*2,3,2,look.accent)}
@@ -248,11 +288,11 @@ function installBedroomSeeker(){
  if(look.trim===5){p(-2,-2,4,14,look.accent);p(-7,5,14,3,look.accent)}
  const flag=avatarFlag();if(flag){ctx.font='14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(flag,0,6,16)}else{ctx.fillStyle=look.accent;ctx.beginPath();ctx.arc(0,6,3,0,Math.PI*2);ctx.fill()}ctx.restore();
  for(let j=0;j<5;j++)if(look.i&(1<<j))p(-7+j*3,-16,2,2,look.accent);if(look.i&32)p(-2,-19,4,3,look.accent);
- limb(-8,1,arm*.13,9,coat,skin);limb(8,1,-arm*.16,9,coat,skin);limb(-4,12,leg*.12,9,'#253b48','#151e2b');limb(4,12,-leg*.12,9,'#253b48','#151e2b');ctx.restore();ctx.globalAlpha=1;
+ limb(-8,1,arm*.13+asym,9,coat,skin);limb(8,1,-arm*.16+asym,9,coat,skin);limb(-4,12,leg*.12,9,'#253b48','#151e2b');limb(4,12,-leg*.12,9,'#253b48','#151e2b');ctx.restore();ctx.globalAlpha=1;
  if(mode==='vanish'||mode==='float'||mode==='flip'){for(let j=0;j<6;j++){const t=j*Math.PI/3+phase*.4;ctx.fillStyle=j%2?'#a4ffce':'#f5d88b';ctx.globalAlpha=.35+.35*Math.sin(phase+j)**2;ctx.fillRect(Math.round(24+Math.cos(t)*19),Math.round(28+Math.sin(t)*21),2,2)}ctx.globalAlpha=1;}
  }
- function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;const sw=Math.min(w*.15,h*.29),sh=sw*56/48;const mx=sw/(2*w),my=sh/(2*h);
- if(!reduced){age+=dt;phase+=dt*(mode==='run'?20:mode==='dance'?15:9)*lineageLook().tempo;if(mode==='walk'||mode==='run'||mode==='float'){const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);if(d>.005){const step=Math.min(d,dt*(mode==='run'?.25:mode==='float'?.06:.12));x+=dx/d*step;y+=dy/d*step;if(Math.abs(dx)>.005)dir=dx>0?1:-1}}if(mode==='vanish'&&age>duration/2&&!teleported){x=tx;y=ty;teleported=true}if(age>=duration)choose()}else{mode='idle';age=0}
+ function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;const sw=Math.min(w*.19,h*.34),sh=sw*56/48;const mx=sw/(2*w),my=sh/(2*h);
+ if(!reduced){age+=dt;phase+=dt*(mode==='run'?20:mode==='dance'?15:9)*lineageLook().tempo;if(['walk','run','float','moonwalk','shuffleback','crab','spider','crawl','sneak','tiptoe','skate','march','zombie','airwalk','roll','worm'].includes(mode)){const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);if(d>.005){const step=Math.min(d,dt*(mode==='run'?.25:mode==='float'?.06:.12));x+=dx/d*step;y+=dy/d*step;if(Math.abs(dx)>.005)dir=(dx>0?1:-1)*(['moonwalk','shuffleback'].includes(mode)?-1:1)}}if(mode==='vanish'&&age>duration/2&&!teleported){x=tx;y=ty;teleported=true}if(age>=duration)choose()}else{mode='idle';age=0}
  x=clamp(x,mx,1-mx);y=clamp(y,my,1-my);sprite.style.width=sw+'px';sprite.style.height=sh+'px';sprite.style.left=(r.left-rr.left+(r.width-w)/2+x*w)+'px';sprite.style.top=(r.top-rr.top+(r.height-h)/2+y*h)+'px';draw();}
  requestAnimationFrame(tick);
 }
