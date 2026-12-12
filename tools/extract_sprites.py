@@ -167,6 +167,24 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
             crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
+        # Shutter QA: reviewed architecture_atlas preview, 1200 x 800.
+        # Dark slats are foreground, not background. Use conservative geometric
+        # interiors instead of color keying. Coordinates exclude review outlines
+        # (which exist only in the preview). Candidate pending fresh visual QA.
+        shutter_rects = {
+            "shutter_louvered_dark": (33,323,81,411),
+            "shutter_louvered_gray": (110,324,151,412),
+            "shutter_panel_left": (177,324,214,412),
+            "shutter_panel_right": (236,324,271,412),
+            "shutter_louvered_wide": (298,323,348,412),
+            "shutter_louvered_narrow": (367,324,411,412),
+        }
+        structure_name = structure_boxes.get((x,y,bw,bh))
+        if not has_alpha and structure_name in shutter_rects:
+            l,t,r,b = shutter_rects[structure_name]
+            crop[:,:,3] = 0
+            crop[max(0,round(t*h/800)-y):min(bh,round(b*h/800)-y),
+                 max(0,round(l*w/1200)-x):min(bw,round(r*w/1200)-x),3] = 255
         # Gable QA: trial on actual artifact 16578397467 (all seven gables).
         # Detached frame fragments and dark outer roof-edge pixels were removed
         # by selecting the largest 8-connected opaque component. This is a
