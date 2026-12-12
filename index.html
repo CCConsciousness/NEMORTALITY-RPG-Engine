@@ -205,6 +205,17 @@ function selectIdentity(){
  panel.append(brand,title,intro,choices,para('Both paths begin with the same abilities and opportunities.'));overlay.append(panel);document.body.append(overlay);overlay.addEventListener('cancel',e=>e.preventDefault());overlay.showModal();if(['Man','Woman'].includes(s.identity))chooseLineage();
 }
 if(!['Man','Woman'].includes(s.identity)||!s.lineage)selectIdentity();
+function installBedroomSeeker(){
+ const room=$('room'),art=room.querySelector('img'),sprite=document.createElement('canvas');sprite.width=24;sprite.height=36;sprite.setAttribute('aria-hidden','true');sprite.style.cssText='position:absolute;pointer-events:none;z-index:5;background:transparent;image-rendering:pixelated;object-fit:fill;max-height:none;opacity:.88;filter:drop-shadow(0 0 3px #8fe8c366);transform:translate(-50%,-100%)';room.append(sprite);
+ const ctx=sprite.getContext('2d');if(!ctx)return;
+ const points=[[.39,.92],[.48,.94],[.59,.92],[.69,.95],[.55,.88],[.35,.96]];let x=.48,y=.94,target=points[0],wait=0,last=0,dir=1,phase=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function draw(walking){ctx.clearRect(0,0,24,36);const female=s.identity==='Woman',myth=Object.values(seekerLineages['Mythic and fictional lineages']).includes(s.lineage);const skin=myth?'#a6d8c9':'#c79a78',hair='#392b35',coat=myth?'#547d99':'#356c60';const p=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(dir===1?x:24-x-w,y,w,h)};p(5,34,14,2,'#071c2066');p(7,3,10,10,hair);p(6,5,12,female?12:7,hair);p(8,6,9,8,skin);p(15,9,2,2,'#30232c');p(8,14,8,2,'#a77b65');p(6,16,12,12,'#172f35');p(7,16,10,10,coat);p(9,17,2,8,'#70a99a');const step=walking?Math.round(Math.sin(phase)*2):0;p(4,17+step,3,8,coat);p(17,17-step,3,8,coat);p(4,24+step,3,3,skin);p(17,24-step,3,3,skin);p(7,27,4,6+step,'#253b48');p(13,27,4,6-step,'#253b48');p(6,33+step,5,2,'#151e2b');p(13,33-step,5,2,'#151e2b');}
+ function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;let moving=false;if(!reduced){if(wait>0)wait-=dt;else{const dx=target[0]-x,dy=target[1]-y,d=Math.hypot(dx,dy);if(d<.003){wait=2+Math.random()*5;target=points[Math.floor(Math.random()*points.length)]}else{const step=Math.min(d,dt*.045);x+=dx/d*step;y+=dy/d*step;if(Math.abs(dx)>.005)dir=dx>0?1:-1;phase+=dt*12;moving=true}}}sprite.style.width=Math.max(24,w*.065)+'px';sprite.style.height=Math.max(36,w*.0975)+'px';sprite.style.left=(r.left-rr.left+(r.width-w)/2+x*w)+'px';sprite.style.top=(r.top-rr.top+(r.height-h)/2+y*h)+'px';draw(moving);}
+ requestAnimationFrame(tick);
+}
+installBedroomSeeker();
+
 
 
 
