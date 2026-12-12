@@ -2,7 +2,11 @@ const {chromium,devices}=require('playwright');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  fs.mkdirSync('mobile-evidence',{recursive:true});
- const server=http.createServer((req,res)=>{const p=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));const file=p===process.cwd()?path.join(p,'index.html'):p;if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream');res.end(data)})});
+ const server=http.createServer((req,res)=>{const p=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));const file=p===process.cwd()?path.join(p,'index.html'):p;if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream');if(file===path.join(process.cwd(),'index.html')&&new URL(req.url,'http://localhost').searchParams.get('exterior-test')==='1'){
+ const gate="$('exit').onclick=null;$('exit').disabled=true;$('exit').hidden=true;$('mapFrame').hidden=true;c.hidden=true;$('controls').hidden=true;credit.hidden=true;$('room').hidden=false;";
+ const html=data.toString('utf8');if(html.split(gate).length!==2){res.writeHead(500).end('Exterior test release gate changed');return}
+ data=Buffer.from(html.replace(gate,"$('exit').disabled=false;$('exit').hidden=false;"));
+ }res.end(data)})});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser,page;const errors=[],metrics={};
  try{
@@ -11,7 +15,15 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.addInitScript(()=>{window.renderEvidence={sprites:[],frames:[]};const original=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(img,...args){const start=performance.now();const result=original.call(this,img,...args);if(img instanceof HTMLImageElement&&img.src.includes('/sprites/')){if(!window.renderEvidence.sprites.includes(img.src))window.renderEvidence.sprites.push(img.src)}if(this.canvas.id==='world')window.renderEvidence.frames.push(performance.now());return result}});
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
- await page.locator('#exit').click({force:true});
+ assert(await page.locator('#exit').isHidden(),'Public bedroom-only gate unexpectedly open');
+ await page.goto('http://127.0.0.1:'+server.address().port+'/?exterior-test=1',{waitUntil:'load'});
+ const selection=page.locator('#characterSelection');
+ if(await selection.isVisible()){
+ await selection.getByRole('button',{name:'Man',exact:true}).click();
+ await selection.getByRole('button').first().click();
+ await page.getByRole('button',{name:'Save appearance',exact:true}).click();
+ }
+ await page.locator('#exit').click();
  await page.waitForTimeout(2500);
  await page.screenshot({path:'mobile-evidence/exterior.png'});
  metrics.status=await page.locator('#status').innerText();metrics.visible=await page.locator('#world').isVisible();
