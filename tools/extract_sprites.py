@@ -200,6 +200,20 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             y0,y1 = max(0,round(t*h/800)-y),min(bh,round(b*h/800)-y)
             field = crop[y0:y1,x0:x1,3]
             field[:] = np.where(mask[y+y0:y+y1,x+x0:x+x1],field,0)
+        # Lower railing apertures reviewed against artifact 16627807258.
+        # Restrict the existing background mask to the lower open fields;
+        # preserve the posts, horizontal rails and masonry base.
+        lower_railing_fields = {
+            "porch_railing_lattice": (565,405,700,416),
+            "porch_railing_plain": (875,395,984,405),
+        }
+        if not has_alpha and structure_name in lower_railing_fields:
+            l,t,r,b = lower_railing_fields[structure_name]
+            x0,x1 = max(0,round(l*w/1200)-x),min(bw,round(r*w/1200)-x)
+            y0,y1 = max(0,round(t*h/800)-y),min(bh,round(b*h/800)-y)
+            field = crop[y0:y1,x0:x1,3]
+            field[:] = np.where(mask[y+y0:y+y1,x+x0:x+x1],field,0)
+        # Provisional coordinates; verify lower lattice and base after regeneration.
         # Candidate only: inspect regenerated PNGs before approval.
         # Gable QA: trial on actual artifact 16578397467 (all seven gables).
         # Detached frame fragments and dark outer roof-edge pixels were removed
