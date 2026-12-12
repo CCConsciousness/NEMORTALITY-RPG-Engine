@@ -142,6 +142,16 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
             crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
+        # Gable QA: trial on actual artifact 16578397467 (all seven gables).
+        # Detached frame fragments and dark outer roof-edge pixels were removed
+        # by selecting the largest 8-connected opaque component. This is a
+        # provisional mask: outer roof detail may be lost; no approval implied.
+        if ident.startswith("architecture_structure_gable_"):
+            count, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if count > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                crop[:,:,3] = np.where(groups == main, crop[:,:,3], 0)
         # Reviewed vegetation crops contain stray adjacent-row fragments.
         # Select the dominant connected silhouette using a closed mask only
         # for grouping; never paint new pixels or alter retained alpha.
