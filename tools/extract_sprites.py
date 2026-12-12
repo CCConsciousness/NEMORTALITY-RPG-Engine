@@ -93,6 +93,31 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     structure_boxes = {}
     if path.name == "architecture_atlas.png":
         structures = [
+            # Reviewed actual architecture_atlas/review.png, artifact 16587733179.
+            # Complete window units, shutters and porch components; provisional.
+            ("window_double_hung",29,178,121,298),
+            ("window_louvered",136,178,228,298),
+            ("window_lit",244,176,347,298),
+            ("window_bay_large",356,168,580,306),
+            ("window_bay_small",588,172,741,306),
+            ("window_arched",749,180,838,298),
+            ("window_tall_arched",853,175,940,305),
+            ("window_octagonal",950,190,1037,279),
+            ("window_transom",1045,182,1168,220),
+            ("window_vent",1056,227,1156,294),
+            ("shutter_louvered_dark",29,319,85,415),
+            ("shutter_louvered_gray",106,320,155,416),
+            ("shutter_panel_left",173,320,218,416),
+            ("shutter_panel_right",232,320,275,416),
+            ("shutter_louvered_wide",294,319,352,416),
+            ("shutter_louvered_narrow",363,320,415,416),
+            ("porch_post_narrow",434,319,464,420),
+            ("porch_post_wide",479,320,515,420),
+            ("porch_railing_lattice",541,320,724,420),
+            ("porch_railing_plain",857,325,1004,420),
+            ("porch_bracket",1011,319,1080,409),
+            ("porch_column_left",1087,319,1124,420),
+            ("porch_column_right",1135,320,1172,420),
             ("white_glazed_door",29,432,119,571),
             ("black_glazed_door",134,432,219,571),
             ("screen_door",235,432,320,571),
@@ -116,7 +141,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             structure_boxes[(x,y,round(r*w/1200)-x,round(b*h/800)-y)] = name
         boxes = [box for box in boxes if not any(box[0]<x+bw and box[0]+box[2]>x and box[1]<y+bh and box[1]+box[3]>y for x,y,bw,bh in structure_boxes)]
         boxes = list(structure_boxes) + boxes
-        method = "17 reviewed door, garage and gable rectangles; perimeter-connected background mask; dark interior preservation pending output QA; gable borders unresolved"
+        method = "40 reviewed architectural structure rectangles; perimeter-connected background mask; window and porch output QA pending; gable edges provisional"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
