@@ -237,7 +237,20 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         # Preserve enclosed dark regions and original RGB; gable frame cleanup
         # remains pending visual review. Existing source alpha is authoritative.
         if not has_alpha and ((x,y,bw,bh) in structure_boxes or ident.startswith(("architecture02_garage_", "architecture02_house_", "architecture02_porch_"))):
-            background = (mask[y:y+bh,x:x+bw] == 0).astype(np.uint8)
+            if ident.startswith(("architecture02_house_", "architecture02_porch_")):
+                # Conservative local color key: sample the crop perimeter,
+                # using only pixels already classified as likely background.
+                # Tighten the tolerance to preserve dark colored foliage.
+                local = crop[:,:,:3].astype(np.int16)
+                old = mask[y:y+bh,x:x+bw] == 0
+                perimeter = np.zeros((bh,bw), dtype=bool)
+                perimeter[[0,-1],:] = True
+                perimeter[:,[0,-1]] = True
+                samples = local[perimeter & old]
+                local_bg = np.median(samples,axis=0) if len(samples) >= 8 else bg
+                background = (np.max(np.abs(local-local_bg),axis=2) <= 16).astype(np.uint8)
+            else:
+                background = (mask[y:y+bh,x:x+bw] == 0).astype(np.uint8)
             _, regions = cv2.connectedComponents(background, connectivity=4)
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
