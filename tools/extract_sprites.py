@@ -72,7 +72,21 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             for l,r in [(11,147),(163,296),(312,443),(460,592),(609,740),(757,891),(907,1038),(1055,1190)]:
                 x,y = round(l*w/1200),round(t*h/800)
                 boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
-        method = "32 label-free terrain interior candidates; bottom rows pending; output not visually reviewed"
+        # QA: visually inspected terrain review from artifact 16644351787.
+        # Nine bottom transition/corner panels, separate from opaque terrain interiors.
+        # Conservative rectangles exclude gold frame and headings; output QA pending.
+        terrain_extra = [
+            ("grass_edge",14,711,95,779),("grass_edge_alt",103,711,184,779),
+            ("grass_corner",192,711,274,779),("stone_cliff",282,711,365,779),
+            ("waterfall_edge",373,711,452,779),("grass_inner_corner",474,711,534,777),
+            ("dirt_corner",543,711,605,777),("stone_corner",615,711,677,777),
+            ("brick_corner",688,711,749,777),
+        ]
+        for name,l,t,r,b in terrain_extra:
+            x,y = round(l*w/1200),round(t*h/800)
+            boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
+            terrain_names.append(name)
+        method = "32 terrain interiors and 9 provisional transition rectangles; decals pending"
     # Architecture 02 review: 12 material interiors, excluding labels and red review outlines.
     # Other architecture candidates remain heuristic and unapproved.
     architecture_names = ["red_brick","white_siding","tan_siding","wood_plank","stone","stucco",
@@ -239,7 +253,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
-        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
+        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
     preview.thumbnail((1200,1200))
     preview.save(folder/"review.png")
     reports.append(dict(source=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),method=method,candidates=len(boxes),requires_review=True))
