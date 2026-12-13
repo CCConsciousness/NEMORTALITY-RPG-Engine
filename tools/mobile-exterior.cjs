@@ -25,6 +25,14 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
  }
  await page.locator('#exit').click();
  await page.locator('#world').waitFor({state:'visible',timeout:20000});
+ // Visibility does not imply asynchronous atlas images have been decoded and painted.
+ const spriteWaitStart=Date.now();
+ try {
+ await page.waitForFunction(()=>window.renderEvidence.sprites.length>0,{},{timeout:20000});
+ } finally {
+ metrics.spriteWaitMs=Date.now()-spriteWaitStart;
+ metrics.sprites=await page.evaluate(()=>window.renderEvidence.sprites);
+ }
  await page.screenshot({path:'mobile-evidence/exterior.png'});
  metrics.status=await page.locator('#status').innerText();metrics.visible=await page.locator('#world').isVisible();
  assert(metrics.visible,'Exterior canvas not visible');assert(!/error/i.test(metrics.status),metrics.status);
