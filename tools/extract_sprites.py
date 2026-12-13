@@ -101,12 +101,13 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             ("decal_stump",1052,704,1130,781),
             ("decal_white_flowers",1131,701,1187,741),
             ("decal_yellow_flowers",1131,742,1187,781),
+            ("decal_mixed_flowers",1110,742,1149,781),
         ]
         for name,l,t,r,b in terrain_decals:
             x,y = round(l*w/1200),round(t*h/800)
             boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
             terrain_names.append(name)
-        method = "32 terrain interiors, 9 transitions and 12 provisional decal clusters; decal alpha and boundaries pending visual QA"
+        method = "32 terrain interiors, 9 transitions and 13 provisional decal clusters; decal alpha and boundaries pending visual QA"
     # Architecture 02 review: 12 material interiors, excluding labels and red review outlines.
     # Other architecture candidates remain heuristic and unapproved.
     architecture_names = ["red_brick","white_siding","tan_siding","wood_plank","stone","stucco",
@@ -280,6 +281,12 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             "terrain_decal_stump": lambda cx,cy: cx > .78 and cy > .56,
             "terrain_decal_yellow_flowers": lambda cx,cy: cx < .35,
         }
+        # Mixed flower cluster spans the former stump/yellow-flower crop boundary.
+        # Reviewed on the 1200x800 atlas preview: exclude the stump at upper left.
+        if ident == "terrain_decal_mixed_flowers":
+            yy, xx = np.indices(crop.shape[:2])
+            crop[:,:,3][(xx < bw * .14) & (yy < bh * .49)] = 0
+            crop[:,:,3][(xx < bw * .48) & (yy < bh * .055)] = 0
         if ident in decal_exclusions:
             count, labels, stats, centers = cv2.connectedComponentsWithStats(
                 (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
@@ -287,8 +294,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 cx,cy = centers[component]
                 if decal_exclusions[ident](cx/bw,cy/bh):
                     crop[:,:,3][labels == component] = 0
-            # The excluded yellow/white cluster beside the stump is a distinct
-            # source object; it still needs its own complete extraction.
+            # The mixed flower cluster is now separately mapped; pending output QA.
             # Regenerated outputs require visual review; no approval implied.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
