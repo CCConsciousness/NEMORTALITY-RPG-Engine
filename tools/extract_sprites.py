@@ -128,7 +128,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     if path.name == "architecture_atlas_02.png":
         props = [
             # Source preview visually reviewed 2026-12-13. Keep landscaping with each house.
-            ("house_ranch",540,53,805,159),
+            ("house_ranch",540,9,805,159),
             ("house_two_story",806,9,1003,159),
             ("house_craftsman",1004,9,1194,159),
             ("house_blue",539,167,760,295),
@@ -255,6 +255,24 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
             crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
+        # Source preview QA: recover ranch chimney and upper foliage,
+        # excluding the heading in its own upper-left region.
+        if ident == "architecture02_house_ranch":
+            yy, xx = np.indices(crop.shape[:2])
+            px = (xx+x)*1200/w
+            py = (yy+y)*800/h
+            crop[:,:,3][(px < 707) & (py < 52)] = 0
+        # Provisional lantern silhouette excludes the painted light halo.
+        if not has_alpha and ident == "architecture02_wall_lantern":
+            points = [(646,690),(652,690),(655,698),(664,704),
+                      (668,716),(664,739),(658,750),(657,762),
+                      (649,768),(643,761),(638,752),(629,747),
+                      (624,733),(625,715),(632,704),(642,698)]
+            polygon = np.array([(round(px*w/1200)-x,round(py*h/800)-y)
+                                for px,py in points], dtype=np.int32)
+            keep = np.zeros((bh,bw), dtype=np.uint8)
+            cv2.fillPoly(keep,[polygon],255)
+            crop[:,:,3] = keep
         # Dark garage: restore solid door interior, not surrounding background.
         # Mailbox: discard the detached sliver from the adjacent lantern.
         # Source and candidate contact sheets inspected; output QA still required.
