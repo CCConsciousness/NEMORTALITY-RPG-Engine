@@ -122,6 +122,34 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         boxes = [box for box in boxes if not (box[0] < round(530*w/1200) and box[1] < round(306*h/800))]
         boxes = list(architecture_boxes) + boxes
         method = "12 reviewed architecture material interiors; other candidates heuristic; outputs pending review"
+    # Architecture 02 source preview audit: isolate garage row and bottom props.
+    # Coordinates are provisional; preserve all retained source RGB.
+    architecture02_props = {}
+    if path.name == "architecture_atlas_02.png":
+        props = [
+            ("garage_white",548,466,669,534),
+            ("garage_crossbuck",674,451,796,534),
+            ("garage_gray",800,451,925,534),
+            ("garage_wood",930,451,1054,534),
+            ("garage_dark",1060,451,1185,534),
+            ("wall_lantern",610,686,679,781),
+            ("mailbox",681,685,749,781),
+            ("red_flower_planter",908,657,998,712),
+            ("leaf_planter",908,713,998,781),
+        ]
+        for name,l,t,r,b in props:
+            x,y = round(l*w/1200),round(t*h/800)
+            architecture02_props[(x,y,round(r*w/1200)-x,round(b*h/800)-y)] = name
+        # Remove merged candidates intersecting the curated rows, plus headings.
+        def intersects(box, region):
+            x,y,bw,bh = box
+            l,t,r,b = region
+            return x < round(r*w/1200) and x+bw > round(l*w/1200) and y < round(b*h/800) and y+bh > round(t*h/800)
+        boxes = [box for box in boxes if not any(intersects(box, region) for region in
+                 [(540,443,1195,537),(608,685,750,783),(907,655,999,783),
+                  (550,648,830,671)])]
+        boxes = list(architecture02_props) + boxes
+        method += "; nine provisional garage and prop crops; heading exclusion"
     # QA 2026-12-11: inspected architecture_atlas/review.png from artifact 16553442791.
     # Door panels were fragmented by connected components; preserve complete door rectangles.
     # Gables were merged into neighboring cells. These are provisional crops, not approvals.
@@ -189,6 +217,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             ident = "architecture_material_" + architecture_boxes[(x,y,bw,bh)]
         if (x,y,bw,bh) in structure_boxes:
             ident = "architecture_structure_" + structure_boxes[(x,y,bw,bh)]
+        if (x,y,bw,bh) in architecture02_props:
+            ident = "architecture02_" + architecture02_props[(x,y,bw,bh)]
         crop = a[y:y+bh,x:x+bw].copy()
         if not has_alpha and not is_sky and (not is_terrain or index >= 41) and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
@@ -196,7 +226,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         # Only remove background-like pixels connected to the crop perimeter.
         # Preserve enclosed dark regions and original RGB; gable frame cleanup
         # remains pending visual review. Existing source alpha is authoritative.
-        if not has_alpha and (x,y,bw,bh) in structure_boxes:
+        if not has_alpha and ((x,y,bw,bh) in structure_boxes or ident.startswith("architecture02_garage_")):
             background = (mask[y:y+bh,x:x+bw] == 0).astype(np.uint8)
             _, regions = cv2.connectedComponents(background, connectivity=4)
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
