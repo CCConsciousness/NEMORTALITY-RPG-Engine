@@ -127,6 +127,16 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     architecture02_props = {}
     if path.name == "architecture_atlas_02.png":
         props = [
+            # Source preview visually reviewed 2026-12-13. Keep landscaping with each house.
+            ("house_ranch",540,53,805,159),
+            ("house_two_story",806,9,1003,159),
+            ("house_craftsman",1004,9,1194,159),
+            ("house_blue",539,167,760,295),
+            ("house_stone",765,167,983,295),
+            ("house_yellow",984,167,1194,295),
+            ("porch_white",539,324,766,435),
+            ("porch_brick",768,317,980,435),
+            ("porch_pergola",982,317,1194,435),
             ("garage_white",548,466,669,534),
             ("garage_crossbuck",674,451,796,534),
             ("garage_gray",800,451,925,534),
@@ -146,10 +156,10 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             l,t,r,b = region
             return x < round(r*w/1200) and x+bw > round(l*w/1200) and y < round(b*h/800) and y+bh > round(t*h/800)
         boxes = [box for box in boxes if not any(intersects(box, region) for region in
-                 [(540,443,1195,537),(608,685,750,783),(907,655,999,783),
+                 [(535,8,1196,437),(540,443,1195,537),(608,685,750,783),(907,655,999,783),
                   (550,648,830,671)])]
         boxes = list(architecture02_props) + boxes
-        method += "; nine provisional garage and prop crops; heading exclusion"
+        method += "; 18 provisional house, porch, garage and prop crops; heading exclusion"
     # QA 2026-12-11: inspected architecture_atlas/review.png from artifact 16553442791.
     # Door panels were fragmented by connected components; preserve complete door rectangles.
     # Gables were merged into neighboring cells. These are provisional crops, not approvals.
@@ -226,12 +236,25 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         # Only remove background-like pixels connected to the crop perimeter.
         # Preserve enclosed dark regions and original RGB; gable frame cleanup
         # remains pending visual review. Existing source alpha is authoritative.
-        if not has_alpha and ((x,y,bw,bh) in structure_boxes or ident.startswith("architecture02_garage_")):
+        if not has_alpha and ((x,y,bw,bh) in structure_boxes or ident.startswith(("architecture02_garage_", "architecture02_house_", "architecture02_porch_"))):
             background = (mask[y:y+bh,x:x+bw] == 0).astype(np.uint8)
             _, regions = cv2.connectedComponents(background, connectivity=4)
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
             crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
+        # Dark garage: restore solid door interior, not surrounding background.
+        # Mailbox: discard the detached sliver from the adjacent lantern.
+        # Source and candidate contact sheets inspected; output QA still required.
+        if not has_alpha and ident == "architecture02_garage_dark":
+            l,t,r,b = 1076,482,1175,529
+            crop[max(0,round(t*h/800)-y):min(bh,round(b*h/800)-y),
+                 max(0,round(l*w/1200)-x):min(bw,round(r*w/1200)-x),3] = 255
+        if ident == "architecture02_mailbox":
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if n > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                crop[:,:,3] = np.where(groups == main, crop[:,:,3], 0)
         # Shutter QA: reviewed architecture_atlas preview, 1200 x 800.
         # Dark slats are foreground, not background. Use conservative geometric
         # interiors instead of color keying. Coordinates exclude review outlines
