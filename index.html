@@ -230,10 +230,11 @@ function installBedroomSeeker(){
  const room=$('room'),art=room.querySelector('img'),sprite=document.createElement('canvas');sprite.width=48;sprite.height=56;sprite.setAttribute('aria-hidden','true');sprite.style.cssText='position:absolute;pointer-events:none;z-index:5;background:transparent;image-rendering:pixelated;object-fit:fill;max-height:none;filter:drop-shadow(0 0 4px #8fe8c388);transform:translate(-50%,-50%)';room.append(sprite);
  const ctx=sprite.getContext('2d');if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,random=(a,b)=>a+Math.random()*(b-a),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- // Conservative floor-only containment corridor, below the bed and desk.
- const floor={left:.39,right:.64,feet:.97};
- let x=.51,y=.91,tx=floor.right,ty=.91,mode='walk',age=0,duration=3,last=0,dir=1,phase=0,variant=0,tempo=1,amplitude=1;
- function choose(){age=0;variant=Math.floor(random(0,3));if(mode==='walk'){mode='idle';duration=random(1.2,3.5)}else{mode='walk';tx=dir>0?floor.left:floor.right;dir=tx>x?1:-1;duration=99}}
+ // Connected walkable floor lanes around furniture; coordinates represent feet.
+ const nodes=[[.12,.91],[.32,.91],[.51,.91],[.72,.91],[.88,.91],[.32,.78],[.32,.65],[.32,.52],[.72,.78],[.72,.65],[.72,.52]];
+ const edges=[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[3,8],[8,9],[9,10]];
+ let x=.51,y=.91,tx=x,ty=y,node=2,previous=-1,mode='idle',age=0,duration=.5,last=0,dir=1,phase=0,variant=0,tempo=1,amplitude=1;
+ function choose(){age=0;variant=Math.floor(random(0,3));if(mode==='walk'){mode='idle';duration=random(.3,1.3)}else{let options=edges.filter(e=>e.includes(node)).map(e=>e[0]===node?e[1]:e[0]);if(options.length>1)options=options.filter(n=>n!==previous);previous=node;node=options[Math.floor(random(0,options.length))];[tx,ty]=nodes[node];mode='walk';duration=99}}
  function draw(){ctx.clearRect(0,0,48,56);const female=s.identity==='Woman',look=lineageLook(),skin=look.skin,hair=look.hair,coat=look.coat;const q=clamp(age/duration,0,1),wave=Math.sin(phase),walking=mode==='walk'||mode==='run';let lift=0,angle=0,alpha=.92,arm=0,leg=0,side=0,sx=1,sy=1,bend=0,head=0,elbow=0,knee=0,asym=0;
  if(walking){lift=Math.abs(wave)*2;arm=wave*5;leg=wave*5}if(mode==='dance'){lift=Math.abs(wave)*4;arm=wave*10;leg=wave*4;angle=wave*.18;side=wave*3}if(mode==='jump'||mode==='flip'){lift=Math.sin(q*Math.PI)*12;arm=9;leg=3;if(mode==='flip')angle=q*Math.PI*2}if(mode==='wave')arm=8+wave*3;if(mode==='spin')angle=q*Math.PI*4;if(mode==='float'){lift=4+wave*3;arm=5;alpha=.65}if(mode==='vanish')alpha=Math.abs(2*q-1)*.92;
  const z=phase*tempo,v=Math.sin(z),w=Math.cos(z),pulse=Math.abs(v),arc=Math.sin(q*Math.PI),M=Math.PI;
@@ -294,9 +295,8 @@ function installBedroomSeeker(){
  if(mode==='vanish'||mode==='float'||mode==='flip'){for(let j=0;j<6;j++){const t=j*Math.PI/3+phase*.4;ctx.fillStyle=j%2?'#a4ffce':'#f5d88b';ctx.globalAlpha=.35+.35*Math.sin(phase+j)**2;ctx.fillRect(Math.round(24+Math.cos(t)*19),Math.round(28+Math.sin(t)*21),2,2)}ctx.globalAlpha=1;}
  }
  function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;const sw=Math.min(w*.065,h*.105),sh=sw*56/48;const mx=sw/(2*w),my=sh/(2*h);
- y=floor.feet-my;
- if(!reduced){age+=dt;phase+=dt*(mode==='walk'?7:1.4);if(mode==='walk'){const dx=tx-x;dir=dx>=0?1:-1;const step=Math.min(Math.abs(dx),dt*.045);x+=dir*step;if(Math.abs(tx-x)<.0001)choose()}else if(age>=duration)choose()}else{mode='idle';age=0}
- x=clamp(x,floor.left+mx,floor.right-mx);tx=clamp(tx,floor.left+mx,floor.right-mx);sprite.style.width=sw+'px';sprite.style.height=sh+'px';sprite.style.left=(r.left-rr.left+(r.width-w)/2+x*w)+'px';sprite.style.top=(r.top-rr.top+(r.height-h)/2+y*h)+'px';draw();}
+ if(!reduced){age+=dt;phase+=dt*(mode==='walk'?7:1.4);if(mode==='walk'){const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);if(Math.abs(dx)>.001)dir=dx>0?1:-1;const step=Math.min(dist,dt*.085);if(dist>.0001){x+=dx/dist*step;y+=dy/dist*step}if(dist<=step+.0001){x=tx;y=ty;choose()}}else if(age>=duration)choose()}else{mode='idle';age=0}
+ x=clamp(x,mx,1-mx);const centerY=clamp(y-my,my,1-my);sprite.style.width=sw+'px';sprite.style.height=sh+'px';sprite.style.left=(r.left-rr.left+(r.width-w)/2+x*w)+'px';sprite.style.top=(r.top-rr.top+(r.height-h)/2+centerY*h)+'px';draw();}
  requestAnimationFrame(tick);
 }
 installBedroomSeeker();
