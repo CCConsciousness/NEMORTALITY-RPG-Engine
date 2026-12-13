@@ -86,7 +86,27 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             x,y = round(l*w/1200),round(t*h/800)
             boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
             terrain_names.append(name)
-        method = "32 terrain interiors and 9 provisional transition rectangles; decals pending"
+        # Decal clusters retain disconnected leaves, stones and flowers as one asset.
+        # Coordinates reviewed on the actual 1200x800 terrain atlas preview.
+        terrain_decals = [
+            ("decal_autumn_leaves",769,706,838,781),
+            ("decal_rock_pile",839,706,893,744),
+            ("decal_rock_pair",839,745,893,782),
+            ("decal_moss_rocks",894,706,946,745),
+            ("decal_leaf_litter",894,746,946,782),
+            ("decal_small_debris",947,706,1003,733),
+            ("decal_grass_tuft",947,734,1003,782),
+            ("decal_grass_small",1004,705,1051,740),
+            ("decal_purple_flowers",1004,741,1051,782),
+            ("decal_stump",1052,704,1130,781),
+            ("decal_white_flowers",1131,701,1187,741),
+            ("decal_yellow_flowers",1131,742,1187,781),
+        ]
+        for name,l,t,r,b in terrain_decals:
+            x,y = round(l*w/1200),round(t*h/800)
+            boxes.append((x,y,round(r*w/1200)-x,round(b*h/800)-y))
+            terrain_names.append(name)
+        method = "32 terrain interiors, 9 transitions and 12 provisional decal clusters; decal alpha and boundaries pending visual QA"
     # Architecture 02 review: 12 material interiors, excluding labels and red review outlines.
     # Other architecture candidates remain heuristic and unapproved.
     architecture_names = ["red_brick","white_siding","tan_siding","wood_plank","stone","stucco",
@@ -169,7 +189,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         if (x,y,bw,bh) in structure_boxes:
             ident = "architecture_structure_" + structure_boxes[(x,y,bw,bh)]
         crop = a[y:y+bh,x:x+bw].copy()
-        if not has_alpha and not is_sky and not is_terrain and not is_material:
+        if not has_alpha and not is_sky and (not is_terrain or index >= 41) and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
         # Architecture QA: dark glazing and panels must not become transparent.
         # Only remove background-like pixels connected to the crop perimeter.
@@ -253,7 +273,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # Candidate only: disconnected legitimate details may be lost.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
-        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
+        registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
     preview.thumbnail((1200,1200))
     preview.save(folder/"review.png")
     reports.append(dict(source=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),method=method,candidates=len(boxes),requires_review=True))
