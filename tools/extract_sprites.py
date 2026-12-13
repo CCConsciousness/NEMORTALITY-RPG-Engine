@@ -271,6 +271,25 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 keep = cv2.dilate((groups == main).astype(np.uint8),np.ones((3,3),np.uint8))
                 crop[:,:,3] = np.where(keep, crop[:,:,3], 0)
             # Candidate only: disconnected legitimate details may be lost.
+        # Visual QA of artifact 16656638050: remove only identified detached
+        # neighboring fragments. Component centroids are normalized to the
+        # original crop so retained RGB and alpha remain unchanged.
+        decal_exclusions = {
+            "terrain_decal_autumn_leaves": lambda cx,cy: cx < .08 and cy > .94,
+            "terrain_decal_purple_flowers": lambda cx,cy: cx > .94 and cy < .30,
+            "terrain_decal_stump": lambda cx,cy: cx > .78 and cy > .56,
+            "terrain_decal_yellow_flowers": lambda cx,cy: cx < .35,
+        }
+        if ident in decal_exclusions:
+            count, labels, stats, centers = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            for component in range(1,count):
+                cx,cy = centers[component]
+                if decal_exclusions[ident](cx/bw,cy/bh):
+                    crop[:,:,3][labels == component] = 0
+            # The excluded yellow/white cluster beside the stump is a distinct
+            # source object; it still needs its own complete extraction.
+            # Regenerated outputs require visual review; no approval implied.
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
