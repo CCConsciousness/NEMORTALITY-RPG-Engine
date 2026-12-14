@@ -264,6 +264,27 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             edge = np.unique(np.concatenate([regions[0], regions[-1], regions[:,0], regions[:,-1]]))
             edge = edge[edge != 0]
             crop[:,:,3] = np.where(np.isin(regions, edge), 0, 255).astype(np.uint8)
+        # Fence/wall QA: artifact 16716225394 showed possible mortar loss.
+        # Solid walls and privacy fence retain enclosed dark material.
+        # Open fences instead use a tighter local background key, including
+        # enclosed apertures. These are provisional, not visual approvals.
+        solid_props = {"architecture02_wall_brick", "architecture02_wall_stone",
+                       "architecture02_fence_white_privacy"}
+        open_props = {"architecture02_fence_white_picket", "architecture02_fence_wood",
+                      "architecture02_fence_chain_link", "architecture02_fence_iron"}
+        if not has_alpha and ident in solid_props | open_props:
+            local = crop[:,:,:3].astype(np.int16)
+            perimeter = np.zeros((bh,bw), dtype=bool)
+            perimeter[[0,-1],:] = True
+            perimeter[:,[0,-1]] = True
+            samples = local[perimeter & (mask[y:y+bh,x:x+bw] == 0)]
+            local_bg = np.median(samples,axis=0) if len(samples) >= 8 else bg
+            background = (np.max(np.abs(local-local_bg),axis=2) <= 16).astype(np.uint8)
+            if ident in solid_props:
+                _, regions = cv2.connectedComponents(background, connectivity=4)
+                edge = np.unique(np.concatenate([regions[0],regions[-1],regions[:,0],regions[:,-1]]))
+                background = np.isin(regions,edge[edge != 0])
+            crop[:,:,3] = np.where(background,0,255).astype(np.uint8)
         # Source preview QA: recover ranch chimney and upper foliage,
         # excluding the heading in its own upper-left region.
         if ident == "architecture02_house_ranch":
