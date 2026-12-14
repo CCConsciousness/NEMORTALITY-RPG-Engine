@@ -142,6 +142,15 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             ("garage_gray",800,451,925,534),
             ("garage_wood",930,451,1054,534),
             ("garage_dark",1060,451,1185,534),
+            # Reviewed architecture02 preview from artifact 16704900589.
+            # Fence and wall cells: preserve complete units, exclude gold section frame.
+            ("fence_white_picket",550,576,636,631),
+            ("fence_wood",642,576,719,631),
+            ("fence_chain_link",725,572,810,632),
+            ("fence_iron",815,563,910,632),
+            ("wall_brick",914,561,1019,632),
+            ("wall_stone",1023,574,1103,632),
+            ("fence_white_privacy",1106,560,1186,632),
             ("wall_lantern",610,686,679,781),
             ("mailbox",681,685,749,781),
             ("red_flower_planter",908,657,998,712),
@@ -157,9 +166,9 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             return x < round(r*w/1200) and x+bw > round(l*w/1200) and y < round(b*h/800) and y+bh > round(t*h/800)
         boxes = [box for box in boxes if not any(intersects(box, region) for region in
                  [(535,8,1196,437),(540,443,1195,537),(608,685,750,783),(907,655,999,783),
-                  (550,648,830,671)])]
+                  (548,560,1188,633),(550,648,830,671)])]
         boxes = list(architecture02_props) + boxes
-        method += "; 18 provisional house, porch, garage and prop crops; heading exclusion"
+        method += "; 25 provisional house, porch, garage, fence, wall and prop crops; heading exclusion"
     # QA 2026-12-11: inspected architecture_atlas/review.png from artifact 16553442791.
     # Door panels were fragmented by connected components; preserve complete door rectangles.
     # Gables were merged into neighboring cells. These are provisional crops, not approvals.
