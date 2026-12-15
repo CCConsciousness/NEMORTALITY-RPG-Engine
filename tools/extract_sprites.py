@@ -243,6 +243,17 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             ("bicycle_pair",630,123,755,211),
             ("bicycle_rack",755,145,800,211),
             ("stone_picnic_set",810,124,925,213),
+            # Reviewed street atlas preview, artifact 16894958702.
+            # Separate lamp units previously merged by heuristic boxes.
+            # These are provisional bounds; inspect regenerated alpha.
+            ("lamp_single_gold",10,212,51,337),
+            ("lamp_single_green",73,211,119,337),
+            ("lamp_double_globe",132,212,202,337),
+            ("lamp_triple_gold",207,211,280,337),
+            ("lamp_solar",300,212,375,337),
+            ("lamp_banner",382,211,450,337),
+            ("lamp_flower_baskets",451,213,558,337),
+            ("street_clock",559,214,619,337),
             ("hydrant_red",532,2,603,109),
             ("hydrant_yellow",605,2,664,109),
             ("hydrant_blue",667,2,726,109),
@@ -261,7 +272,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             box[1]<y+bh and box[1]+box[3]>y
             for x,y,bw,bh in street_boxes)]
         boxes = list(street_boxes) + boxes
-        method += "; 17 visually mapped street prop crops; furniture regeneration QA pending"
+        method += "; 25 visually mapped street prop crops; furniture regeneration QA pending"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
