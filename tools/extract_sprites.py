@@ -484,6 +484,25 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 for component in range(1,count):
                     if component != main and centers[component,1]/bh > street_fragment_floor[ident]:
                         crop[:,:,3][groups == component] = 0
+        # 2026-12-15: local visual trial on artifact 16880913083.
+        # Remove only detached edge fragments, retaining the main silhouette
+        # and disconnected interior details. Trial removed 34/50/26/1 pixels
+        # respectively, with all RGB unchanged. Regenerated QA still pending.
+        furniture_exclusions = {
+            "street_prop_bench_wood": lambda cx,cy: cy > .95,
+            "street_prop_bench_green": lambda cx,cy: cx > .97 or cy > .97,
+            "street_prop_bench_stone": lambda cx,cy: cx < .02,
+            "street_prop_bus_shelter": lambda cx,cy: cy < .02,
+        }
+        if ident in furniture_exclusions:
+            count, groups, sizes, centers = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if count > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                for component in range(1,count):
+                    cx,cy = centers[component]
+                    if component != main and furniture_exclusions[ident](cx/bw,cy/bh):
+                        crop[:,:,3][groups == component] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
