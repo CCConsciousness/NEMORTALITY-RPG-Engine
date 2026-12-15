@@ -289,7 +289,12 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 strong = (distance > 16).astype(np.uint8)
                 nearby = cv2.dilate(strong,np.ones((3,3),np.uint8)) > 0
                 chroma = np.max(local,axis=2)-np.min(local,axis=2)
-                faint_wire = (distance > 10) & (chroma >= 5) & nearby
+                # Regenerated artifact 16834056587: 963 extra opaque pixels;
+                # visual comparison showed dark speckling in mesh apertures.
+                # Restrict recovery to brighter blue-gray pixels relative to
+                # the local background. Candidate pending regenerated QA.
+                brighter = np.mean(local-local_bg,axis=2) > 8
+                faint_wire = (distance > 12) & (chroma >= 5) & nearby & brighter
                 background = ~(strong.astype(bool) | faint_wire)
             if ident in solid_props:
                 _, regions = cv2.connectedComponents(background, connectivity=4)
