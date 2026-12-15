@@ -280,6 +280,17 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             samples = local[perimeter & (mask[y:y+bh,x:x+bw] == 0)]
             local_bg = np.median(samples,axis=0) if len(samples) >= 8 else bg
             background = (np.max(np.abs(local-local_bg),axis=2) <= 16).astype(np.uint8)
+            # Chain-link candidate: recover faint blue-gray wire pixels only
+            # near the existing strong silhouette. Do not close mesh apertures
+            # or synthesize RGB. Trial on artifact 16716225394 showed that a
+            # global lower threshold retains dark background noise.
+            if ident == "architecture02_fence_chain_link":
+                distance = np.max(np.abs(local-local_bg),axis=2)
+                strong = (distance > 16).astype(np.uint8)
+                nearby = cv2.dilate(strong,np.ones((3,3),np.uint8)) > 0
+                chroma = np.max(local,axis=2)-np.min(local,axis=2)
+                faint_wire = (distance > 10) & (chroma >= 5) & nearby
+                background = ~(strong.astype(bool) | faint_wire)
             if ident in solid_props:
                 _, regions = cv2.connectedComponents(background, connectivity=4)
                 edge = np.unique(np.concatenate([regions[0],regions[-1],regions[:,0],regions[:,-1]]))
