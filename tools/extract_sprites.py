@@ -454,6 +454,24 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                     crop[:,:,3][labels == component] = 0
             # The mixed flower cluster is now separately mapped; pending output QA.
             # Regenerated outputs require visual review; no approval implied.
+        # Visual QA, artifact 16845416750 (2026-12-15): detached neighboring
+        # fragments below three sign posts. Local trials removed 36, 40 and
+        # 130 opaque pixels respectively; retained RGB unchanged. Preserve
+        # disconnected interior lettering and the dominant sign silhouette.
+        # Regenerated output still requires visual QA.
+        street_fragment_floor = {
+            "street_prop_accessible_sign": .85,
+            "street_prop_pedestrian_sign": .95,
+            "street_prop_stop_sign": .95,
+        }
+        if ident in street_fragment_floor:
+            count, groups, sizes, centers = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if count > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                for component in range(1,count):
+                    if component != main and centers[component,1]/bh > street_fragment_floor[ident]:
+                        crop[:,:,3][groups == component] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
