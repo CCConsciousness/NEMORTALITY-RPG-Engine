@@ -439,7 +439,7 @@ function installBedroomSeeker(){
  limb(-8,1,arm*.13+asym,9,coat,skin);limb(8,1,-arm*.16+asym,9,coat,skin);limb(-4,12,leg*.12,9,'#253b48','#151e2b');limb(4,12,-leg*.12,9,'#253b48','#151e2b');ctx.restore();ctx.globalAlpha=1;
  if(mode==='vanish'||mode==='float'||mode==='flip'){for(let j=0;j<6;j++){const t=j*Math.PI/3+phase*.4;ctx.fillStyle=j%2?'#a4ffce':'#f5d88b';ctx.globalAlpha=.35+.35*Math.sin(phase+j)**2;ctx.fillRect(Math.round(24+Math.cos(t)*19),Math.round(28+Math.sin(t)*21),2,2)}ctx.globalAlpha=1;}
  }
- function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;const sw=Math.min(w*.065,h*.105),sh=sw*56/48;const mx=sw/(2*w),my=sh/(2*h);
+ function tick(t){requestAnimationFrame(tick);if(t-last<30)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden||room.hidden||!room.getClientRects().length||document.querySelector('dialog[open]'))return;const r=art.getBoundingClientRect(),rr=room.getBoundingClientRect();if(!r.width||!art.naturalWidth)return;const scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight),w=art.naturalWidth*scale,h=art.naturalHeight*scale;const sw=Math.min(w*.065,h*.105),sh=sw*56/48;const mx=sw/(2*w),my=sh/(2*h);
  if(!reduced){age+=dt;phase+=dt*(mode==='walk'?7:1.4);if(mode==='walk'){const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);if(Math.abs(dx)>.001)dir=dx>0?1:-1;const step=Math.min(dist,dt*.085);if(dist>.0001){x+=dx/dist*step;y+=dy/dist*step}if(dist<=step+.0001){x=tx;y=ty;choose()}}else if(age>=duration)choose()}else{mode='idle';age=0}
  x=clamp(x,mx,1-mx);const centerY=clamp(y-my,my,1-my);sprite.style.width=sw+'px';sprite.style.height=sh+'px';sprite.style.left=(r.left-rr.left+(r.width-w)/2+x*w)+'px';sprite.style.top=(r.top-rr.top+(r.height-h)/2+centerY*h)+'px';draw();}
  requestAnimationFrame(tick);
@@ -753,8 +753,8 @@ arena.dataset.diceVersion='newtonian-gravity-v9';
 const nucleus=document.createElement('div');nucleus.style.cssText='position:absolute;width:12px;height:12px;background:#7affbd;box-shadow:0 0 18px 5px #20db9277;transform:rotate(45deg);pointer-events:none;opacity:.75';arena.insertBefore(nucleus,hint);nucleus.hidden=true;
 const angles=[0,0,0],rates=[.4,.7,-.3],targets=[.4,.7,-.3];let change=0,rollTime=0;
 document.dispatchEvent(new Event('yoda-dice-ready'));let frame=0,prev=0;
-function wake(){if(!frame){prev=performance.now();frame=requestAnimationFrame(tick)}}
-function tick(now){frame=0;const dt=Math.min(.033,(now-prev)/1000);prev=now;const w=arena.clientWidth,h=arena.clientHeight-35;
+let arenaVisible=true;function wake(){if(!frame&&!document.hidden&&(arenaVisible||pending||gesture)){prev=performance.now();frame=requestAnimationFrame(tick)}}
+function tick(now){frame=0;if(document.hidden||(!arenaVisible&&!pending&&!gesture))return;const dt=Math.min(.033,(now-prev)/1000);prev=now;const w=arena.clientWidth,h=arena.clientHeight-35;
 if(now>change){change=now+1800+Math.random()*4200;for(let i=0;i<3;i++)targets[i]=(Math.random()-.5)*2.5}
 for(let i=0;i<3;i++){rates[i]+=(targets[i]-rates[i])*dt*.8;angles[i]+=rates[i]*dt}
 let x=.7,y=.5,z=.6;let c=Math.cos(angles[0]),n=Math.sin(angles[0]);[y,z]=[y*c-z*n,y*n+z*c];c=Math.cos(angles[1]);n=Math.sin(angles[1]);[x,z]=[x*c+z*n,-x*n+z*c];c=Math.cos(angles[2]);n=Math.sin(angles[2]);[x,y]=[x*c-y*n,x*n+y*c];
@@ -768,8 +768,8 @@ if(overX>0&&overY>0&&!(A.held&&B.held)){const axis=overY<=overX?'y':'x',v=axis==
 for(const d of dice){d.x=Math.max(d.r,Math.min(w-d.r,d.x));d.y=Math.max(d.r,Math.min(h-d.r,d.y));d.el.style.transform='translate('+(d.x-d.r)+'px,'+(d.y-d.r)+'px)';d.cube.style.transform='rotateX('+d.rx+'deg) rotateY('+d.ry+'deg) rotateZ('+d.rz+'deg)'}
 if(separated&&(Math.abs(A.x-B.x)>A.r+B.r+25||Math.abs(A.y-B.y)>A.r+B.r+25)){separated=false;hint.textContent='Gather dice • Flick to roll • Hold to separate'}
 if(pending&&dice.every(d=>!d.rolling)){pending=false;const total=A.value+B.value;resultText=A.value+' + '+B.value+' = '+total;document.dispatchEvent(new CustomEvent('yoda-dice-roll',{detail:{total}}))}
-frame=requestAnimationFrame(tick)}
-window.addEventListener('resize',wake);wake();
+if(arenaVisible||pending||gesture)frame=requestAnimationFrame(tick)}
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{arenaVisible=entries[0].isIntersecting;if(arenaVisible)wake()}).observe(arena)}document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else wake()});window.addEventListener('resize',wake);wake();
 })();
 </script>
 <div id="green-rose-hq-return" style="position:relative;display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;padding:16px 8px max(16px,env(safe-area-inset-bottom));clear:both;flex-shrink:0;"><a href="https://greenroseorganization.com/" aria-label="Return to Green Rose Organization headquarters" title="Green Rose Organization headquarters" style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;text-decoration:none;"><img src="https://greenroseorganization.com/seal.png" alt="Official Green Rose Organization seal" width="48" height="48" style="display:block;width:48px;height:48px;object-fit:contain;"></a></div>
