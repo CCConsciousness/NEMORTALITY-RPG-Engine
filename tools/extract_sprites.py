@@ -231,6 +231,18 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     street_boxes = {}
     if path.name == "props_atlas_02(1).png":
         street = [
+            # Artifact 16861800140 review: merged bicycles/rack, adjacent
+            # benches and bus shelter. Preserve overlapping bicycles as a
+            # single composition; their occluded pixels cannot be recovered.
+            # Rack is independently visible. All crops provisional.
+            ("bench_wood",10,132,137,210),
+            ("bench_green",140,132,250,210),
+            ("bench_stone",250,132,354,210),
+            ("bench_gold",355,130,456,210),
+            ("bus_shelter",457,110,624,213),
+            ("bicycle_pair",630,123,755,211),
+            ("bicycle_rack",755,145,800,211),
+            ("stone_picnic_set",810,124,925,213),
             ("hydrant_red",532,2,603,109),
             ("hydrant_yellow",605,2,664,109),
             ("hydrant_blue",667,2,726,109),
@@ -249,7 +261,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             box[1]<y+bh and box[1]+box[3]>y
             for x,y,bw,bh in street_boxes)]
         boxes = list(street_boxes) + boxes
-        method += "; nine visually mapped street prop crops; regenerated QA pending"
+        method += "; 17 visually mapped street prop crops; furniture regeneration QA pending"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
