@@ -504,6 +504,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             "street_prop_bench_green": lambda cx,cy: cx > .97 or cy > .97,
             "street_prop_bench_stone": lambda cx,cy: cx < .02,
             "street_prop_bus_shelter": lambda cx,cy: cy < .02,
+            # Artifact 16925909166: detached white fragment below left basket.
+            "street_prop_lamp_flower_baskets": lambda cx,cy: cx < .30 and cy > .95,
         }
         if ident in furniture_exclusions:
             count, groups, sizes, centers = cv2.connectedComponentsWithStats(
