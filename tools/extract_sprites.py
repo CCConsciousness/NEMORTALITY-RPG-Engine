@@ -224,6 +224,32 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         boxes = [box for box in boxes if not any(box[0]<x+bw and box[0]+box[2]>x and box[1]<y+bh and box[1]+box[3]>y for x,y,bw,bh in structure_boxes)]
         boxes = list(structure_boxes) + boxes
         method = "40 reviewed architectural structure rectangles; perimeter-connected background mask; window and porch output QA pending; gable edges provisional"
+    # Visual QA of artifact 16836789429, props_atlas_02_1/review.png:
+    # merged bicycle/rack and adjacent street furniture; isolate complete
+    # sign units and individual hydrants. Preview coordinates 1200 x 800.
+    # Keep lettering that belongs to the actual sign, not atlas labels.
+    street_boxes = {}
+    if path.name == "props_atlas_02(1).png":
+        street = [
+            ("hydrant_red",532,2,603,109),
+            ("hydrant_yellow",605,2,664,109),
+            ("hydrant_blue",667,2,726,109),
+            ("street_sign_pair",625,221,724,341),
+            ("stop_sign",726,225,798,341),
+            ("pedestrian_sign",799,221,866,341),
+            ("speed_limit_sign",872,222,925,341),
+            ("bus_stop_sign",934,222,994,341),
+            ("accessible_sign",1000,230,1054,341),
+        ]
+        for name,l,t,r,b in street:
+            x,y = round(l*w/1200),round(t*h/800)
+            street_boxes[(x,y,round(r*w/1200)-x,round(b*h/800)-y)] = name
+        boxes = [box for box in boxes if not any(
+            box[0]<x+bw and box[0]+box[2]>x and
+            box[1]<y+bh and box[1]+box[3]>y
+            for x,y,bw,bh in street_boxes)]
+        boxes = list(street_boxes) + boxes
+        method += "; nine visually mapped street prop crops; regenerated QA pending"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
@@ -231,6 +257,8 @@ for path in sorted(ROOT.glob("*atlas*.png")):
     draw = ImageDraw.Draw(preview)
     for index,(x,y,bw,bh) in enumerate(boxes):
         ident = f"sky_{sky_names[index]}" if is_sky else f"terrain_{terrain_names[index]}" if is_terrain else f"{slug}_{x}_{y}"
+        if (x,y,bw,bh) in street_boxes:
+            ident = "street_prop_" + street_boxes[(x,y,bw,bh)]
         is_material = (x,y,bw,bh) in architecture_boxes
         if is_material:
             ident = "architecture_material_" + architecture_boxes[(x,y,bw,bh)]
