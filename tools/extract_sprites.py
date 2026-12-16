@@ -244,7 +244,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             # wheel meets rack boundary. Small provisional expansion only;
             # red preview outline obscures exact separation. Recheck output.
             ("bicycle_pair",630,120,757,211),
-            ("bicycle_rack",757,145,800,211),
+            ("bicycle_rack",754,145,800,211),
             ("stone_picnic_set",810,124,925,213),
             # Reviewed street atlas preview, artifact 16894958702.
             # Separate lamp units previously merged by heuristic boxes.
@@ -519,6 +519,15 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                     cx,cy = centers[component]
                     if component != main and furniture_exclusions[ident](cx/bw,cy/bh):
                         crop[:,:,3][groups == component] = 0
+        # QA 2026-12-16: artifact 16968595249, actual pair and rack PNGs.
+        # Local alpha-only trial removed 292 opaque pixels from the rack-side
+        # strip of the pair. Restore that strip to the rack crop instead.
+        # Wheel is still clipped/occluded and ground fragments remain; this
+        # is a provisional separation, not visual approval or reconstruction.
+        if ident == "street_prop_bicycle_pair":
+            x0 = max(0, round(754*w/1200)-x)
+            y0 = max(0, round(145*h/800)-y)
+            crop[y0:,x0:,3] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
