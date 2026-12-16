@@ -240,8 +240,11 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             ("bench_stone",250,132,354,210),
             ("bench_gold",355,130,456,210),
             ("bus_shelter",457,110,624,213),
-            ("bicycle_pair",630,123,755,211),
-            ("bicycle_rack",755,145,800,211),
+            # Artifact 16938756776 review: handlebar touches upper outline;
+            # wheel meets rack boundary. Small provisional expansion only;
+            # red preview outline obscures exact separation. Recheck output.
+            ("bicycle_pair",630,120,757,211),
+            ("bicycle_rack",757,145,800,211),
             ("stone_picnic_set",810,124,925,213),
             # Reviewed street atlas preview, artifact 16894958702.
             # Separate lamp units previously merged by heuristic boxes.
