@@ -290,6 +290,26 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 updated.append((x,y,bw,bh))
         boxes = updated
         method += "; provisional church/mosque split at reviewed cell boundary"
+    # QA 2026-12-16, artifact 17042261507: four back-facing poses
+    # split into hair/head and body; left portrait column merged.
+    # Use reviewed 1200x600 preview cells, preserving all source RGB.
+    # Keep unaffected coordinate IDs; changed crops are provisional.
+    if path.name == "masters_atlas(1).png":
+        regions = [(0,0,160,600),(495,5,555,135),(574,5,633,135),
+                   (498,450,557,590),(578,450,639,590)]
+        replacements = [(0,0,160,146),(0,146,160,294),
+                        (0,294,160,446),(0,446,160,600)] + regions[1:]
+        def scaled(rect):
+            l,t,r,b = rect
+            return round(l*w/1200),round(t*h/600),round(r*w/1200),round(b*h/600)
+        bounds = [scaled(rect) for rect in regions]
+        boxes = [box for box in boxes if not any(
+            box[0]<r and box[0]+box[2]>l and box[1]<b and box[1]+box[3]>t
+            for l,t,r,b in bounds)]
+        for rect in replacements:
+            l,t,r,b = scaled(rect)
+            boxes.append((l,t,r-l,b-t))
+        method += "; provisional master portrait and rear-pose cell separation; regenerated visual QA required"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
