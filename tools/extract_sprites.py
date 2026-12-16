@@ -276,6 +276,20 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             for x,y,bw,bh in street_boxes)]
         boxes = list(street_boxes) + boxes
         method += "; 25 visually mapped street prop crops; furniture regeneration QA pending"
+    # Temple atlas visual QA, artifact 16972323436: church and mosque
+    # were merged into one component. Split at the visible cell boundary.
+    # Preserve existing IDs for unaffected candidates; retain old merged ID
+    # for the church and give the mosque a separate coordinate-based ID.
+    if path.name == "temples_atlas(1).png":
+        split = round(305*w/1200)
+        updated = []
+        for x,y,bw,bh in boxes:
+            if x == 0 and y < round(30*h/800) and x+bw > round(590*w/1200):
+                updated.extend([(x,y,split-x,bh),(split,y,x+bw-split,bh)])
+            else:
+                updated.append((x,y,bw,bh))
+        boxes = updated
+        method += "; provisional church/mosque split at reviewed cell boundary"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
