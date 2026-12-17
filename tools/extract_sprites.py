@@ -589,6 +589,17 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             x0 = max(0, round(754*w/1200)-x)
             y0 = max(0, round(145*h/800)-y)
             crop[y0:,x0:,3] = 0
+        # QA 2026-12-17: artifact 17078583525, vegetation contact sheet
+        # index 82. Detached purple neighboring crystal fragment at left.
+        # Native 145x90 trial removes 138 opaque pixels, preserves RGB and ID.
+        if ident == "vegetation_atlas_02_723_919" and (bw,bh) == (145,90):
+            n, groups, sizes, centers = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if n > 1:
+                main = 1 + int(np.argmax(sizes[1:,cv2.CC_STAT_AREA]))
+                for component in range(1,n):
+                    if component != main and centers[component,0] < bw * .08:
+                        crop[:,:,3][groups == component] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
