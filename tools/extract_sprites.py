@@ -600,6 +600,16 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 for component in range(1,n):
                     if component != main and centers[component,0] < bw * .08:
                         crop[:,:,3][groups == component] = 0
+        # QA 2026-12-17: artifact 17089291618, native rock crop.
+        # Local visual trial restores 1132 enclosed transparent pixels.
+        # Solid rock only; retain exterior transparency and original RGB.
+        # Regenerated output requires review; not an approval.
+        if not has_alpha and ident == "vegetation_atlas_02_723_919" and (bw,bh) == (145,90):
+            transparent = (crop[:,:,3] == 0).astype(np.uint8)
+            _, regions = cv2.connectedComponents(transparent, connectivity=8)
+            edge = np.unique(np.concatenate([regions[0],regions[-1],regions[:,0],regions[:,-1]]))
+            holes = (transparent > 0) & ~np.isin(regions,edge)
+            crop[:,:,3][holes] = 255
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
