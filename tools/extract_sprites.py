@@ -347,6 +347,15 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             edge = np.unique(np.concatenate([components[0],components[-1],
                                              components[:,0],components[:,-1]]))
             crop[:,:,3] = np.where(np.isin(components,edge[edge != 0]),0,255).astype(np.uint8)
+        # Krishna portrait QA, artifact 17067437073: native 237x228 trial
+        # removed 138 detached top-edge pixels; all RGB unchanged.
+        # Crown-connected strip remains deliberately untouched.
+        if not has_alpha and ident == "masters_atlas_1_0_659" and (bw,bh) == (237,228):
+            count, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            for component in range(1,count):
+                if sizes[component,cv2.CC_STAT_TOP] == 0 and sizes[component,cv2.CC_STAT_HEIGHT] <= 2:
+                    crop[:,:,3][groups == component] = 0
         # Architecture QA: dark glazing and panels must not become transparent.
         # Only remove background-like pixels connected to the crop perimeter.
         # Preserve enclosed dark regions and original RGB; gable frame cleanup
