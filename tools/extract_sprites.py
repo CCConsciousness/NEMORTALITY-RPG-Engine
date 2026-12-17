@@ -637,6 +637,31 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             for component in range(1,n):
                 if sizes[component,cv2.CC_STAT_TOP] >= 118 and sizes[component,cv2.CC_STAT_LEFT] == 0:
                     crop[:,:,3][groups == component] = 0
+        # QA 2026-12-17: actual artifact 17134887523, six before/after trials.
+        # Remove only detached components within reviewed local bounds.
+        # RGB, dimensions and IDs unchanged; no visual approval implied.
+        batch_masks = {
+            "1050_832": (128,87,0,2,0,68),
+            "1350_832": (186,87,0,4,0,33),
+            "342_385": (158,130,123,130,0,480),
+            "256_832": (77,87,0,87,72,63),
+            "378_740": (120,92,85,92,0,142),
+            "931_832": (119,87,63,87,114,23),
+        }
+        if slug == "vegetation_atlas_02" and ident.startswith(slug+"_"):
+            rule = batch_masks.get(ident[len(slug)+1:])
+            if rule and (bw,bh) == rule[:2]:
+                _, _, lo, hi, left, expected = rule
+                n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                    (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+                remove = np.zeros((bh,bw), dtype=bool)
+                for component in range(1,n):
+                    cx,cy,cw,ch,area = sizes[component]
+                    if lo <= cy and cy+ch <= hi and cx >= left:
+                        remove |= groups == component
+                # Fail closed if upstream extraction changes the reviewed mask.
+                if np.count_nonzero(remove) == expected:
+                    crop[:,:,3][remove] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
