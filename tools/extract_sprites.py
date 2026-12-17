@@ -628,6 +628,15 @@ for path in sorted(ROOT.glob("*atlas*.png")):
             for component in range(1,n):
                 if sizes[component,cv2.CC_STAT_TOP] >= 104:
                     crop[:,:,3][groups == component] = 0
+        # QA 2026-12-17: artifact 17119158941, rose shrub and atlas preview.
+        # Local trial removes 441 pixels of detached lower-left neighboring
+        # flowers, retaining RGB, crop dimensions and ID. Not visual approval.
+        if ident == "vegetation_atlas_02_500_385" and (bw,bh) == (177,130):
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            for component in range(1,n):
+                if sizes[component,cv2.CC_STAT_TOP] >= 118 and sizes[component,cv2.CC_STAT_LEFT] == 0:
+                    crop[:,:,3][groups == component] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
