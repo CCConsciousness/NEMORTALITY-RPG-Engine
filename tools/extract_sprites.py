@@ -662,6 +662,36 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 # Fail closed if upstream extraction changes the reviewed mask.
                 if np.count_nonzero(remove) == expected:
                     crop[:,:,3][remove] = 0
+        # QA artifact 17156852657: native RGB/alpha and before/after inspected.
+        # Remove 15 detached pixels each from mushrooms and boulder; restore
+        # enclosed dark material in boulder (755) and burning stump (1145).
+        # Counts guard against upstream changes. Exterior gaps remain pending.
+        residual_rules = {
+            "vegetation_atlas_02_256_832": (77,87,15,0),
+            "vegetation_atlas_02_931_832": (119,87,15,755),
+            "vegetation_atlas_02_1050_832": (128,87,0,1145),
+        }
+        rule = residual_rules.get(ident)
+        if not has_alpha and rule and (bw,bh) == rule[:2]:
+            trial = crop[:,:,3].copy()
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (trial > 0).astype(np.uint8), connectivity=8)
+            remove = np.zeros((bh,bw), dtype=bool)
+            for component in range(1,n):
+                cx,cy,cw,ch,area = sizes[component]
+                if ((ident.endswith("_256_832") and cx >= 71 and cy >= 84)
+                    or (ident.endswith("_931_832") and cy == 0 and ch <= 2)):
+                    remove |= groups == component
+            trial[remove] = 0
+            holes = np.zeros((bh,bw), dtype=bool)
+            if rule[3]:
+                transparent = (trial == 0).astype(np.uint8)
+                _, regions = cv2.connectedComponents(transparent, connectivity=8)
+                edge = np.unique(np.concatenate([regions[0],regions[-1],regions[:,0],regions[:,-1]]))
+                holes = (transparent > 0) & ~np.isin(regions,edge)
+                trial[holes] = 255
+            if np.count_nonzero(remove) == rule[2] and np.count_nonzero(holes) == rule[3]:
+                crop[:,:,3] = trial
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
