@@ -309,7 +309,7 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         for rect in replacements:
             l,t,r,b = scaled(rect)
             boxes.append((l,t,r-l,b-t))
-        method += "; provisional master portrait and rear-pose cell separation; regenerated visual QA required"
+        method += "; provisional master portrait and rear-pose cell separation; local perimeter-connected alpha trial; regenerated visual QA required"
     slug = re.sub(r"[^a-z0-9]+","_",path.stem.lower()).strip("_")
     folder = OUT / slug
     folder.mkdir(exist_ok=True)
@@ -329,6 +329,24 @@ for path in sorted(ROOT.glob("*atlas*.png")):
         crop = a[y:y+bh,x:x+bw].copy()
         if not has_alpha and not is_sky and (not is_terrain or index >= 41) and not is_material:
             crop[:,:,3] = mask[y:y+bh,x:x+bw]*255
+        # Master QA: artifact 17052327860 showed missing dark hair and
+        # interior holes in the four rear poses and four portraits.
+        # Use a tighter local key and remove only perimeter-connected
+        # background. Preserve source RGB and authoritative source alpha.
+        # Provisional: enclosed background and edge-connected hair need QA.
+        if not has_alpha and path.name == "masters_atlas(1).png" and (x,y,bw,bh) in [
+                (l,t,r-l,b-t) for l,t,r,b in map(scaled,replacements)]:
+            local = crop[:,:,:3].astype(np.int16)
+            perimeter = np.zeros((bh,bw), dtype=bool)
+            perimeter[[0,-1],:] = True
+            perimeter[:,[0,-1]] = True
+            samples = local[perimeter & (mask[y:y+bh,x:x+bw] == 0)]
+            local_bg = np.median(samples,axis=0) if len(samples) >= 8 else bg
+            background = (np.max(np.abs(local-local_bg),axis=2) <= 16).astype(np.uint8)
+            _, components = cv2.connectedComponents(background, connectivity=4)
+            edge = np.unique(np.concatenate([components[0],components[-1],
+                                             components[:,0],components[:,-1]]))
+            crop[:,:,3] = np.where(np.isin(components,edge[edge != 0]),0,255).astype(np.uint8)
         # Architecture QA: dark glazing and panels must not become transparent.
         # Only remove background-like pixels connected to the crop perimeter.
         # Preserve enclosed dark regions and original RGB; gable frame cleanup
