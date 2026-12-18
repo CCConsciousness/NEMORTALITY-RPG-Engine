@@ -692,6 +692,28 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                 trial[holes] = 255
             if np.count_nonzero(remove) == rule[2] and np.count_nonzero(holes) == rule[3]:
                 crop[:,:,3] = trial
+        # QA 2026-12-17: artifact 17168133123, actual 88-sprite contact sheet
+        # and three native before/after trials. Remove detached edge fragments
+        # only (98, 18, 7 pixels); RGB and stable IDs unchanged.
+        # Boulder interior remains unapproved; no silhouette reconstruction.
+        edge_rules = {
+            "vegetation_atlas_02_677_385": (164,130,98),
+            "vegetation_atlas_02_813_832": (118,87,18),
+            "vegetation_atlas_02_175_832": (81,87,7),
+        }
+        edge_rule = edge_rules.get(ident)
+        if edge_rule and (bw,bh) == edge_rule[:2]:
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            remove = np.zeros((bh,bw), dtype=bool)
+            for component in range(1,n):
+                cx,cy,cw,ch,area = sizes[component]
+                if ((ident.endswith("_677_385") and cy == 0 and ch <= 4)
+                    or (ident.endswith("_813_832") and cy == 0 and ch == 1)
+                    or (ident.endswith("_175_832") and cx == 80 and cw == 1)):
+                    remove |= groups == component
+            if np.count_nonzero(remove) == edge_rule[2]:
+                crop[:,:,3][remove] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
