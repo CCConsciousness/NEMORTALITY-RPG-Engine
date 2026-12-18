@@ -2,11 +2,7 @@ const {chromium,devices}=require('playwright');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
  fs.mkdirSync('mobile-evidence',{recursive:true});
- const server=http.createServer((req,res)=>{const p=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));const file=p===process.cwd()?path.join(p,'index.html'):p;if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream');if(file===path.join(process.cwd(),'index.html')&&new URL(req.url,'http://localhost').searchParams.get('exterior-test')==='1'){
- const gate="$('exit').onclick=null;$('exit').disabled=true;$('exit').hidden=true;$('mapFrame').hidden=true;c.hidden=true;$('controls').hidden=true;credit.hidden=true;$('room').hidden=false;";
- const html=data.toString('utf8');if(html.split(gate).length!==2){res.writeHead(500).end('Exterior test release gate changed');return}
- data=Buffer.from(html.replace(gate,"$('exit').disabled=false;$('exit').hidden=false;$('mapFrame').hidden=false;"));
- }res.end(data)})});
+ const server=http.createServer((req,res)=>{const p=path.resolve('.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));const file=p===process.cwd()?path.join(p,'index.html'):p;if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'})[path.extname(file)]||'application/octet-stream');res.end(data)})});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser,page;const errors=[],metrics={};
  try{
@@ -15,16 +11,23 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.addInitScript(()=>{window.renderEvidence={sprites:[],frames:[]};const original=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(img,...args){const start=performance.now();const result=original.call(this,img,...args);if(img instanceof HTMLImageElement&&img.src.includes('/sprites/')){if(!window.renderEvidence.sprites.includes(img.src))window.renderEvidence.sprites.push(img.src)}if(this.canvas.id==='world')window.renderEvidence.frames.push(performance.now());return result}});
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
- assert(await page.locator('#exit').isHidden(),'Public bedroom-only gate unexpectedly open');
- await page.goto('http://127.0.0.1:'+server.address().port+'/?exterior-test=1',{waitUntil:'load'});
+ // Chapter I released the exterior; exercise the unmodified production page.
  const selection=page.locator('#characterSelection');
- if(await selection.isVisible()){
- await selection.getByRole('button',{name:'Man',exact:true}).click();
- await selection.getByRole('button').first().click();
- await page.getByRole('button',{name:'Save appearance',exact:true}).click();
- }
- await page.locator('#exit').click();
+ await selection.waitFor({state:'visible'});
+ await selection.getByRole('button',{name:'Man',exact:true}).tap();
+ await selection.getByRole('button',{name:'Prefer not to specify',exact:true}).tap();
+ await page.getByRole('button',{name:'Save appearance',exact:true}).tap();
+ await selection.waitFor({state:'hidden'});
+ assert(await page.locator('#room').isVisible(),'Bedroom not visible on initial load');
+ assert(await page.locator('#world').isHidden(),'Exterior visible before leaving the bedroom');
+ assert(await page.locator('#controls').isHidden(),'Exterior controls visible in bedroom');
+ assert(await page.locator('#exit').isVisible(),'Released bedroom exit is unavailable');
+ await page.locator('#chapterDoor').tap();
  await page.locator('#world').waitFor({state:'visible',timeout:20000});
+ const journal=page.locator('#rpgPanel');
+ await journal.getByRole('heading',{name:'Chapter I — Beyond the Bedroom',exact:true}).waitFor({state:'visible'});
+ await journal.getByRole('button',{name:'Close',exact:true}).tap();
+ await journal.waitFor({state:'hidden'});
  // Visibility does not imply asynchronous atlas images have been decoded and painted.
  const spriteWaitStart=Date.now();
  try {
