@@ -727,6 +727,14 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                     remove |= groups == component
             if np.count_nonzero(remove) == 516:
                 crop[:,:,3][remove] = 0
+        # QA 2026-12-22: artifact 17570649670, native mushroom 77x87.
+        # Before/after inspected: detached bottom-left strip, 14 pixels.
+        # Preserve RGB and all other alpha; full silhouette still unapproved.
+        if ident == "vegetation_atlas_02_333_832" and (bw,bh) == (77,87):
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            if n == 3 and tuple(sizes[2]) == (0,85,7,2,14) and sizes[1,cv2.CC_STAT_AREA] == 4756:
+                crop[:,:,3][groups == 2] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
