@@ -714,6 +714,19 @@ for path in sorted(ROOT.glob("*atlas*.png")):
                     remove |= groups == component
             if np.count_nonzero(remove) == edge_rule[2]:
                 crop[:,:,3][remove] = 0
+        # QA 2026-12-22: artifact 17527823748, native daisy crop 92x92.
+        # Before/after visually inspected: three detached neighboring purple
+        # flower/leaf components at right, 516 pixels. Preserve RGB and ID.
+        # Candidate only; regeneration and full silhouette QA still required.
+        if ident == "vegetation_atlas_02_0_740" and (bw,bh) == (92,92):
+            n, groups, sizes, _ = cv2.connectedComponentsWithStats(
+                (crop[:,:,3] > 0).astype(np.uint8), connectivity=8)
+            remove = np.zeros((bh,bw), dtype=bool)
+            for component in range(1,n):
+                if sizes[component,cv2.CC_STAT_LEFT] >= 77:
+                    remove |= groups == component
+            if np.count_nonzero(remove) == 516:
+                crop[:,:,3][remove] = 0
         Image.fromarray(crop).save(folder / (ident+".png"),optimize=True)
         draw.rectangle((x,y,x+bw-1,y+bh-1),outline="red",width=3)
         registry.append(dict(id=ident,source=path.name,path=f"{slug}/{ident}.png",bbox=[x,y,bw,bh],width=bw,height=bh,anchor=[0.5,1],category="sky" if is_sky else slug.split("_atlas")[0],asset_type="architecture_texture" if is_material else "sky_panel" if is_sky else "terrain_decal" if is_terrain and index >= 41 else "terrain_transition" if is_terrain and index >= 32 else "terrain_texture" if is_terrain else "sprite_candidate",approved=False,collision=None))
